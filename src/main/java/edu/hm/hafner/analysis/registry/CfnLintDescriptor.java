@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CfnLintParser;
  * @author Akash Manna
  */
 class CfnLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "cfn-lint";
+
     private static final String NAME = "CFN-Lint";
 
     CfnLintDescriptor() {
@@ -18,22 +20,21 @@ class CfnLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CfnLintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/cfn-lint-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>cfn-lint --format json</code> to generate JSON output.<br/>"
-                + "See <a href='https://github.com/aws-cloudformation/cfn-lint'>cfn-lint on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/aws-cloudformation/cfn-lint";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

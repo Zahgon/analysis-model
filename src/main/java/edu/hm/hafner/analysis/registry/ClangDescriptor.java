@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.registry;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.parser.ClangParser;
 import edu.hm.hafner.analysis.parser.LlvmLinkerParser;
-
 import java.util.Collection;
 
 /**
@@ -13,7 +12,9 @@ import java.util.Collection;
  * @author Steven Scheffler
  */
 class ClangDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "clang";
+
     private static final String NAME = "Clang (LLVM based)";
 
     ClangDescriptor() {
@@ -22,6 +23,6 @@ class ClangDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return asList(new ClangParser(), new LlvmLinkerParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

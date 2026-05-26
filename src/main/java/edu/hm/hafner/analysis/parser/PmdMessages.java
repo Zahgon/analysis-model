@@ -1,14 +1,12 @@
 package edu.hm.hafner.analysis.parser;
 
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.sourceforge.pmd.lang.rule.Rule;
 import net.sourceforge.pmd.lang.rule.RuleSet;
 import net.sourceforge.pmd.lang.rule.RuleSetLoader;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -17,6 +15,7 @@ import static j2html.TagCreator.*;
  * @author Ullrich Hafner
  */
 public class PmdMessages {
+
     private final Map<String, RuleSet> rules = new HashMap<>();
 
     /**
@@ -39,7 +38,7 @@ public class PmdMessages {
      * @return the number of rule sets
      */
     public int size() {
-        return rules.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,14 +52,7 @@ public class PmdMessages {
      * @return the message
      */
     public String getMessage(final String ruleSetName, final String ruleName) {
-        if (rules.containsKey(ruleSetName)) {
-            var ruleSet = rules.get(ruleSetName);
-            var rule = ruleSet.getRuleByName(ruleName);
-            if (rule != null) {
-                return createMessage(rule);
-            }
-        }
-        return StringUtils.EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

@@ -5,10 +5,11 @@ import edu.hm.hafner.analysis.parser.violations.CodeClimateAdapter;
 
 /**
  * A descriptor for the Code Climate parser.
- *
  */
 class CodeClimateDescriptor extends ParserDescriptor {
+
     private static final String ID = "code-climate";
+
     private static final String NAME = "Code Climate";
 
     CodeClimateDescriptor() {
@@ -17,11 +18,11 @@ class CodeClimateDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CodeClimateAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://codeclimate.com/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

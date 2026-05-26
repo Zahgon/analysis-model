@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.AndroidLintAdapter;
  * @author Lorenz Munsch
  */
 class AndroidLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "android-lint";
+
     private static final String NAME = "Android Lint";
 
     AndroidLintDescriptor() {
@@ -18,11 +20,11 @@ class AndroidLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new AndroidLintAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use the flag -p.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

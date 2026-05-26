@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis;
 import org.apache.commons.beanutils.PropertyUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
-
 import edu.hm.hafner.util.Ensure;
 import edu.hm.hafner.util.LineRange;
 import edu.hm.hafner.util.LineRangeList;
@@ -11,7 +10,6 @@ import edu.hm.hafner.util.PathUtil;
 import edu.hm.hafner.util.TreeString;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.lang.reflect.InvocationTargetException;
@@ -29,10 +27,12 @@ import java.util.function.Predicate;
  *
  * @author Ullrich Hafner
  */
-@SuppressWarnings({"PMD.GodClass", "PMD.CyclomaticComplexity", "PMD.ExcessivePublicCount", "PMD.TooManyFields", "NoFunctionalReturnType"})
+@SuppressWarnings({ "PMD.GodClass", "PMD.CyclomaticComplexity", "PMD.ExcessivePublicCount", "PMD.TooManyFields", "NoFunctionalReturnType" })
 public class Issue implements Serializable {
+
     @Serial
-    private static final long serialVersionUID = 14L; // release 14.0.0
+    private static final long // release 14.0.0
+    serialVersionUID = 14L;
 
     private static final PathUtil PATH_UTIL = new PathUtil();
 
@@ -49,12 +49,7 @@ public class Issue implements Serializable {
      * @return the function that obtains the value
      */
     public static String getPropertyValueAsString(final Issue issue, final String propertyName) {
-        try {
-            return PropertyUtils.getProperty(issue, propertyName).toString();
-        }
-        catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException ignored) {
-            return propertyName;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +62,7 @@ public class Issue implements Serializable {
      * @return the function that obtains the value
      */
     public static Function<Issue, String> getPropertyValueGetter(final String propertyName) {
-        return issue -> getPropertyValueAsString(issue, propertyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,7 +74,7 @@ public class Issue implements Serializable {
      * @return the predicate
      */
     public static Predicate<Issue> byPackageName(final String packageName) {
-        return issue -> issue.getPackageName().equals(packageName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +86,7 @@ public class Issue implements Serializable {
      * @return the predicate
      */
     public static Predicate<Issue> byModuleName(final String moduleName) {
-        return issue -> issue.getModuleName().equals(moduleName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +98,7 @@ public class Issue implements Serializable {
      * @return the predicate
      */
     public static Predicate<Issue> byFileName(final String fileName) {
-        return issue -> issue.getFileName().equals(fileName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +110,7 @@ public class Issue implements Serializable {
      * @return the predicate
      */
     public static Predicate<Issue> byFolder(final String folder) {
-        return issue -> issue.getFolder().equals(folder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +122,7 @@ public class Issue implements Serializable {
      * @return the predicate
      */
     public static Predicate<Issue> bySeverity(final Severity severity) {
-        return issue -> issue.getSeverity().equals(severity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,7 +134,7 @@ public class Issue implements Serializable {
      * @return the predicate
      */
     public static Predicate<Issue> byCategory(final String category) {
-        return issue -> issue.getCategory().equals(category);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +146,7 @@ public class Issue implements Serializable {
      * @return the predicate
      */
     public static Predicate<Issue> byOrigin(final String origin) {
-        return issue -> issue.getOrigin().equals(origin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,49 +158,103 @@ public class Issue implements Serializable {
      * @return the predicate
      */
     public static Predicate<Issue> byType(final String type) {
-        return issue -> issue.getType().equals(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private String category; // almost final
-    private String type;     // almost final
+    // almost final
+    private String category;
+
+    // almost final
+    private String type;
 
     private final Severity severity;
 
-    @Deprecated @SuppressWarnings("DeprecatedIsStillUsed") // used in readResolve()
-    private int lineStart = -1;               // replaced by locations since 14.0.0
-    @Deprecated @SuppressWarnings("DeprecatedIsStillUsed") // used in readResolve()
-    private int lineEnd = -1;                 // replaced by locations since 14.0.0
-    @Deprecated @SuppressWarnings("DeprecatedIsStillUsed") // used in readResolve()
-    private int columnStart = -1;             // replaced by locations since 14.0.0
-    @Deprecated @SuppressWarnings("DeprecatedIsStillUsed") // used in readResolve()
-    private int columnEnd = -1;               // replaced by locations since 14.0.0
+    // used in readResolve()
+    @Deprecated
+    // used in readResolve()
+    @SuppressWarnings("DeprecatedIsStillUsed")
+    private int // replaced by locations since 14.0.0
+    lineStart = -1;
 
-    @Deprecated @CheckForNull @SuppressWarnings("DeprecatedIsStillUsed") // used in readResolve()
-    private TreeString fileName = null;       // replaced by locations since 14.0.0
-    @Deprecated @CheckForNull @SuppressWarnings("DeprecatedIsStillUsed") // used in readResolve()
-    private LineRangeList lineRanges = null;  // replaced by locations since 14.0.0
+    // used in readResolve()
+    @Deprecated
+    // used in readResolve()
+    @SuppressWarnings("DeprecatedIsStillUsed")
+    private int // replaced by locations since 14.0.0
+    lineEnd = -1;
+
+    // used in readResolve()
+    @Deprecated
+    // used in readResolve()
+    @SuppressWarnings("DeprecatedIsStillUsed")
+    private int // replaced by locations since 14.0.0
+    columnStart = -1;
+
+    // used in readResolve()
+    @Deprecated
+    // used in readResolve()
+    @SuppressWarnings("DeprecatedIsStillUsed")
+    private int // replaced by locations since 14.0.0
+    columnEnd = -1;
+
+    // used in readResolve()
+    @Deprecated
+    // used in readResolve()
+    @CheckForNull
+    // used in readResolve()
+    @SuppressWarnings("DeprecatedIsStillUsed")
+    private TreeString // replaced by locations since 14.0.0
+    fileName = null;
+
+    // used in readResolve()
+    @Deprecated
+    // used in readResolve()
+    @CheckForNull
+    // used in readResolve()
+    @SuppressWarnings("DeprecatedIsStillUsed")
+    private LineRangeList // replaced by locations since 14.0.0
+    lineRanges = null;
 
     @SuppressWarnings("serial")
-    private List<Location> locations; // fixed
+    private List<Location> // fixed
+    locations;
 
-    private final UUID id;            // fixed
+    // fixed
+    private final UUID id;
 
     @CheckForNull
-    private final Serializable additionalProperties;  // fixed
+    private final Serializable // fixed
+    additionalProperties;
 
-    private String reference;       // mutable, not part of equals
-    private String origin;          // mutable
-    private String originName;      // mutable
+    // mutable, not part of equals
+    private String reference;
 
-    private String moduleName;      // mutable
-    private TreeString packageName; // mutable
-    private String pathName;        // mutable, not part of equals, @since 8.0.0
+    // mutable
+    private String origin;
 
-    private final TreeString message; // fixed
-    private String description;       // fixed
+    // mutable
+    private String originName;
 
-    private String fingerprint;         // mutable, not part of equals
-    private boolean partOfModifiedCode; // mutable, not part of equals
+    // mutable
+    private String moduleName;
+
+    // mutable
+    private TreeString packageName;
+
+    // mutable, not part of equals, @since 8.0.0
+    private String pathName;
+
+    // fixed
+    private final TreeString message;
+
+    // fixed
+    private String description;
+
+    // mutable, not part of equals
+    private String fingerprint;
+
+    // mutable, not part of equals
+    private boolean partOfModifiedCode;
 
     /**
      * Creates a new instance of {@link Issue} using the specified properties.
@@ -243,16 +292,7 @@ public class Issue implements Serializable {
      *         the ID of this issue
      */
     @SuppressWarnings("ParameterNumber")
-    Issue(@CheckForNull final String pathName,
-            final List<Location> locations,
-            final String category,
-            final String type, final TreeString packageName,
-            final String moduleName, final Severity severity,
-            final TreeString message, final String description,
-            final String origin, final String originName,
-            final String reference, final String fingerprint,
-            @CheckForNull final Serializable additionalProperties,
-            final UUID id) {
+    Issue(@CheckForNull final String pathName, final List<Location> locations, final String category, final String type, final TreeString packageName, final String moduleName, final Severity severity, final TreeString message, final String description, final String origin, final String originName, final String reference, final String fingerprint, @CheckForNull final Serializable additionalProperties, final UUID id) {
         this.pathName = normalizeFileName(pathName);
         this.locations = new ArrayList<>(locations);
         this.category = category;
@@ -267,7 +307,6 @@ public class Issue implements Serializable {
         this.reference = reference;
         this.fingerprint = fingerprint;
         this.additionalProperties = additionalProperties;
-
         this.id = id;
     }
 
@@ -278,51 +317,10 @@ public class Issue implements Serializable {
      */
     @Serial
     @SuppressFBWarnings(value = "RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE", justification = "Deserialization of instances that do not have all fields yet")
-    @SuppressWarnings("PMD.NullAssignment") // we need to assign null to deprecated fields to clear them
+    // we need to assign null to deprecated fields to clear them
+    @SuppressWarnings("PMD.NullAssignment")
     protected Object readResolve() {
-        category = category.intern();
-        type = type.intern();
-        moduleName = moduleName.intern();
-        origin = origin.intern();
-        reference = reference.intern();
-
-        if (pathName == null) { // new in version 8.0.0
-            pathName = UNDEFINED;
-        }
-        else {
-            pathName = pathName.intern();
-        }
-        if (description == null) { // String in version 8.0.0
-            description = UNDEFINED;
-        }
-        else {
-            description = description.intern();
-        }
-        if (originName == null) { // new in version 10.0.0
-            originName = StringUtils.EMPTY;
-        }
-        else {
-            originName = originName.intern();
-        }
-        if (locations == null) { // new in version 14.0.0
-            final TreeString oldFileName = Objects.requireNonNull(fileName);
-
-            var converted = new ArrayList<Location>();
-            converted.add(new Location(oldFileName, lineStart, lineEnd, columnStart, columnEnd));
-            Objects.requireNonNull(lineRanges).stream()
-                    .map(lr -> new Location(oldFileName, lr.getStart(), lr.getEnd()))
-                    .forEach(converted::add);
-            locations = converted;
-
-            // clear deprecated fields
-            fileName = null;
-            lineRanges = null;
-            lineStart = 0;
-            lineEnd = 0;
-            columnStart = 0;
-            columnEnd = 0;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String normalizeFileName(@CheckForNull final String platformFileName) {
@@ -338,7 +336,7 @@ public class Issue implements Serializable {
      * @return the unique ID
      */
     public UUID getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -349,7 +347,7 @@ public class Issue implements Serializable {
      * @see #getPath()
      */
     public String getFileName() {
-        return getPrimaryLocation().getFileName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -359,7 +357,7 @@ public class Issue implements Serializable {
      * @return the cached tree-string containing the name of the file that contains this issue
      */
     TreeString getFileNameTreeString() {
-        return getPrimaryLocation().getFileNameTreeString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -369,16 +367,7 @@ public class Issue implements Serializable {
      * @return the folder of the file that contains this issue
      */
     public String getFolder() {
-        try {
-            var folder = FilenameUtils.getPath(getFileName());
-            if (StringUtils.isBlank(folder)) {
-                return UNDEFINED;
-            }
-            return PATH_UTIL.getRelativePath(folder);
-        }
-        catch (IllegalArgumentException ignore) {
-            return UNDEFINED; // fallback
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,12 +376,7 @@ public class Issue implements Serializable {
      * @return the base name of the file that contains this issue
      */
     public String getBaseName() {
-        try {
-            return FilenameUtils.getName(getFileName());
-        }
-        catch (IllegalArgumentException ignore) {
-            return getFileName(); // fallback
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -401,12 +385,7 @@ public class Issue implements Serializable {
      * @return the base name of the file that contains this issue
      */
     public String getAbsolutePath() {
-        if (UNDEFINED.equals(pathName)) {
-            return getFileName();
-        }
-        else {
-            return PATH_UTIL.createAbsolutePath(pathName, getFileName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -417,7 +396,7 @@ public class Issue implements Serializable {
      * @return the base name of the file that contains this issue
      */
     public String getPath() {
-        return pathName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -430,20 +409,12 @@ public class Issue implements Serializable {
      */
     @SuppressWarnings("checkstyle:HiddenField")
     void setFileName(final String pathName, final TreeString fileName) {
-        this.pathName = normalizeFileName(pathName);
-        var oldFileName = getFileNameTreeString();
-        var changedLocations = locations.stream()
-                .map(l -> createLocation(l, oldFileName, fileName))
-                .toList();
-        locations = new ArrayList<>(changedLocations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private Location createLocation(final Location existing,
-            final TreeString oldFileName, final TreeString newFileName) {
+    private Location createLocation(final Location existing, final TreeString oldFileName, final TreeString newFileName) {
         if (existing.getFileNameTreeString().equals(oldFileName)) {
-            return new Location(newFileName,
-                    existing.getLineStart(), existing.getLineEnd(),
-                    existing.getColumnStart(), existing.getColumnEnd());
+            return new Location(newFileName, existing.getLineStart(), existing.getLineEnd(), existing.getColumnStart(), existing.getColumnEnd());
         }
         return existing;
     }
@@ -455,7 +426,7 @@ public class Issue implements Serializable {
      * @see #getFileName()
      */
     public boolean hasFileName() {
-        return !UNDEFINED.equals(getFileName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -465,7 +436,7 @@ public class Issue implements Serializable {
      * @return the category
      */
     public String getCategory() {
-        return category;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -475,7 +446,7 @@ public class Issue implements Serializable {
      * @return the type
      */
     public String getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -484,7 +455,7 @@ public class Issue implements Serializable {
      * @return the severity
      */
     public Severity getSeverity() {
-        return severity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -493,11 +464,11 @@ public class Issue implements Serializable {
      * @return the message
      */
     public String getMessage() {
-        return message.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     TreeString getInternalMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -507,7 +478,7 @@ public class Issue implements Serializable {
      * @return the description
      */
     public String getDescription() {
-        return description;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -516,7 +487,7 @@ public class Issue implements Serializable {
      * @return the first line
      */
     public int getLineStart() {
-        return getPrimaryLocation().getLineStart();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -525,7 +496,7 @@ public class Issue implements Serializable {
      * @return the last line
      */
     public int getLineEnd() {
-        return getPrimaryLocation().getLineEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -536,12 +507,11 @@ public class Issue implements Serializable {
      * @deprecated use {@link #getLocations()} instead
      */
     @Deprecated
-    @SuppressWarnings("DeprecatedIsStillUsed") // it is used in generated assertions only
+    // it is used in generated assertions only
+    @SuppressWarnings("DeprecatedIsStillUsed")
     public Iterable<? extends LineRange> getLineRanges() {
-        return locations.stream()
-                .skip(1) // primary location is not included
-                .map(location -> new LineRange(location.getLineStart(), location.getLineEnd()))
-                .toList();
+        return locations.stream().skip(// primary location is not included
+        1).map(location -> new LineRange(location.getLineStart(), location.getLineEnd())).toList();
     }
 
     /**
@@ -552,7 +522,7 @@ public class Issue implements Serializable {
      * @return the locations
      */
     public List<Location> getLocations() {
-        return List.copyOf(locations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -561,7 +531,7 @@ public class Issue implements Serializable {
      * @return the primary location
      */
     public Location getPrimaryLocation() {
-        return locations.get(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -570,7 +540,7 @@ public class Issue implements Serializable {
      * @return {@code true} if this issue has additional file locations, {@code false} otherwise
      */
     public boolean hasSecondaryLocations() {
-        return locations.size() > 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -579,10 +549,7 @@ public class Issue implements Serializable {
      * @return an unmodifiable list of all locations
      */
     public List<Location> getSecondaryLocations() {
-        if (locations.size() <= 1) {
-            return Collections.emptyList();
-        }
-        return Collections.unmodifiableList(locations.subList(1, locations.size()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -596,14 +563,7 @@ public class Issue implements Serializable {
      */
     @SuppressWarnings("PMD.SimplifyBooleanReturns")
     public boolean affectsLine(final int line) {
-        if (getLineStart() == 0 || line == 0) {
-            return true; // the whole file is marked, so every line is affected
-        }
-        if (getLineStart() <= line && line <= getLineEnd()) {
-            return true; // the line is within the primary range of this issue
-        }
-        return getLocations().stream()
-                .anyMatch(location -> location.contains(line));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -612,7 +572,7 @@ public class Issue implements Serializable {
      * @return the first column
      */
     public int getColumnStart() {
-        return getPrimaryLocation().getColumnStart();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -621,7 +581,7 @@ public class Issue implements Serializable {
      * @return the last column
      */
     public int getColumnEnd() {
-        return getPrimaryLocation().getColumnEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -630,7 +590,7 @@ public class Issue implements Serializable {
      * @return the package name
      */
     public String getPackageName() {
-        return packageName.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -640,7 +600,7 @@ public class Issue implements Serializable {
      * @return the package name
      */
     TreeString getInternalPackageName() {
-        return packageName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -650,7 +610,7 @@ public class Issue implements Serializable {
      *         the name of the package
      */
     void setPackageName(final TreeString packageName) {
-        this.packageName = packageName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -660,7 +620,7 @@ public class Issue implements Serializable {
      * @see #getPackageName()
      */
     public boolean hasPackageName() {
-        return !UNDEFINED.equals(getPackageName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -669,7 +629,7 @@ public class Issue implements Serializable {
      * @return the module
      */
     public String getModuleName() {
-        return moduleName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -679,7 +639,7 @@ public class Issue implements Serializable {
      *         the module name to set
      */
     void setModuleName(@CheckForNull final String moduleName) {
-        this.moduleName = stripToEmpty(moduleName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -689,7 +649,7 @@ public class Issue implements Serializable {
      * @see #getModuleName()
      */
     public boolean hasModuleName() {
-        return !UNDEFINED.equals(getModuleName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -698,11 +658,11 @@ public class Issue implements Serializable {
      * @return the ID of the origin
      */
     public String getOrigin() {
-        return origin;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean hasOrigin() {
-        return StringUtils.isNoneBlank(origin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -711,7 +671,7 @@ public class Issue implements Serializable {
      * @return the name of the origin
      */
     public String getOriginName() {
-        return originName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -721,9 +681,7 @@ public class Issue implements Serializable {
      *         the origin
      */
     void setOrigin(final String origin) {
-        Ensure.that(origin).isNotBlank("Issue origin ID '%s' must be not blank (%s)", id, toString());
-
-        this.origin = origin.intern();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -735,11 +693,7 @@ public class Issue implements Serializable {
      *         the name of the origin
      */
     void setOrigin(final String originId, final String name) {
-        setOrigin(originId);
-
-        Ensure.that(name).isNotBlank("Issue origin name '%s' must be not blank (%s)", name, toString());
-
-        this.originName = name.intern();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -748,7 +702,7 @@ public class Issue implements Serializable {
      * @return the reference
      */
     public String getReference() {
-        return reference;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -760,7 +714,7 @@ public class Issue implements Serializable {
      *         the reference
      */
     void setReference(@CheckForNull final String reference) {
-        this.reference = stripToEmpty(reference);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -776,7 +730,7 @@ public class Issue implements Serializable {
      * @return the fingerprint of this issue
      */
     public String getFingerprint() {
-        return fingerprint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -788,7 +742,7 @@ public class Issue implements Serializable {
      * @see #getFingerprint()
      */
     void setFingerprint(@CheckForNull final String fingerprint) {
-        this.fingerprint = StringUtils.stripToEmpty(fingerprint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -797,7 +751,7 @@ public class Issue implements Serializable {
      * @return {@code true} if this issue already has a fingerprint set
      */
     public boolean hasFingerprint() {
-        return !UNDEFINED.equals(fingerprint);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -807,14 +761,14 @@ public class Issue implements Serializable {
      * @see IssuesInModifiedCodeMarker
      */
     public boolean isPartOfModifiedCode() {
-        return partOfModifiedCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Marks the issue as part of a source control diff.
      */
     void markAsPartOfModifiedCode() {
-        partOfModifiedCode = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -825,7 +779,7 @@ public class Issue implements Serializable {
      */
     @CheckForNull
     public Serializable getAdditionalProperties() {
-        return additionalProperties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -843,69 +797,16 @@ public class Issue implements Serializable {
     @SuppressWarnings("all")
     @Override
     public boolean equals(@CheckForNull final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        var issue = (Issue) o;
-
-        if (!category.equals(issue.category)) {
-            return false;
-        }
-        if (!type.equals(issue.type)) {
-            return false;
-        }
-        if (!severity.equals(issue.severity)) {
-            return false;
-        }
-        if (!message.equals(issue.message)) {
-            return false;
-        }
-        if (!description.equals(issue.description)) {
-            return false;
-        }
-        if (additionalProperties != null ? !additionalProperties.equals(issue.additionalProperties)
-                : issue.additionalProperties != null) {
-            return false;
-        }
-        if (!origin.equals(issue.origin)) {
-            return false;
-        }
-        if (!originName.equals(issue.originName)) {
-            return false;
-        }
-        if (!moduleName.equals(issue.moduleName)) {
-            return false;
-        }
-        if (!packageName.equals(issue.packageName)) {
-            return false;
-        }
-        return Objects.equals(locations, issue.locations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        int result = category.hashCode();
-        result = 31 * result + type.hashCode();
-        result = 31 * result + severity.hashCode();
-        result = 31 * result + message.hashCode();
-        result = 31 * result + description.hashCode();
-        result = 31 * result + (additionalProperties == null ? 0 : additionalProperties.hashCode());
-        result = 31 * result + origin.hashCode();
-        result = 31 * result + originName.hashCode();
-        result = 31 * result + moduleName.hashCode();
-        result = 31 * result + packageName.hashCode();
-        result = 31 * result + (locations == null ? 0 : locations.hashCode());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return String.format(Locale.ENGLISH, "%s%s(%d,%d): %s: %s: %s",
-                isPartOfModifiedCode() ? "*" : StringUtils.EMPTY, getBaseName(),
-                getLineStart(), getColumnStart(), type, category, message);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

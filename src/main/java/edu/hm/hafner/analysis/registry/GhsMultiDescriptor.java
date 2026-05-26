@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.GhsMultiParser;
  * @author Lorenz Munsch
  */
 class GhsMultiDescriptor extends ParserDescriptor {
+
     private static final String ID = "ghs-multi";
+
     private static final String NAME = "GHS Multi Compiler";
 
     GhsMultiDescriptor() {
@@ -18,6 +20,6 @@ class GhsMultiDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new GhsMultiParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

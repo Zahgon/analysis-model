@@ -4,16 +4,15 @@ import java.io.IOException;
 import java.nio.file.InvalidPathException;
 import java.util.List;
 import java.util.Map;
-
 import org.apache.commons.lang3.StringUtils;
 import org.xml.sax.SAXException;
-
 import edu.hm.hafner.analysis.ModuleDetectorRunner.FileSystemFacade;
 
 /**
  * Detects module names by parsing the name of a source file, the Maven pom.xml.
  */
 class MavenModuleDetector extends AbstractModuleDetector {
+
     static final String MAVEN_POM = "pom.xml";
 
     MavenModuleDetector(final FileSystemFacade fileSystemFacade) {
@@ -22,16 +21,12 @@ class MavenModuleDetector extends AbstractModuleDetector {
 
     @Override
     String getPattern() {
-        return ALL_DIRECTORIES + MAVEN_POM;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void collectProjects(final Map<String, String> mapping, final List<String> projects) {
-        for (String fileName : projects) {
-            if (fileName.endsWith(MAVEN_POM)) {
-                addMapping(mapping, fileName, MAVEN_POM, parsePom(fileName));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,7 +39,6 @@ class MavenModuleDetector extends AbstractModuleDetector {
      */
     private String parsePom(final String pom) {
         var name = parsePomAttribute(pom, "name");
-
         return StringUtils.defaultIfBlank(name, parsePomAttribute(pom, "artifactId"));
     }
 
@@ -54,11 +48,9 @@ class MavenModuleDetector extends AbstractModuleDetector {
             var digester = new SecureDigester(ModuleDetectorRunner.class);
             digester.push(new StringBuilder());
             digester.addCallMethod("project/" + tagName, "append", 0);
-
             var result = digester.parse(file);
             return result.toString();
-        }
-        catch (IOException | SAXException | InvalidPathException ignored) {
+        } catch (IOException | SAXException | InvalidPathException ignored) {
             // ignore
         }
         return StringUtils.EMPTY;

@@ -12,7 +12,9 @@ import edu.hm.hafner.analysis.util.Deferred;
  * @author Lorenz Munsch
  */
 class PmdDescriptor extends ParserDescriptor {
+
     private static final String ID = "pmd";
+
     private static final String NAME = "PMD";
 
     private final Deferred<PmdMessages> messages = new Deferred<>(PmdMessages::new);
@@ -23,26 +25,26 @@ class PmdDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PmdParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/pmd.xml";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://pmd.github.io";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/pmd/pmd/master/docs/images/logo/PMD_small.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDescription(final Issue issue) {
-        return messages.get().getMessage(issue.getCategory(), issue.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

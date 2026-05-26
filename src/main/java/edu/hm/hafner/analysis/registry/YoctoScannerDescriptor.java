@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.registry;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.Report.IssueType;
 import edu.hm.hafner.analysis.parser.YoctoScannerParser;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -12,7 +11,9 @@ import static j2html.TagCreator.*;
  * @author Michael Trimarchi
  */
 class YoctoScannerDescriptor extends ParserDescriptor {
+
     private static final String ID = "yoctocli";
+
     private static final String NAME = "Yocto Scanner";
 
     YoctoScannerDescriptor() {
@@ -21,30 +22,26 @@ class YoctoScannerDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new YoctoScannerParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return join(text("Use commandline"),
-                code("bitbake <your product image>"),
-                text(", add INHERIT += \"cve-check\" in your local.conf"),
-                a("Yocto Scanner").withHref("https://docs.yoctoproject.org/dev/dev-manual/vulnerabilities.html"),
-                text("for usage details.")).render();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://docs.yoctoproject.org/dev/dev-manual/vulnerabilities.html";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://upload.wikimedia.org/wikipedia/commons/0/00/Yocto_Project_logo.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

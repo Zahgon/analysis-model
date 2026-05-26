@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.SarifAdapter;
  * @author Ullrich Hafner
  */
 class SarifDescriptor extends ParserDescriptor {
+
     private static final String ID = "sarif";
+
     private static final String NAME = "SARIF";
 
     SarifDescriptor() {
@@ -18,11 +20,11 @@ class SarifDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new SarifAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/oasis-tcs/sarif-spec";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

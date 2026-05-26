@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.DartAnalyzeParserAdapter;
  * @author Ullrich Hafner
  */
 class DartAnalyzeDescriptor extends ParserDescriptor {
+
     private static final String ID = "dart";
+
     private static final String NAME = "Dart Analyze";
 
     DartAnalyzeDescriptor() {
@@ -18,11 +20,11 @@ class DartAnalyzeDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new DartAnalyzeParserAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://dart.dev/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

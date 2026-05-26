@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.YamlLintAdapter;
  * @author Lorenz Munsch
  */
 class YamlLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "yamllint";
+
     private static final String NAME = "YamlLint";
 
     YamlLintDescriptor() {
@@ -18,16 +20,16 @@ class YamlLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new YamlLintAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://yamllint.readthedocs.io/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use option -f parsable.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

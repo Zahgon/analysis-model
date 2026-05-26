@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.registry;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.Report.IssueType;
 import edu.hm.hafner.analysis.parser.PnpmAuditParser;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -12,7 +11,9 @@ import static j2html.TagCreator.*;
  * @author Fabian Kaupp - kauppfbi@gmail.com
  */
 class PnpmAuditDescriptor extends ParserDescriptor {
+
     private static final String ID = "pnpm-audit";
+
     private static final String NAME = "pnpm Audit";
 
     PnpmAuditDescriptor() {
@@ -21,30 +22,26 @@ class PnpmAuditDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PnpmAuditParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return join(text("Use commandline"),
-                code("pnpm audit --json > pnpm-audit.json"),
-                text(", see"),
-                a("pnpm audit").withHref("https://pnpm.io/cli/audit"),
-                text("for usage details.")).render();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://pnpm.io/cli/audit";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://pnpm.io/img/pnpm-no-name-with-frame.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.DocFxAdapter;
  * @author Lorenz Munsch
  */
 class DocFxDescriptor extends ParserDescriptor {
+
     private static final String ID = "docfx";
+
     private static final String NAME = "DocFX";
 
     DocFxDescriptor() {
@@ -18,6 +20,6 @@ class DocFxDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new DocFxAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

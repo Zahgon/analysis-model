@@ -13,6 +13,7 @@ import se.bjurr.violations.lib.parsers.SarifParser;
  * @author Ullrich Hafner
  */
 public class SarifAdapter extends AbstractViolationAdapter {
+
     @Serial
     private static final long serialVersionUID = -5699747899173867285L;
 
@@ -20,28 +21,17 @@ public class SarifAdapter extends AbstractViolationAdapter {
 
     @Override
     SarifParser createParser() {
-        return new SarifParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String getFileName(final Violation violation) {
-        var fileName = violation.getFile();
-        try {
-            var uri = new URI(fileName);
-            var path = uri.getPath();
-            if (path != null) {
-                return removePrefix(path);
-            }
-        }
-        catch (URISyntaxException exception) {
-            // ignore
-        }
-        return fileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     boolean isValid(final Violation violation) {
-        return "false".equals(violation.getSpecifics().getOrDefault("suppressed", "false"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String removePrefix(final String fileName) {

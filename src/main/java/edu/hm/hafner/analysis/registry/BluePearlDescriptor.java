@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.BluePearlParser;
  * @author Simon Matthews
  */
 class BluePearlDescriptor extends ParserDescriptor {
+
     private static final String ID = "bluepearl";
+
     private static final String NAME = "Blue Pearl Visual Verification Suite";
 
     BluePearlDescriptor() {
@@ -18,11 +20,11 @@ class BluePearlDescriptor extends ParserDescriptor {
 
     @Override
     public String getUrl() {
-        return "https://bluepearlsoftware.com/visual-verification-suite/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueParser create(final Option... options) {
-        return new BluePearlParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

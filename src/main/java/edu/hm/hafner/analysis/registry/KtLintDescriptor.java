@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CheckStyleParser;
  * @author Lorenz Munsch
  */
 class KtLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "ktlint";
+
     private static final String NAME = "KtLint";
 
     KtLintDescriptor() {
@@ -18,16 +20,16 @@ class KtLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CheckStyleParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use option --reporter=checkstyle.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://ktlint.github.io";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

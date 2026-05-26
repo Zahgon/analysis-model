@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.FoodcriticParser;
  * @author Lorenz Munsch
  */
 class FoodCriticDescriptor extends ParserDescriptor {
+
     private static final String ID = "foodcritic";
+
     private static final String NAME = "Foodcritic";
 
     FoodCriticDescriptor() {
@@ -18,16 +20,16 @@ class FoodCriticDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new FoodcriticParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "http://www.foodcritic.io/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/Foodcritic/foodcritic-site/master/source/images/foodcritic.png";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

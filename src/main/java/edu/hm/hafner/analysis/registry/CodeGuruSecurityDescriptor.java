@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.CodeGuruSecurityParser;
  * @author Akash Manna
  */
 class CodeGuruSecurityDescriptor extends ParserDescriptor {
+
     private static final String ID = "codeguru-security";
+
     private static final String NAME = "AWS CodeGuru Security";
 
     CodeGuruSecurityDescriptor() {
@@ -19,29 +21,26 @@ class CodeGuruSecurityDescriptor extends ParserDescriptor {
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CodeGuruSecurityParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/codeguru-security-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>aws codeguru-security get-findings --scan-name &lt;scan-name&gt; --output json "
-                + "> codeguru-security-report.json</code> to generate JSON output.<br/>"
-                + "See <a href='https://docs.aws.amazon.com/cli/latest/reference/codeguru-security/get-findings.html'>"
-                + "AWS CodeGuru Security get-findings</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://docs.aws.amazon.com/cli/latest/reference/codeguru-security/get-findings.html";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

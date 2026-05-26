@@ -7,7 +7,9 @@ import edu.hm.hafner.analysis.parser.GrypeParser;
  * Descriptor for Grype report parser.
  */
 class GrypeDescriptor extends ParserDescriptor {
+
     private static final String ID = "grype";
+
     private static final String NAME = "Grype";
 
     GrypeDescriptor() {
@@ -16,21 +18,21 @@ class GrypeDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new GrypeParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/grype-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/anchore/grype";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://user-images.githubusercontent.com/5199289/136855393-d0a9eef9-ccf1-4e2b-9d7c-7aad16a567e5.png";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

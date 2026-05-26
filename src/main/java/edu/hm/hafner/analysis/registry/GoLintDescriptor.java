@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.GoLintParser;
  * @author Lorenz Munsch
  */
 class GoLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "golint";
+
     private static final String NAME = "Go Lint";
 
     GoLintDescriptor() {
@@ -18,6 +20,6 @@ class GoLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new GoLintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

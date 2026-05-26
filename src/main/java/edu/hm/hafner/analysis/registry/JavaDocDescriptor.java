@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.JavaDocParser;
  * @author Lorenz Munsch
  */
 class JavaDocDescriptor extends ParserDescriptor {
+
     private static final String ID = "javadoc-warnings";
+
     private static final String NAME = "JavaDoc";
 
     JavaDocDescriptor() {
@@ -18,6 +20,6 @@ class JavaDocDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new JavaDocParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

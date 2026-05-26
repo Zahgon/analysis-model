@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.RevApiParser;
  * @author Dominik Jantschar
  */
 class RevApiDescriptor extends ParserDescriptor {
+
     private static final String ID = "revapi";
+
     private static final String NAME = "Revapi";
 
     RevApiDescriptor() {
@@ -18,16 +20,16 @@ class RevApiDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new RevApiParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/target/revapi-result.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://revapi.org/revapi-site/main/index.html";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

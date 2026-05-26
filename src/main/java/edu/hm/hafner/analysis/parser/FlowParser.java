@@ -3,12 +3,10 @@ package edu.hm.hafner.analysis.parser;
 import java.io.IOException;
 import java.io.Serial;
 import java.util.Optional;
-
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONTokener;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.ReaderFactory;
@@ -21,53 +19,58 @@ import edu.hm.hafner.analysis.Severity;
  * @author PCTao
  */
 public class FlowParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = 2379734578953758L;
 
-    /** Determines whether the flow report has been passed or not. */
+    /**
+     * Determines whether the flow report has been passed or not.
+     */
     private static final String FLOW_PASSED = "passed";
-    /** The issues array. */
+
+    /**
+     * The issues array.
+     */
     private static final String ISSUES = "errors";
 
     private static final String FLOW_VERSION = "flowVersion";
+
     private static final String ISSUE_MESSAGE = "message";
+
     private static final String ISSUE_LEVEL = "level";
+
     private static final String ISSUE_KIND = "kind";
 
     private static final String MESSAGE_PATH = "path";
+
     private static final String MESSAGE_DESCR = "descr";
+
     private static final String MESSAGE_LINE_START = "line";
+
     private static final String MESSAGE_LINE_END = "endLine";
+
     private static final String MESSAGE_COLUMN_START = "start";
+
     private static final String MESSAGE_COLUMN_END = "end";
 
     private static final String LEVEL_ERROR = "error";
+
     private static final String LEVEL_WARNING = "warning";
 
     @Override
     public boolean accepts(final ReaderFactory readerFactory) {
-        try (var reader = readerFactory.create()) {
-            var value = new JSONTokener(reader).nextValue();
-            return value instanceof final JSONObject jsono && jsono.has(FLOW_VERSION);
-        }
-        catch (IOException | JSONException ignored) {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        if (!jsonReport.getBoolean(FLOW_PASSED)) {
-            extractIssues(jsonReport.optJSONArray(ISSUES), report, issueBuilder);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void extractIssues(final JSONArray elements, final Report report,
-            final IssueBuilder issueBuilder) {
+    private void extractIssues(final JSONArray elements, final Report report, final IssueBuilder issueBuilder) {
         for (Object object : elements) {
             if (object instanceof final JSONObject issue) {
-                findFirstMessage(issue).ifPresent(
-                        jsonObject -> report.add(createIssueFromJsonObject(issue, jsonObject, issueBuilder)));
+                findFirstMessage(issue).ifPresent(jsonObject -> report.add(createIssueFromJsonObject(issue, jsonObject, issueBuilder)));
             }
         }
     }
@@ -85,22 +88,11 @@ public class FlowParser extends JsonIssueParser {
         if (message == null) {
             return Optional.empty();
         }
-
         return Optional.ofNullable(message.optJSONObject(0));
     }
 
-    private Issue createIssueFromJsonObject(final JSONObject issue, final JSONObject message,
-            final IssueBuilder issueBuilder) {
-        return issueBuilder
-                .setFileName(parseFileNameFromMessage(message))
-                .setType(parseType(issue))
-                .setSeverity(parseSeverity(issue))
-                .setLineStart(parseLocFromMessage(message, MESSAGE_LINE_START))
-                .setLineEnd(parseLocFromMessage(message, MESSAGE_LINE_END))
-                .setColumnStart(parseLocFromMessage(message, MESSAGE_COLUMN_START))
-                .setColumnEnd(parseLocFromMessage(message, MESSAGE_COLUMN_END))
-                .setMessage(parseMessageFromMessage(message))
-                .buildAndClean();
+    private Issue createIssueFromJsonObject(final JSONObject issue, final JSONObject message, final IssueBuilder issueBuilder) {
+        return issueBuilder.setFileName(parseFileNameFromMessage(message)).setType(parseType(issue)).setSeverity(parseSeverity(issue)).setLineStart(parseLocFromMessage(message, MESSAGE_LINE_START)).setLineEnd(parseLocFromMessage(message, MESSAGE_LINE_END)).setColumnStart(parseLocFromMessage(message, MESSAGE_COLUMN_START)).setColumnEnd(parseLocFromMessage(message, MESSAGE_COLUMN_END)).setMessage(parseMessageFromMessage(message)).buildAndClean();
     }
 
     /**

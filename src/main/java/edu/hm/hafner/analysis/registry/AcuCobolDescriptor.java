@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.AcuCobolParser;
  * @author Lorenz Munsch
  */
 class AcuCobolDescriptor extends ParserDescriptor {
+
     private static final String ID = "acu-cobol";
+
     private static final String NAME = "AcuCobol";
 
     AcuCobolDescriptor() {
@@ -18,6 +20,6 @@ class AcuCobolDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new AcuCobolParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

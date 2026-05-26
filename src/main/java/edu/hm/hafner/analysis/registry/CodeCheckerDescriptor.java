@@ -5,10 +5,11 @@ import edu.hm.hafner.analysis.parser.CodeCheckerParser;
 
 /**
  * A descriptor for the CodeChecker parser.
- *
  */
 class CodeCheckerDescriptor extends ParserDescriptor {
+
     private static final String ID = "code-checker";
+
     private static final String NAME = "CodeChecker";
 
     CodeCheckerDescriptor() {
@@ -17,6 +18,6 @@ class CodeCheckerDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CodeCheckerParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

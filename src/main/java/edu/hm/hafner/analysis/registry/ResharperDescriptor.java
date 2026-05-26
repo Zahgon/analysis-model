@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.ResharperInspectCodeAdapter;
  * @author Lorenz Munsch
  */
 class ResharperDescriptor extends ParserDescriptor {
+
     private static final String ID = "resharper";
+
     private static final String NAME = "Resharper Inspections";
 
     ResharperDescriptor() {
@@ -18,6 +20,6 @@ class ResharperDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new ResharperInspectCodeAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

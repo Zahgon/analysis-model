@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.KubeScoreParser;
  * @author Akash Manna
  */
 class KubeScoreDescriptor extends ParserDescriptor {
+
     private static final String ID = "kube-score";
+
     private static final String NAME = "KubeScore";
 
     KubeScoreDescriptor() {
@@ -18,22 +20,21 @@ class KubeScoreDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new KubeScoreParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/kube-score.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>kube-score score -o json &gt; kube-score.json</code> output.<br/>"
-                + "See <a href='https://github.com/zegl/kube-score'>kube-score on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/zegl/kube-score";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

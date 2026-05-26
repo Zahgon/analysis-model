@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.YuiCompressorParser;
  * @author Lorenz Munsch
  */
 class YuiCompressorDescriptor extends ParserDescriptor {
+
     private static final String ID = "yui";
+
     private static final String NAME = "YUI Compressor";
 
     YuiCompressorDescriptor() {
@@ -18,6 +20,6 @@ class YuiCompressorDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new YuiCompressorParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

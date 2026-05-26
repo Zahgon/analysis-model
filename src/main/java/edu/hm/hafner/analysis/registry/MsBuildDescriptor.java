@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.MsBuildParser;
  * @author Lorenz Munsch
  */
 class MsBuildDescriptor extends ParserDescriptor {
+
     private static final String ID = "msbuild";
+
     private static final String NAME = "MSBuild";
 
     MsBuildDescriptor() {
@@ -18,11 +20,11 @@ class MsBuildDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new MsBuildParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/dotnet/msbuild";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

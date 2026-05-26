@@ -2,12 +2,10 @@ package edu.hm.hafner.analysis.parser;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.Severity;
-
 import java.io.Serial;
 
 /**
@@ -27,22 +25,13 @@ import java.io.Serial;
  * @see <a href="https://github.com/projectatomic/dockerfile_lint">dockerlint</a>
  */
 public class DockerLintParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = -4077698163775928314L;
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        for (String severityGroupName : jsonReport.keySet()) {
-            var severityGroup = jsonReport.get(severityGroupName);
-            if (severityGroup instanceof final JSONObject object) {
-                var data = object.optJSONArray("data");
-                for (Object issue : data) {
-                    if (issue instanceof final JSONObject jsonObject) {
-                        report.add(convertToIssue(jsonObject, issueBuilder));
-                    }
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Issue convertToIssue(final JSONObject jsonIssue, final IssueBuilder builder) {
@@ -58,11 +47,11 @@ public class DockerLintParser extends JsonIssueParser {
             message.append(collapseReferenceUrl(refUrl));
         }
         builder.setMessage(message.toString());
-
         builder.setSeverity(toSeverity(jsonIssue.optString("level")));
         builder.setLineStart(jsonIssue.optInt("line", -1));
         builder.setCategory(jsonIssue.optString("label", null));
-        builder.setFileName("Dockerfile"); // simpler than reading "lineContent" & "instruction" & "count" & "regex"
+        // simpler than reading "lineContent" & "instruction" & "count" & "regex"
+        builder.setFileName("Dockerfile");
         return builder.buildAndClean();
     }
 
@@ -72,18 +61,20 @@ public class DockerLintParser extends JsonIssueParser {
             for (Object part : array) {
                 referenceUrl.append(part);
             }
-        }
-        else {
+        } else {
             referenceUrl.append(refUrl);
         }
         return referenceUrl.toString();
     }
 
     private Severity toSeverity(final String level) {
-        return switch (level) {
-            case "warn" -> Severity.WARNING_NORMAL;
-            case "error" -> Severity.WARNING_HIGH;
-            default -> Severity.WARNING_LOW;
+        return switch(level) {
+            case "warn" ->
+                Severity.WARNING_NORMAL;
+            case "error" ->
+                Severity.WARNING_HIGH;
+            default ->
+                Severity.WARNING_LOW;
         };
     }
 }

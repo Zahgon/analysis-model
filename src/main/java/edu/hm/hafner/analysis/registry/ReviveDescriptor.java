@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.ReviveParser;
  * @author Akash Manna
  */
 class ReviveDescriptor extends ParserDescriptor {
+
     private static final String ID = "revive";
+
     private static final String NAME = "Revive";
 
     ReviveDescriptor() {
@@ -18,22 +20,21 @@ class ReviveDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new ReviveParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/revive-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>revive -formatter json ./...</code> to generate JSON output.<br/>"
-                + "See <a href='https://github.com/mgechev/revive'>Revive on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/mgechev/revive";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

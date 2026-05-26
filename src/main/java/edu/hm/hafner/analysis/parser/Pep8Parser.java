@@ -3,13 +3,11 @@ package edu.hm.hafner.analysis.parser;
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
 import edu.hm.hafner.analysis.Severity;
 import edu.hm.hafner.util.LookaheadStream;
-
 import static edu.hm.hafner.analysis.Categories.*;
 
 /**
@@ -18,6 +16,7 @@ import static edu.hm.hafner.analysis.Categories.*;
  * @author Marvin Schütz
  */
 public class Pep8Parser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = -8444940209330966997L;
 
@@ -31,30 +30,19 @@ public class Pep8Parser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        var message = matcher.group(5);
-        var category = guessCategoryIfEmpty(matcher.group(4), message);
-
-        return builder.setFileName(matcher.group(1))
-                .setLineStart(matcher.group(2))
-                .setColumnStart(matcher.group(3))
-                .setCategory(category)
-                .setMessage(message)
-                .setSeverity(mapPriority(category))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isLineInteresting(final String line) {
-        return line.contains(":");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Severity mapPriority(final String priority) {
         if (priority.contains("E")) {
             return Severity.WARNING_NORMAL;
-        }
-        else {
+        } else {
             return Severity.WARNING_LOW;
         }
     }

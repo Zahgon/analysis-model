@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.parser;
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
@@ -20,10 +19,11 @@ import edu.hm.hafner.util.LookaheadStream;
  * </p>
  */
 public class CodeCheckerParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = -3015592762345283582L;
-    private static final String CODE_CHECKER_DEFECT_PATTERN =
-            "^\\[(?<severity>CRITICAL|HIGH|MEDIUM|LOW|UNSPECIFIED|STYLE)\\] (?<path>.+):(?<line>\\d+):(?<column>\\d+): (?<message>.*?) \\[(?<category>[^\\s]*?)\\]$";
+
+    private static final String CODE_CHECKER_DEFECT_PATTERN = "^\\[(?<severity>CRITICAL|HIGH|MEDIUM|LOW|UNSPECIFIED|STYLE)\\] (?<path>.+):(?<line>\\d+):(?<column>\\d+): (?<message>.*?) \\[(?<category>[^\\s]*?)\\]$";
 
     /**
      * Creates a new instance of {@link CodeCheckerParser}.
@@ -33,16 +33,8 @@ public class CodeCheckerParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        var severity = getSeverity(matcher.group("severity"));
-        return builder.setFileName(matcher.group("path"))
-                .setSeverity(severity)
-                .setLineStart(matcher.group("line"))
-                .setColumnStart(matcher.group("column"))
-                .setCategory(matcher.group("category"))
-                .setMessage(matcher.group("message"))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Severity getSeverity(final String severityText) {

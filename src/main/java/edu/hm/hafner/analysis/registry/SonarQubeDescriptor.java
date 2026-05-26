@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis.registry;
 
 import java.util.Collection;
-
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.parser.SonarQubeDiffParser;
 import edu.hm.hafner.analysis.parser.SonarQubeIssuesParser;
@@ -12,7 +11,9 @@ import edu.hm.hafner.analysis.parser.SonarQubeIssuesParser;
  * @author Lorenz Munsch
  */
 class SonarQubeDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "sonar";
+
     private static final String NAME = "SonarQube Issues";
 
     SonarQubeDescriptor() {
@@ -21,11 +22,11 @@ class SonarQubeDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return asList(new SonarQubeIssuesParser(), new SonarQubeDiffParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/sonar-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

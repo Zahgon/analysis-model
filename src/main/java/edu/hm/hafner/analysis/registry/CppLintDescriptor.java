@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CppLintParser;
  * @author Lorenz Munsch
  */
 class CppLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "cpplint";
+
     private static final String NAME = "Cpplint";
 
     CppLintDescriptor() {
@@ -18,11 +20,11 @@ class CppLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CppLintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "You need to use the Eclipse format with the option <code>--output=eclipse</code>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.BanditAdapter;
  * @author Ullrich Hafner
  */
 class BanditDescriptor extends ParserDescriptor {
+
     private static final String ID = "bandit";
+
     private static final String NAME = "Bandit";
 
     BanditDescriptor() {
@@ -18,16 +20,16 @@ class BanditDescriptor extends ParserDescriptor {
 
     @Override
     public String getUrl() {
-        return "https://github.com/PyCQA/bandit";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/PyCQA/bandit/main/logo/logo.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueParser create(final Option... options) {
-        return new BanditAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

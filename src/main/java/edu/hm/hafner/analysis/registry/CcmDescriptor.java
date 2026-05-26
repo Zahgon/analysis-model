@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CcmParser;
  * @author Lorenz Munsch
  */
 class CcmDescriptor extends ParserDescriptor {
+
     private static final String ID = "ccm";
+
     private static final String NAME = "CCM";
 
     CcmDescriptor() {
@@ -18,6 +20,6 @@ class CcmDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CcmParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

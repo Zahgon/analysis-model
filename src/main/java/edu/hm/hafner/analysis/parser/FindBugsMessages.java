@@ -6,10 +6,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.apache.commons.lang3.StringUtils;
 import org.xml.sax.SAXException;
-
 import edu.hm.hafner.analysis.SecureDigester;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
@@ -21,10 +19,14 @@ import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
  */
 @SuppressWarnings("PMD.DataClass")
 public final class FindBugsMessages {
+
     private static final String NO_MESSAGE_FOUND = "no message found";
 
-    /** Maps a key to HTML description. */
+    /**
+     * Maps a key to HTML description.
+     */
     private final Map<String, String> messages = new HashMap<>();
+
     private final Map<String, String> shortMessages = new HashMap<>();
 
     /**
@@ -37,14 +39,12 @@ public final class FindBugsMessages {
             loadMessages("messages.xml", messages, shortMessages);
             loadMessages("fb-contrib-messages.xml", messages, shortMessages);
             loadMessages("find-sec-bugs-messages.xml", messages, shortMessages);
-        }
-        catch (Exception ignored) {
+        } catch (Exception ignored) {
             // ignore failures
         }
     }
 
-    private void loadMessages(final String fileName, final Map<String, String> messagesCache,
-            final Map<String, String> shortMessagesCache) throws IOException, SAXException {
+    private void loadMessages(final String fileName, final Map<String, String> messagesCache, final Map<String, String> shortMessagesCache) throws IOException, SAXException {
         try (var file = FindBugsMessages.class.getResourceAsStream("findbugs/" + fileName)) {
             List<Pattern> patterns = parse(file);
             for (Pattern pattern : patterns) {
@@ -67,20 +67,7 @@ public final class FindBugsMessages {
      *         if we can't read the file
      */
     public List<Pattern> parse(final InputStream file) throws IOException, SAXException {
-        var digester = new SecureDigester(FindBugsMessages.class);
-        List<Pattern> patterns = new ArrayList<>();
-        digester.push(patterns);
-
-        var startPattern = "*/BugPattern";
-        digester.addObjectCreate(startPattern, Pattern.class);
-        digester.addSetProperties(startPattern);
-        digester.addCallMethod("*/BugPattern/Details", "setDescription", 0);
-        digester.addCallMethod("*/BugPattern/ShortDescription", "setShortDescription", 0);
-        digester.addSetNext(startPattern, "add");
-
-        digester.parse(file);
-
-        return patterns;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +78,7 @@ public final class FindBugsMessages {
      * @return a HTML description
      */
     public String getMessage(final String name) {
-        return StringUtils.defaultIfEmpty(messages.get(name), NO_MESSAGE_FOUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +89,7 @@ public final class FindBugsMessages {
      * @return a HTML description for the specified bug.
      */
     public String getShortMessage(final String name) {
-        return StringUtils.defaultIfEmpty(shortMessages.get(name), NO_MESSAGE_FOUND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +98,7 @@ public final class FindBugsMessages {
      * @return the number of stored messages (English locale)
      */
     public int size() {
-        return messages.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,10 +107,13 @@ public final class FindBugsMessages {
      * @author Ullrich Hafner
      */
     public static class Pattern {
+
         @CheckForNull
         private String type;
+
         @CheckForNull
         private String description;
+
         @CheckForNull
         private String shortDescription;
 
@@ -133,7 +123,7 @@ public final class FindBugsMessages {
          * @return the type
          */
         public String getType() {
-            return StringUtils.defaultString(type);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -143,7 +133,7 @@ public final class FindBugsMessages {
          *         the value to set
          */
         public void setType(@CheckForNull final String type) {
-            this.type = type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -152,7 +142,7 @@ public final class FindBugsMessages {
          * @return the description
          */
         public String getDescription() {
-            return StringUtils.defaultString(description);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -162,7 +152,7 @@ public final class FindBugsMessages {
          *         the value to set
          */
         public void setDescription(@CheckForNull final String description) {
-            this.description = description;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -171,7 +161,7 @@ public final class FindBugsMessages {
          * @return the shortDescription
          */
         public String getShortDescription() {
-            return StringUtils.defaultString(shortDescription);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -181,7 +171,7 @@ public final class FindBugsMessages {
          *         the value to set
          */
         public void setShortDescription(@CheckForNull final String shortDescription) {
-            this.shortDescription = shortDescription;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

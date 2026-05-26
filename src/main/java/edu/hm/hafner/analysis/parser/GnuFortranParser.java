@@ -5,7 +5,6 @@ import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
 import edu.hm.hafner.analysis.Severity;
 import edu.hm.hafner.util.LookaheadStream;
-
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -17,6 +16,7 @@ import java.util.regex.Pattern;
  * @author Mat Cross.
  */
 public class GnuFortranParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = -1473951397615098271L;
 
@@ -26,17 +26,31 @@ public class GnuFortranParser extends LookaheadParser {
      * GCC 4.2 and newer.
      */
     private static final String MESSAGE_START_REGEX = "(?s)^(.+\\.[^:]+):(\\d+)(?:\\.(\\d+)(?:-(\\d+))?)?:";
-    // file:file followed by Optional coulm and range followed by a colon.
 
-    /** Include lines between message start and end. */
+    // file:file followed by Optional coulm and range followed by a colon.
+    /**
+     * Include lines between message start and end.
+     */
     private static final String INCLUDE_LINE_REGEX = "(?: {4}Included at .+)";
-    /** Simple regex to match any non empty lines which are required before the message end. */
+
+    /**
+     * Simple regex to match any non empty lines which are required before the message end.
+     */
     private static final String NON_EMPTY_LINE_REGEX = ".+";
-    /** Simple regex to match any lines which are completely empty. */
+
+    /**
+     * Simple regex to match any lines which are completely empty.
+     */
     private static final String EMPTY_LINE_REGEX = "^$";
-    /** Optional part of the category. */
+
+    /**
+     * Optional part of the category.
+     */
     private static final Pattern MESSAGE_TRIM_PATTERN = Pattern.compile(" at \\(\\d\\)");
-    /** Regex to match the category and the actual error message itself. */
+
+    /**
+     * Regex to match the category and the actual error message itself.
+     */
     private static final Pattern ERROR_MESSAGE_PATTERN = Pattern.compile("(Warning|Error|Fatal Error|Internal Error at \\(1\\)):\\s?(.*)");
 
     /**
@@ -60,59 +74,6 @@ public class GnuFortranParser extends LookaheadParser {
      */
     @Override
     protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
-        // Gather location of the error.
-
-        // Match all include lines
-        while (lookahead.hasNext(INCLUDE_LINE_REGEX)) {
-            lookahead.next();
-        }
-
-        // Optional include lines are followed by one empty line.
-        if (!lookahead.hasNext(EMPTY_LINE_REGEX)) {
-            return Optional.empty();
-        }
-        lookahead.next(); // Consume the empty line.
-
-        // Check for two non empty lines now, one for the offending line one for a numbered indicator.
-        if (!lookahead.hasNext(NON_EMPTY_LINE_REGEX)) {
-            return Optional.empty();
-        }
-        lookahead.next(); // Consume after match.
-
-        if (!lookahead.hasNext(NON_EMPTY_LINE_REGEX)) {
-            return Optional.empty();
-        }
-        lookahead.next(); // Consume after match.
-
-        if (!lookahead.hasNext()) {
-            // Missing error message line.
-            return Optional.empty();
-        }
-
-        var errorMessageLine = lookahead.peekNext();
-        var messageMatcher = ERROR_MESSAGE_PATTERN.matcher(errorMessageLine);
-        if (!messageMatcher.matches()) {
-            // Invalid message line.
-            return Optional.empty();
-        }
-        lookahead.next();
-
-        // Get the category (warning, error, ...) and message and trim location references.
-        var category = MESSAGE_TRIM_PATTERN.matcher(messageMatcher.group(1)).replaceAll("");
-        var message = MESSAGE_TRIM_PATTERN.matcher(messageMatcher.group(2)).replaceAll("");
-
-        // If the message was not directly in the previous line, interpret the last line of the matched text as message.
-        if (message.isEmpty() && lookahead.hasNext()) {
-            message = MESSAGE_TRIM_PATTERN.matcher(lookahead.next()).replaceAll("");
-        }
-
-        return builder.setFileName(matcher.group(1))
-                .setLineStart(matcher.group(2))
-                .setColumnStart(matcher.group(3))
-                .setColumnEnd(matcher.group(4))
-                .setCategory(category)
-                .setMessage(message)
-                .setSeverity(Severity.guessFromString(category))
-                .buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

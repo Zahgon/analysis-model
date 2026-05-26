@@ -3,16 +3,13 @@ package edu.hm.hafner.analysis.parser;
 import org.apache.commons.lang3.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.Severity;
-
 import j2html.tags.ContainerTag;
 import j2html.tags.DomContent;
 import java.io.Serial;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -21,28 +18,20 @@ import static j2html.TagCreator.*;
  * @author Ulrich Grave
  */
 public class EsLintParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = -2455926786089596397L;
 
     // Parser for eslint --format json-with-metadata
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        var results = jsonReport.getJSONArray("results");
-        for (Object result : results) {
-            if (result instanceof JSONObject object) {
-                parseMessages(report, object, issueBuilder);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Parser for eslint --format json
     @Override
     protected void parseJsonArray(final Report report, final JSONArray jsonReport, final IssueBuilder issueBuilder) {
-        for (Object issue : jsonReport) {
-            if (issue instanceof JSONObject object) {
-                parseMessages(report, object, issueBuilder);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseMessages(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
@@ -56,16 +45,7 @@ public class EsLintParser extends JsonIssueParser {
     }
 
     private Issue convertToIssue(final JSONObject jsonIssue, final IssueBuilder issueBuilder) {
-        return issueBuilder
-                .setType(jsonIssue.optString("ruleId", "None"))
-                .setMessage(jsonIssue.optString("message", "n/a"))
-                .setDescription(formatDescription(jsonIssue))
-                .setSeverity(toSeverity(jsonIssue.optInt("severity")))
-                .setLineStart(jsonIssue.optInt("line"))
-                .setColumnStart(jsonIssue.optInt("column"))
-                .setLineEnd(jsonIssue.optInt("endLine"))
-                .setColumnEnd(jsonIssue.optInt("endColumn"))
-                .build();
+        return issueBuilder.setType(jsonIssue.optString("ruleId", "None")).setMessage(jsonIssue.optString("message", "n/a")).setDescription(formatDescription(jsonIssue)).setSeverity(toSeverity(jsonIssue.optInt("severity"))).setLineStart(jsonIssue.optInt("line")).setColumnStart(jsonIssue.optInt("column")).setLineEnd(jsonIssue.optInt("endLine")).setColumnEnd(jsonIssue.optInt("endColumn")).build();
     }
 
     private static String formatDescription(final JSONObject jsonIssue) {
@@ -99,8 +79,7 @@ public class EsLintParser extends JsonIssueParser {
     private static Severity toSeverity(final int severity) {
         if (severity == 1) {
             return Severity.WARNING_NORMAL;
-        }
-        else {
+        } else {
             return Severity.ERROR;
         }
     }

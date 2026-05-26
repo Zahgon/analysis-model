@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.KyvernoParser;
  * @author Akash Manna
  */
 class KyvernoDescriptor extends ParserDescriptor {
+
     private static final String ID = "kyverno";
+
     private static final String NAME = "Kyverno";
 
     KyvernoDescriptor() {
@@ -18,22 +20,21 @@ class KyvernoDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new KyvernoParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/kyverno-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>kyverno apply policy.yaml resource.yaml --output json</code> to generate JSON output.<br/>"
-                + "See <a href='https://kyverno.io/docs/kyverno-cli/commands/apply/'>Kyverno CLI documentation</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://kyverno.io/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

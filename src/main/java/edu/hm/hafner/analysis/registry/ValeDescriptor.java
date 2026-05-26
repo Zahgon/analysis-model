@@ -7,7 +7,9 @@ import edu.hm.hafner.analysis.parser.ValeParser;
  * Descriptor for the vale prose linter.
  */
 public class ValeDescriptor extends ParserDescriptor {
+
     private static final String ID = "vale";
+
     private static final String NAME = "Vale";
 
     ValeDescriptor() {
@@ -16,21 +18,21 @@ public class ValeDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new ValeParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/vale-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://vale.sh/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Reads vale report files. Use the flag --output=JSON";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

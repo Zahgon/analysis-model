@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.EmbeddedEngineerParser;
  * @author Eva Habeeb
  */
 class EmbeddedEngineerDescriptor extends ParserDescriptor {
+
     private static final String ID = "embedded-engineer";
+
     private static final String NAME = "Embedded Engineer Tool";
 
     EmbeddedEngineerDescriptor() {
@@ -18,11 +20,11 @@ class EmbeddedEngineerDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new EmbeddedEngineerParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.lieberlieber.com/embedded-engineer/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

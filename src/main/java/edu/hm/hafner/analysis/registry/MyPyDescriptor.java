@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.MyPyAdapter;
  * @author Lorenz Munsch
  */
 class MyPyDescriptor extends ParserDescriptor {
+
     private static final String ID = "mypy";
+
     private static final String NAME = "MyPy";
 
     MyPyDescriptor() {
@@ -18,11 +20,11 @@ class MyPyDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new MyPyAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://mypy-lang.org/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

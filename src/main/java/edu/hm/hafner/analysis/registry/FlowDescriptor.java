@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.FlowParser;
  * @author Lorenz Munsch
  */
 class FlowDescriptor extends ParserDescriptor {
+
     private static final String ID = "flow";
+
     private static final String NAME = "Flow";
 
     FlowDescriptor() {
@@ -18,16 +20,16 @@ class FlowDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new FlowParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://flow.org/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/facebook/flow/main/website/static/img/logo.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

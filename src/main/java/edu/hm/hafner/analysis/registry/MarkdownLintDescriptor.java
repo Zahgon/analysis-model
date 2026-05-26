@@ -5,11 +5,13 @@ import edu.hm.hafner.analysis.parser.MarkdownLintParser;
 
 /**
  * A descriptor for markdownlint JSON reports.
- * 
+ *
  * @author Akash Manna
  */
 class MarkdownLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "markdownlint";
+
     private static final String NAME = "MarkdownLint";
 
     MarkdownLintDescriptor() {
@@ -18,17 +20,16 @@ class MarkdownLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new MarkdownLintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>markdownlint-cli2 --json</code> output.<br/>"
-                + "See <a href='https://github.com/DavidAnson/markdownlint'>markdownlint on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/DavidAnson/markdownlint";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

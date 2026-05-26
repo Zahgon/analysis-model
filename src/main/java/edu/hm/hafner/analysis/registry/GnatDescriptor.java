@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.GnatParser;
  * @author Lorenz Munsch
  */
 class GnatDescriptor extends ParserDescriptor {
+
     private static final String ID = "gnat";
+
     private static final String NAME = "Ada Compiler (gnat)";
 
     GnatDescriptor() {
@@ -18,6 +20,6 @@ class GnatDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new GnatParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

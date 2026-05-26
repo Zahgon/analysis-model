@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.PsalmParser;
  * @author Akash Manna
  */
 class PsalmDescriptor extends ParserDescriptor {
+
     private static final String ID = "psalm";
+
     private static final String NAME = "Psalm";
 
     PsalmDescriptor() {
@@ -18,22 +20,21 @@ class PsalmDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PsalmParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/psalm-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>psalm --output-format=json > psalm-report.json</code> to generate JSON output."
-                + " See <a href='https://github.com/vimeo/psalm'>Psalm on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://psalm.dev/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -5,7 +5,6 @@ import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
 import edu.hm.hafner.util.LookaheadStream;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -17,6 +16,7 @@ import java.util.regex.Pattern;
  * @author Derrick Gibelyou
  */
 public class MentorParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = -3730787747172209082L;
 
@@ -30,22 +30,19 @@ public class MentorParser extends LookaheadParser {
      * The second group matches an optional filename in the form of filename.sv(line-number).
      * The third group matches the rest of the message.
      */
-    private static final Pattern VSIM_PATTERN = Pattern.compile(
-            "\\((?<category>v\\w+-\\d+)\\)(?: (?<filename>\\S*)\\((?<line>\\d+)\\):)? (?<message>.*)");
+    private static final Pattern VSIM_PATTERN = Pattern.compile("\\((?<category>v\\w+-\\d+)\\)(?: (?<filename>\\S*)\\((?<line>\\d+)\\):)? (?<message>.*)");
 
     /**
      * The first capture group matches the filename
      * The second group matches the line number.
      */
-    private static final Pattern VLOG_FILE_PATTERN = Pattern.compile(
-            "(?<filename>\\S*)\\((?<line>\\d+)\\):");
+    private static final Pattern VLOG_FILE_PATTERN = Pattern.compile("(?<filename>\\S*)\\((?<line>\\d+)\\):");
 
     /**
      * The first capture group matches the warning type such as "vlog-###" or "vsim-###".
      * The second group matches the rest of the message.
      */
-    private static final Pattern VLOG_TYPE_PATTERN = Pattern.compile(
-            "\\((?<category>v\\w+-\\d+)\\) (?<message>.*)");
+    private static final Pattern VLOG_TYPE_PATTERN = Pattern.compile("\\((?<category>v\\w+-\\d+)\\) (?<message>.*)");
 
     /**
      * The first capture group matches the timestamp for the message on the previous line.
@@ -54,8 +51,7 @@ public class MentorParser extends LookaheadParser {
      * The next capture group captures the path of the module.
      * The next capture groups capture the File name and Line number.
      */
-    private static final Pattern TIME_FILE_PATTERN = Pattern.compile(
-            "# {4}Time: (?<simtime>\\d* \\ws)(?: {2}Iteration: \\d+)? {2}\\w*: (?<module>.\\S*)(?: File: (?<filename>\\S+))?(?: Line: (?<line>\\d+))?.*");
+    private static final Pattern TIME_FILE_PATTERN = Pattern.compile("# {4}Time: (?<simtime>\\d* \\ws)(?: {2}Iteration: \\d+)? {2}\\w*: (?<module>.\\S*)(?: File: (?<filename>\\S+))?(?: Line: (?<line>\\d+))?.*");
 
     /**
      * Creates a parser for MentorGraphics Modelsim/Questa logs.
@@ -65,24 +61,8 @@ public class MentorParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-                                          final IssueBuilder builder) {
-        clearBuilder(builder);
-
-        builder.guessSeverity(matcher.group("priority"));
-
-        var message = matcher.group("message");
-        if (message.contains("while parsing file")) {
-            parseLongVlogMessage(lookahead, builder);
-        }
-        else if (message.contains("vlog-") || message.contains("vopt-")) {
-            parseVlogMessage(builder, message);
-        }
-        else {
-            parseVsimMessage(lookahead, builder, message);
-        }
-
-        return builder.buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseLongVlogMessage(final LookaheadStream lookahead, final IssueBuilder builder) {
@@ -114,7 +94,6 @@ public class MentorParser extends LookaheadParser {
 
     private void parseVsimMessage(final LookaheadStream lookahead, final IssueBuilder builder, final String message) {
         builder.setDescription(parseSimTime(lookahead, builder));
-
         var parsedMessage = message;
         // If we can refine the message, the do.
         // Else just return what we got passed.
@@ -132,9 +111,7 @@ public class MentorParser extends LookaheadParser {
     private String parseSimTime(final LookaheadStream lookahead, final IssueBuilder builder) {
         var description = new StringBuilder();
         var timeLine = "";
-        while (lookahead.hasNext()
-                && lookahead.peekNext().startsWith("# ")
-                && !lookahead.peekNext().startsWith("# **")) {
+        while (lookahead.hasNext() && lookahead.peekNext().startsWith("# ") && !lookahead.peekNext().startsWith("# **")) {
             timeLine = lookahead.next();
             if (timeLine.startsWith("#    Time:")) {
                 break;
@@ -160,6 +137,6 @@ public class MentorParser extends LookaheadParser {
 
     @Override
     protected boolean isLineInteresting(final String line) {
-        return line.startsWith("# ** ") || line.startsWith("** ");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

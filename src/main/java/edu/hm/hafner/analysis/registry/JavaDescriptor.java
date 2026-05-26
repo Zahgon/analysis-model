@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis.registry;
 
 import java.util.Collection;
-
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.parser.AntJavacParser;
 import edu.hm.hafner.analysis.parser.JavacParser;
@@ -12,7 +11,9 @@ import edu.hm.hafner.analysis.parser.JavacParser;
  * @author Lorenz Munsch
  */
 class JavaDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "java";
+
     private static final String NAME = "Java Compiler";
 
     JavaDescriptor() {
@@ -21,6 +22,6 @@ class JavaDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return asList(new JavacParser(), new AntJavacParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

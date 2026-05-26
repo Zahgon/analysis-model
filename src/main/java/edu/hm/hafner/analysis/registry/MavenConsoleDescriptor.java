@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.MavenConsoleParser;
  * @author Lorenz Munsch
  */
 class MavenConsoleDescriptor extends ParserDescriptor {
+
     private static final String ID = "maven-warnings";
+
     private static final String NAME = "Maven";
 
     MavenConsoleDescriptor() {
@@ -18,11 +20,11 @@ class MavenConsoleDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new MavenConsoleParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://maven.apache.org/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

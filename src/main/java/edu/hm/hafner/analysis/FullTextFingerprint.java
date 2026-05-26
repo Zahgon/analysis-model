@@ -1,12 +1,9 @@
 package edu.hm.hafner.analysis;
 
 import org.apache.commons.lang3.StringUtils;
-
 import com.google.errorprone.annotations.MustBeClosed;
-
 import edu.hm.hafner.util.VisibleForTesting;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
@@ -25,14 +22,21 @@ import java.util.stream.Stream;
  * @author Ullrich Hafner
  */
 public class FullTextFingerprint {
-    /** Number of lines before and after current line to consider. */
+
+    /**
+     * Number of lines before and after current line to consider.
+     */
     private static final int DEFAULT_LINES_LOOK_AHEAD = 3;
+
     private static final int LINE_RANGE_BUFFER_SIZE = 1000;
+
     private static final char[] HEX_CHARACTERS = "0123456789ABCDEF".toCharArray();
 
     @SuppressWarnings("PMD.AvoidMessageDigestField")
     private final MessageDigest digest;
+
     private final FileSystem fileSystem;
+
     private final int linesLookAhead;
 
     /**
@@ -58,9 +62,9 @@ public class FullTextFingerprint {
         this.fileSystem = fileSystem;
         this.linesLookAhead = linesLookAhead;
         try {
-            digest = MessageDigest.getInstance("MD5"); // lgtm [java/weak-cryptographic-algorithm]
-        }
-        catch (NoSuchAlgorithmException e) {
+            // lgtm [java/weak-cryptographic-algorithm]
+            digest = MessageDigest.getInstance("MD5");
+        } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }
     }
@@ -83,23 +87,17 @@ public class FullTextFingerprint {
      *         if the file could not be read
      */
     public String compute(final String fileName, final int line, final Charset charset) throws IOException {
-        try (Stream<String> lines = fileSystem.readLinesFromFile(fileName, charset)) {
-            return createFingerprint(line, lines, charset);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     String getFallbackFingerprint(final String fileName) {
-        return String.format(Locale.ENGLISH, "%x", fileName.hashCode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
     String createFingerprint(final int line, final Stream<String> lines, final Charset charset) {
-        var context = extractContext(line, lines.iterator());
-        lines.close();
-        digest.update(context.getBytes(charset));
-
-        return asHex(digest.digest()).toUpperCase(Locale.ENGLISH);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String asHex(final byte[] bytes) {
@@ -114,29 +112,14 @@ public class FullTextFingerprint {
 
     @VisibleForTesting
     String extractContext(final int affectedLine, final Iterator<String> lines) {
-        if (affectedLine < 0) {
-            return StringUtils.EMPTY;
-        }
-
-        int start = computeStartLine(affectedLine);
-
-        var context = new StringBuilder(LINE_RANGE_BUFFER_SIZE);
-        int line = 1;
-        for (; lines.hasNext() && line < start - linesLookAhead; line++) {
-            lines.next(); // skip the first lines
-        }
-        for (; lines.hasNext() && line <= start + linesLookAhead; line++) {
-            context.append(lines.next());
-        }
-
-        return context.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int computeStartLine(final int affectedLine) {
-        if (affectedLine == 0) { // indicates the whole file
+        if (affectedLine == 0) {
+            // indicates the whole file
             return linesLookAhead + 1;
-        }
-        else {
+        } else {
             return affectedLine;
         }
     }
@@ -146,10 +129,10 @@ public class FullTextFingerprint {
      */
     @VisibleForTesting
     static class FileSystem {
+
         @MustBeClosed
-        Stream<String> readLinesFromFile(final String fileName, final Charset charset)
-                throws IOException, InvalidPathException {
-            return Files.lines(Path.of(fileName), charset);
+        Stream<String> readLinesFromFile(final String fileName, final Charset charset) throws IOException, InvalidPathException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

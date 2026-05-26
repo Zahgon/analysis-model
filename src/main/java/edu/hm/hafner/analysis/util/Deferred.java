@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis.util;
 
 import java.util.function.Supplier;
-
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 
 /**
@@ -11,6 +10,7 @@ import edu.umd.cs.findbugs.annotations.CheckForNull;
  *         type of the instance
  */
 public final class Deferred<T> {
+
     private final Supplier<T> supplier;
 
     @SuppressWarnings("PMD.AvoidUsingVolatile")
@@ -33,11 +33,6 @@ public final class Deferred<T> {
      * @return the instance
      */
     public T get() {
-        var tmp = object;
-        if (tmp == null) {
-            tmp = supplier.get();
-        }
-        object = tmp;
-        return tmp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,12 +1,9 @@
 package edu.hm.hafner.analysis;
 
 import org.apache.commons.io.input.BOMInputStream;
-
 import com.google.errorprone.annotations.MustBeClosed;
-
 import edu.hm.hafner.util.SecureXmlParserFactory;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -25,10 +22,14 @@ import java.nio.file.Path;
  * @author Ullrich Hafner
  */
 public class FileReaderFactory extends ReaderFactory {
+
     private final Path file;
+
     private final String fileName;
+
     @CheckForNull
     private Charset charset;
+
     private final boolean isCharsetUndetected;
 
     /**
@@ -41,7 +42,6 @@ public class FileReaderFactory extends ReaderFactory {
      */
     public FileReaderFactory(final Path file, @CheckForNull final Charset charset) {
         super(StandardCharsets.UTF_8);
-
         this.file = file;
         this.charset = charset;
         isCharsetUndetected = charset == null;
@@ -59,22 +59,10 @@ public class FileReaderFactory extends ReaderFactory {
     }
 
     @SuppressWarnings("PMD.CloseResource")
-    @Override @MustBeClosed
+    @Override
+    @MustBeClosed
     public Reader create() {
-        try {
-            if (isCharsetUndetected) {
-                charset = detectCharset(Files.newInputStream(file));
-            }
-            var inputStream = Files.newInputStream(file);
-            var bomInputStream = BOMInputStream.builder().setInputStream(inputStream).get();
-            return new InputStreamReader(bomInputStream, getCharset());
-        }
-        catch (FileNotFoundException | InvalidPathException exception) {
-            throw new ParsingException(exception, "Can't find file '%s'", fileName);
-        }
-        catch (IOException | UncheckedIOException exception) {
-            throw new ParsingException(exception, "Can't open file '%s'", fileName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CheckForNull
@@ -85,11 +73,9 @@ public class FileReaderFactory extends ReaderFactory {
             if (encodingTitle != null) {
                 return Charset.forName(encodingTitle);
             }
-        }
-        catch (IllegalArgumentException ignore) {
+        } catch (IllegalArgumentException ignore) {
             // Ignore it the charset couldn't be detected
         }
-
         return null;
     }
 
@@ -100,14 +86,11 @@ public class FileReaderFactory extends ReaderFactory {
      */
     @Override
     public String getFileName() {
-        return fileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Charset getCharset() {
-        if (charset == null) {
-            return super.getCharset();
-        }
-        return charset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

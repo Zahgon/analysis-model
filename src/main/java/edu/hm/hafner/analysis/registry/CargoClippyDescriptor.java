@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CargoClippyParser;
  * @author Ullrich Hafner
  */
 class CargoClippyDescriptor extends ParserDescriptor {
+
     private static final String ID = "clippy";
+
     private static final String NAME = "Cargo Clippy";
 
     CargoClippyDescriptor() {
@@ -18,11 +20,11 @@ class CargoClippyDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CargoClippyParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/rust-lang/rust-clippy";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

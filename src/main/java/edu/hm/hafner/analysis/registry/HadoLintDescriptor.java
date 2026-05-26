@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.HadoLintParser;
  * @author Lorenz Munsch
  */
 class HadoLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "hadolint";
+
     private static final String NAME = "HadoLint";
 
     HadoLintDescriptor() {
@@ -18,17 +20,16 @@ class HadoLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new HadoLintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>hadolint --format json Dockerfile</code> output.<br/>"
-                + "See <a href='https://github.com/hadolint/hadolint'>hadolint on Github</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/hadolint/hadolint";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

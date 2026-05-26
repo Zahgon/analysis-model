@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.AnsibleLaterAdapter;
  * @author Ullrich Hafner
  */
 class AnsibleLaterDescriptor extends ParserDescriptor {
+
     private static final String ID = "ansible-later";
+
     private static final String NAME = "Ansible Later";
 
     AnsibleLaterDescriptor() {
@@ -18,21 +20,21 @@ class AnsibleLaterDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new AnsibleLaterAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use -p flag.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/thegeeklab/ansible-later";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/benc-uk/icon-collection/master/logos/ansible.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,12 +3,9 @@ package edu.hm.hafner.analysis;
 import org.apache.commons.lang3.StringUtils;
 import org.w3c.dom.Document;
 import org.xml.sax.helpers.DefaultHandler;
-
 import com.google.errorprone.annotations.MustBeClosed;
-
 import edu.hm.hafner.util.SecureXmlParserFactory;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.Reader;
@@ -25,15 +22,16 @@ import java.util.stream.Stream;
  * @author Ullrich Hafner
  */
 public abstract class ReaderFactory {
+
     private static final Function<String, String> IDENTITY = Function.identity();
 
     private final Charset charset;
+
     private final Function<String, String> lineMapper;
 
-    private static final Pattern ANSI_COLOR_CODES
-            = Pattern.compile("\u001B\\[[;\\d]*[ -/]*[@-~]");
-    private static final Function<String, String> REMOVE_COLOR_CODES
-            = string -> ANSI_COLOR_CODES.matcher(string).replaceAll(StringUtils.EMPTY);
+    private static final Pattern ANSI_COLOR_CODES = Pattern.compile("\u001B\\[[;\\d]*[ -/]*[@-~]");
+
+    private static final Function<String, String> REMOVE_COLOR_CODES = string -> ANSI_COLOR_CODES.matcher(string).replaceAll(StringUtils.EMPTY);
 
     /**
      * Creates a new factory to read a resource with a given charset.
@@ -81,21 +79,9 @@ public abstract class ReaderFactory {
      *         if the file could not be read
      */
     @MustBeClosed
-    @SuppressWarnings({"MustBeClosedChecker", "PMD.CloseResource"})
+    @SuppressWarnings({ "MustBeClosedChecker", "PMD.CloseResource" })
     public Stream<String> readStream() {
-        try {
-            var reader = new BufferedReader(create());
-            Stream<String> stringStream = reader.lines().onClose(closeReader(reader));
-            if (hasLineMapper()) {
-                return stringStream.map(lineMapper);
-            }
-            else {
-                return stringStream;
-            }
-        }
-        catch (UncheckedIOException e) {
-            throw new ParsingException(e, this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("illegalcatch")
@@ -103,8 +89,7 @@ public abstract class ReaderFactory {
         return () -> {
             try {
                 closeable.close();
-            }
-            catch (Exception e) {
+            } catch (Exception e) {
                 throw new ParsingException(e, this);
             }
         };
@@ -123,12 +108,7 @@ public abstract class ReaderFactory {
      *         if the file could not be read
      */
     public String readString() {
-        try (Stream<String> lines = readStream()) {
-            return lines.collect(Collectors.joining("\n"));
-        }
-        catch (UncheckedIOException exception) {
-            throw new ParsingException(exception, this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,13 +119,7 @@ public abstract class ReaderFactory {
      *         if the file could not be parsed
      */
     public Document readDocument() {
-        try (var reader = create()) {
-            var parserFactory = new SecureXmlParserFactory();
-            return parserFactory.readDocument(reader, getCharset());
-        }
-        catch (IOException | SecureXmlParserFactory.ParsingException exception) {
-            throw new ParsingException(exception, this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -154,7 +128,7 @@ public abstract class ReaderFactory {
      * @return the character set
      */
     public Charset getCharset() {
-        return charset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,11 +141,6 @@ public abstract class ReaderFactory {
      *         if the file could not be parsed
      */
     public void parse(final DefaultHandler handler) {
-        try (var reader = create()) {
-            new SecureXmlParserFactory().parse(reader, getCharset(), handler);
-        }
-        catch (IOException | SecureXmlParserFactory.ParsingException exception) {
-            throw new ParsingException(exception, this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,11 +2,9 @@ package edu.hm.hafner.analysis.parser;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
-
 import java.io.Serial;
 
 /**
@@ -17,29 +15,31 @@ import java.io.Serial;
  * @see <a href="https://github.com/bridgecrewio/checkov">Checkov on GitHub</a>
  */
 public class CheckovParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = 1066649332927543406L;
 
     private static final String RESULTS = "results";
+
     private static final String FAILED_CHECKS = "failed_checks";
+
     private static final String CHECK_ID = "check_id";
+
     private static final String CHECK_NAME = "check_name";
+
     private static final String SEVERITY = "severity";
+
     private static final String FILE_PATH = "file_path";
+
     private static final String FILE_LINE_RANGE = "file_line_range";
+
     private static final String RESOURCE = "resource";
+
     private static final String GUIDELINE = "guideline";
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        var failedChecks = getFailedChecks(jsonReport);
-
-        for (int i = 0; i < failedChecks.length(); i++) {
-            var failedCheck = failedChecks.optJSONObject(i);
-            if (failedCheck != null) {
-                report.add(convertToIssue(failedCheck, issueBuilder));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JSONArray getFailedChecks(final JSONObject jsonReport) {
@@ -47,7 +47,6 @@ public class CheckovParser extends JsonIssueParser {
         if (topLevelFailedChecks != null) {
             return topLevelFailedChecks;
         }
-
         var results = jsonReport.optJSONObject(RESULTS);
         if (results != null) {
             var nestedFailedChecks = results.optJSONArray(FAILED_CHECKS);
@@ -55,21 +54,12 @@ public class CheckovParser extends JsonIssueParser {
                 return nestedFailedChecks;
             }
         }
-
         return new JSONArray();
     }
 
     private Issue convertToIssue(final JSONObject failedCheck, final IssueBuilder issueBuilder) {
-        issueBuilder
-                .setType(failedCheck.optString(CHECK_ID, "-"))
-                .setMessage(failedCheck.optString(CHECK_NAME, "-"))
-                .guessSeverity(failedCheck.optString(SEVERITY, "warning"))
-                .setFileName(failedCheck.optString(FILE_PATH))
-                .setCategory(failedCheck.optString(RESOURCE))
-                .setDescription(failedCheck.optString(GUIDELINE));
-
+        issueBuilder.setType(failedCheck.optString(CHECK_ID, "-")).setMessage(failedCheck.optString(CHECK_NAME, "-")).guessSeverity(failedCheck.optString(SEVERITY, "warning")).setFileName(failedCheck.optString(FILE_PATH)).setCategory(failedCheck.optString(RESOURCE)).setDescription(failedCheck.optString(GUIDELINE));
         applyLineRange(failedCheck.optJSONArray(FILE_LINE_RANGE), issueBuilder);
-
         return issueBuilder.buildAndClean();
     }
 
@@ -77,10 +67,8 @@ public class CheckovParser extends JsonIssueParser {
         if (fileLineRange == null || fileLineRange.isEmpty()) {
             return;
         }
-
         var lineStart = fileLineRange.optInt(0, 0);
         var lineEnd = fileLineRange.optInt(1, lineStart);
-
         issueBuilder.setLineStart(lineStart).setLineEnd(lineEnd);
     }
 }

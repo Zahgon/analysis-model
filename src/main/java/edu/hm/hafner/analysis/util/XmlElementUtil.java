@@ -3,9 +3,7 @@ package edu.hm.hafner.analysis.util;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
-
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -18,6 +16,7 @@ import java.util.Optional;
 //CHECKSTYLE:OFF
 @SuppressWarnings("all")
 public final class XmlElementUtil {
+
     /**
      * Returns all elements in the parent that match the specified name.
      *
@@ -29,17 +28,7 @@ public final class XmlElementUtil {
      * @return the elements, the list might be empty if there is no match
      */
     public static List<Element> getChildElementsByName(final Element parent, final String name) {
-        List<Element> elements = new ArrayList<>();
-        if (parent != null) {
-            var child = parent.getFirstChild();
-            while (child != null) {
-                if (child.getNodeType() == Node.ELEMENT_NODE && child.getNodeName().equals(name)) {
-                    elements.add((Element) child);
-                }
-                child = child.getNextSibling();
-            }
-        }
-        return elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,7 +42,7 @@ public final class XmlElementUtil {
      * @return the first element if there is a match, {@link Optional#empty()} otherwise
      */
     public static Optional<Element> getFirstChildElementByName(final Element parent, final String name) {
-        return getChildElementsByName(parent, name).stream().findFirst();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,18 +54,7 @@ public final class XmlElementUtil {
      * @return list of elements.
      */
     public static List<Element> nodeListToList(@CheckForNull final NodeList nodeList) {
-        if (nodeList == null) {
-            return new ArrayList<>();
-        }
-        int length = nodeList.getLength();
-        List<Element> elements = new ArrayList<>(length);
-        for (int i = 0; i < length; i++) {
-            var node = nodeList.item(i);
-            if (node.getNodeType() == Node.ELEMENT_NODE) {
-                elements.add((Element) node);
-            }
-        }
-        return elements;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private XmlElementUtil() {

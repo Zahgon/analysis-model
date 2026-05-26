@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.TerraformLintParser;
  * @author Akash Manna
  */
 class TerraformLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "tflint";
+
     private static final String NAME = "Terraform Lint";
 
     TerraformLintDescriptor() {
@@ -18,22 +20,21 @@ class TerraformLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new TerraformLintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/tflint-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>tflint --format json</code> to generate JSON output.<br/>"
-                + "See <a href='https://github.com/terraform-linters/tflint'>tflint on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/terraform-linters/tflint";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.SnykParser;
  * @author Akash Manna
  */
 class SnykDescriptor extends ParserDescriptor {
+
     private static final String ID = "snyk";
+
     private static final String NAME = "Snyk";
 
     SnykDescriptor() {
@@ -19,26 +21,26 @@ class SnykDescriptor extends ParserDescriptor {
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://snyk.io/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://logo.svgcdn.com/logos/snyk.png";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/snyk-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueParser create(final Option... options) {
-        return new SnykParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

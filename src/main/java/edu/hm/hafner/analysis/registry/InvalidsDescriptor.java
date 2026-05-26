@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.InvalidsParser;
  * @author Lorenz Munsch
  */
 class InvalidsDescriptor extends ParserDescriptor {
+
     private static final String ID = "invalids";
+
     private static final String NAME = "Oracle Invalids";
 
     InvalidsDescriptor() {
@@ -18,6 +20,6 @@ class InvalidsDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new InvalidsParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

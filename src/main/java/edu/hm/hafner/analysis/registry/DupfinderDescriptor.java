@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.DupFinderParser;
  * @author Lorenz Munsch
  */
 class DupfinderDescriptor extends DryDescriptor {
+
     private static final String ID = "dupfinder";
+
     private static final String NAME = "Resharper DupFinder";
 
     DupfinderDescriptor() {
@@ -18,6 +20,6 @@ class DupfinderDescriptor extends DryDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new DupFinderParser(getHighThreshold(options), getNormalThreshold(options));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

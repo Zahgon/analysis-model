@@ -5,9 +5,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-
 import org.apache.commons.digester3.Digester;
-
 import edu.hm.hafner.analysis.DuplicationGroup;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
@@ -19,7 +17,10 @@ import edu.umd.cs.findbugs.annotations.CheckForNull;
  * @author Ullrich Hafner
  */
 public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
-    /** Unique ID of this class. */
+
+    /**
+     * Unique ID of this class.
+     */
     @Serial
     private static final long serialVersionUID = 6507147028628714706L;
 
@@ -45,37 +46,12 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
 
     @Override
     protected void configureParser(final Digester digester) {
-        var duplicationXPath = "*/pmd-cpd/duplication";
-        digester.addObjectCreate(duplicationXPath, Duplication.class);
-        digester.addSetProperties(duplicationXPath);
-        digester.addCallMethod(duplicationXPath + "/codefragment", "setCodeFragment", 0);
-        digester.addSetNext(duplicationXPath, "add");
-
-        var fileXPath = duplicationXPath + "/file";
-        digester.addObjectCreate(fileXPath, SourceFile.class);
-        digester.addSetProperties(fileXPath);
-        digester.addSetNext(fileXPath, "addFile", SourceFile.class.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Report convertDuplicationsToIssues(final List<Duplication> duplications, final IssueBuilder issueBuilder) {
-        var report = new Report();
-
-        for (Duplication duplication : duplications) {
-            var group = new DuplicationGroup(duplication.getCodeFragment());
-            for (SourceFile file : duplication.getFiles()) {
-                issueBuilder.setSeverity(getPriority(duplication.getLines()))
-                        .setLineStart(file.getLine())
-                        .setLineEnd(file.getLine() + duplication.getLines() - 1)
-                        .setFileName(file.getPath())
-                        .setType("CPD")
-                        .setAdditionalProperties(group);
-                var issue = issueBuilder.build();
-                group.add(issue);
-                report.add(issue);
-            }
-        }
-        return report;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -85,9 +61,15 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
      */
     @SuppressWarnings("PMD.DataClass")
     public static class SourceFile {
-        /** Starting line number in file. */
+
+        /**
+         * Starting line number in file.
+         */
         private int line;
-        /** Path of the file. */
+
+        /**
+         * Path of the file.
+         */
         @CheckForNull
         private String path;
 
@@ -98,7 +80,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          */
         @CheckForNull
         public String getPath() {
-            return path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -108,7 +90,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          *         the value to set
          */
         public void setPath(@CheckForNull final String path) {
-            this.path = path;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -117,7 +99,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          * @return the line of the duplication
          */
         public int getLine() {
-            return line;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -127,7 +109,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          *         the value to set
          */
         public void setLine(final int line) {
-            this.line = line;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -138,15 +120,26 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
      */
     @SuppressWarnings("PMD.DataClass")
     public static class Duplication {
-        /** Number of duplicate lines. */
+
+        /**
+         * Number of duplicate lines.
+         */
         private int lines;
-        /** Number of duplicate tokens. */
+
+        /**
+         * Number of duplicate tokens.
+         */
         private int tokens;
-        /** The duplicated code fragment. */
+
+        /**
+         * The duplicated code fragment.
+         */
         @CheckForNull
         private String codeFragment;
 
-        /** All files of this duplication. */
+        /**
+         * All files of this duplication.
+         */
         private final List<SourceFile> files = new ArrayList<>();
 
         /**
@@ -156,7 +149,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          *            the new file
          */
         public void addFile(final SourceFile file) {
-            files.add(file);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -166,7 +159,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          * @return all files
          */
         public Collection<SourceFile> getFiles() {
-            return Collections.unmodifiableCollection(files);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -175,7 +168,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          * @return the lines
          */
         public int getLines() {
-            return lines;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -184,7 +177,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          * @param lines the value to set
          */
         public void setLines(final int lines) {
-            this.lines = lines;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -193,7 +186,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          * @return the tokens
          */
         public int getTokens() {
-            return tokens;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -202,7 +195,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          * @param tokens the value to set
          */
         public void setTokens(final int tokens) {
-            this.tokens = tokens;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -212,7 +205,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          */
         @CheckForNull
         public String getCodeFragment() {
-            return codeFragment;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -221,7 +214,7 @@ public class CpdParser extends AbstractDryParser<CpdParser.Duplication> {
          * @param codeFragment the value to set
          */
         public void setCodeFragment(@CheckForNull final String codeFragment) {
-            this.codeFragment = codeFragment;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

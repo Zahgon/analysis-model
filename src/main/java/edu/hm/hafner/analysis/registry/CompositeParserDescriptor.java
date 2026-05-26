@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.registry;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.ReaderFactory;
 import edu.hm.hafner.analysis.Report;
-
 import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -16,8 +15,8 @@ import java.util.List;
  *
  * @author Ullrich Hafner
  */
-
 abstract class CompositeParserDescriptor extends ParserDescriptor {
+
     /**
      * Creates a new {@link ParserDescriptor} instance.
      *
@@ -32,7 +31,7 @@ abstract class CompositeParserDescriptor extends ParserDescriptor {
 
     @Override
     public final IssueParser create(final Option... options) {
-        return new CompositeParser(createParsers());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,9 +50,7 @@ abstract class CompositeParserDescriptor extends ParserDescriptor {
      * @return a singleton collection
      */
     protected Collection<? extends IssueParser> asList(final IssueParser... parser) {
-        List<IssueParser> parsers = new ArrayList<>();
-        Collections.addAll(parsers, parser);
-        return parsers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,6 +58,7 @@ abstract class CompositeParserDescriptor extends ParserDescriptor {
      * aggregated.
      */
     private static class CompositeParser extends IssueParser {
+
         @Serial
         private static final long serialVersionUID = -2319098057308618997L;
 
@@ -75,22 +73,12 @@ abstract class CompositeParserDescriptor extends ParserDescriptor {
          */
         CompositeParser(final Collection<? extends IssueParser> parsers) {
             super();
-
             this.parsers.addAll(parsers);
         }
 
         @Override
         protected Report parseReport(final ReaderFactory readerFactory) {
-            var aggregated = new Report(getId(), getName(), readerFactory.getFileName(), getType());
-            for (IssueParser parser : parsers) {
-                if (parser.accepts(readerFactory)) {
-                    parser.setId(getId());
-                    parser.setName(getName());
-                    parser.setType(getType());
-                    aggregated.addAll(parser.parse(readerFactory));
-                }
-            }
-            return aggregated;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

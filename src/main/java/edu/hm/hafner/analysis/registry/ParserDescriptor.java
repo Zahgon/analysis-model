@@ -2,9 +2,7 @@ package edu.hm.hafner.analysis.registry;
 
 import java.io.Serial;
 import java.util.AbstractMap.SimpleImmutableEntry;
-
 import org.apache.commons.lang3.StringUtils;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.Report.IssueType;
@@ -15,7 +13,9 @@ import edu.hm.hafner.analysis.Report.IssueType;
  * @author Lorenz Munsch
  */
 public abstract class ParserDescriptor {
+
     private final String id;
+
     private final String name;
 
     /**
@@ -37,7 +37,7 @@ public abstract class ParserDescriptor {
      * @return the technical id of the parser
      */
     public final String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +46,7 @@ public abstract class ParserDescriptor {
      * @return the human-readable name
      */
     public final String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,7 +60,7 @@ public abstract class ParserDescriptor {
      * @return the type of the parser
      */
     public IssueType getType() {
-        return IssueType.WARNING;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,11 +73,7 @@ public abstract class ParserDescriptor {
      * @return the parser
      */
     public final IssueParser createParser(final Option... options) {
-        var parser = create(options);
-        parser.setId(getId());
-        parser.setName(getName());
-        parser.setType(getType());
-        return parser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +94,7 @@ public abstract class ParserDescriptor {
      * @return the default pattern
      */
     public String getPattern() {
-        return StringUtils.EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,7 +104,7 @@ public abstract class ParserDescriptor {
      * @return the help
      */
     public String getHelp() {
-        return StringUtils.EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,7 +114,7 @@ public abstract class ParserDescriptor {
      * @see #getHelp()
      */
     public final boolean hasHelp() {
-        return StringUtils.isNotBlank(getHelp());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -127,7 +123,7 @@ public abstract class ParserDescriptor {
      * @return the help
      */
     public String getUrl() {
-        return StringUtils.EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +133,7 @@ public abstract class ParserDescriptor {
      * @see #getUrl()
      */
     public final boolean hasUrl() {
-        return StringUtils.isNotBlank(getUrl());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,7 +142,7 @@ public abstract class ParserDescriptor {
      * @return the help
      */
     public String getIconUrl() {
-        return StringUtils.EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -159,13 +155,14 @@ public abstract class ParserDescriptor {
      * @return the description
      */
     public String getDescription(final Issue issue) {
-        return issue.getDescription();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A parser configuration option. Basically an immutable key and value pair.
      */
     public static class Option extends SimpleImmutableEntry<String, String> {
+
         @Serial
         private static final long serialVersionUID = 7376822311558465523L;
 

@@ -5,7 +5,6 @@ import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
 import edu.hm.hafner.analysis.Severity;
 import edu.hm.hafner.util.LookaheadStream;
-
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -16,6 +15,7 @@ import java.util.regex.Matcher;
  * @author Ullrich Hafner
  */
 class ArmccAbstractParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 7695526846703329161L;
 
@@ -24,12 +24,7 @@ class ArmccAbstractParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        return builder.setFileName(matcher.group("file"))
-                .setLineStart(matcher.group("line"))
-                .setMessage(matcher.group("code") + " - " + matcher.group("message"))
-                .setSeverity(Severity.guessFromString(matcher.group("severity")))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

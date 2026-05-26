@@ -1,9 +1,7 @@
 package edu.hm.hafner.analysis;
 
 import org.apache.commons.lang3.StringUtils;
-
 import edu.hm.hafner.analysis.ModuleDetectorRunner.FileSystemFacade;
-
 import java.util.List;
 import java.util.Map;
 
@@ -11,8 +9,11 @@ import java.util.Map;
  * Abstract class for all Module Detectors.
  */
 abstract class AbstractModuleDetector {
+
     static final String SLASH = "/";
+
     static final String ALL_DIRECTORIES = "**/";
+
     static final String PLUS = ", ";
 
     private final FileSystemFacade factory;
@@ -36,14 +37,11 @@ abstract class AbstractModuleDetector {
         factory = fileSystemFacade;
     }
 
-    void addMapping(final Map<String, String> mapping, final String fileName, final String suffix,
-            final String moduleName) {
-        if (StringUtils.isNotBlank(moduleName)) {
-            mapping.put(StringUtils.substringBeforeLast(fileName, suffix), moduleName);
-        }
+    void addMapping(final Map<String, String> mapping, final String fileName, final String suffix, final String moduleName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     FileSystemFacade getFactory() {
-        return factory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

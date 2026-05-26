@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.Flake8Adapter;
  * @author Lorenz Munsch
  */
 class Flake8Descriptor extends ParserDescriptor {
+
     private static final String ID = "flake8";
+
     private static final String NAME = "Flake8";
 
     Flake8Descriptor() {
@@ -18,16 +20,16 @@ class Flake8Descriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new Flake8Adapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "<p>Run flake8 as <code>flake8 --format=pylint</code></p>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://flake8.pycqa.org/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

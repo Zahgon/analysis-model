@@ -2,7 +2,6 @@ package edu.hm.hafner.analysis.parser;
 
 import org.apache.commons.lang3.Strings;
 import org.xml.sax.SAXException;
-
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.ParsingException;
@@ -12,7 +11,6 @@ import edu.hm.hafner.analysis.SecureDigester;
 import edu.hm.hafner.analysis.Severity;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.IOException;
 import java.io.Serial;
 import java.util.ArrayList;
@@ -25,23 +23,20 @@ import java.util.Locale;
  * @author Bruno P. Kinoshita
  */
 public class CcmParser extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = -5172155190810975806L;
 
     @Override
     public Report parseReport(final ReaderFactory readerFactory) throws ParsingException {
-        var report = parseCcmXmlFile(readerFactory);
-
-        return convert(report);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Ccm parseCcmXmlFile(final ReaderFactory ccmXmlFile) {
         var digester = new SecureDigester(CcmParser.class);
-
         var rootXPath = "ccm";
         digester.addObjectCreate(rootXPath, Ccm.class);
         digester.addSetProperties(rootXPath);
-
         var fileMetric = "ccm/metric";
         digester.addObjectCreate(fileMetric, Metric.class);
         digester.addSetProperties(fileMetric);
@@ -52,16 +47,13 @@ public class CcmParser extends IssueParser {
         digester.addBeanPropertySetter("ccm/metric/startLineNumber");
         digester.addBeanPropertySetter("ccm/metric/endLineNumber");
         digester.addSetNext(fileMetric, "addMetric", Metric.class.getName());
-
         try (var reader = ccmXmlFile.create()) {
             Ccm report = digester.parse(reader);
             if (report == null) {
                 throw new ParsingException(ccmXmlFile, "Input stream is not a CCM file.");
             }
-
             return report;
-        }
-        catch (IOException | SAXException exception) {
+        } catch (IOException | SAXException exception) {
             throw new ParsingException(exception, ccmXmlFile);
         }
     }
@@ -69,22 +61,12 @@ public class CcmParser extends IssueParser {
     private Report convert(final Ccm collection) {
         try (var issueBuilder = new IssueBuilder()) {
             var report = new Report();
-
             for (Metric metric : collection.getMetrics()) {
                 var priority = calculateMetricPriority(metric);
-
-                var complexity = String.format(Locale.ENGLISH, "%s has a complexity of %d", metric.getUnit(),
-                        metric.getComplexity());
-
-                issueBuilder.setSeverity(priority)
-                        .setMessage(complexity)
-                        .setCategory(metric.getClassification())
-                        .setLineStart(metric.getStartLineNumber())
-                        .setLineEnd(metric.getEndLineNumber())
-                        .setFileName(metric.getFile());
+                var complexity = String.format(Locale.ENGLISH, "%s has a complexity of %d", metric.getUnit(), metric.getComplexity());
+                issueBuilder.setSeverity(priority).setMessage(complexity).setCategory(metric.getClassification()).setLineStart(metric.getStartLineNumber()).setLineEnd(metric.getEndLineNumber()).setFileName(metric.getFile());
                 report.add(issueBuilder.buildAndClean());
             }
-
             return report;
         }
     }
@@ -92,11 +74,9 @@ public class CcmParser extends IssueParser {
     private Severity calculateMetricPriority(final Metric metric) {
         if (isMetricHighPriority(metric)) {
             return Severity.WARNING_HIGH;
-        }
-        else if (isMetricModeratePriority(metric)) {
+        } else if (isMetricModeratePriority(metric)) {
             return Severity.WARNING_NORMAL;
-        }
-        else {
+        } else {
             return Severity.WARNING_LOW;
         }
     }
@@ -106,15 +86,12 @@ public class CcmParser extends IssueParser {
         if (Strings.CS.contains(metricClassification, "high")) {
             return true;
         }
-        return "C".equals(metricClassification) || "D".equals(metricClassification)
-                || "E".equals(metricClassification) || "F".equals(metricClassification);
+        return "C".equals(metricClassification) || "D".equals(metricClassification) || "E".equals(metricClassification) || "F".equals(metricClassification);
     }
 
     private boolean isMetricModeratePriority(final Metric metric) {
         var metricClassification = metric.getClassification();
-
-        return Strings.CS.contains(metricClassification, "moderate")
-                || "B".equals(metricClassification);
+        return Strings.CS.contains(metricClassification, "moderate") || "B".equals(metricClassification);
     }
 
     /**
@@ -126,21 +103,22 @@ public class CcmParser extends IssueParser {
     @SuppressWarnings("all")
     @SuppressFBWarnings("EI")
     public static class Ccm {
+
         /**
          * List of metrics present in the XML file.
          */
         private List<Metric> metrics = new ArrayList<>();
 
         public List<Metric> getMetrics() {
-            return metrics;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setMetrics(List<Metric> metrics) {
-            this.metrics = metrics;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void addMetric(Metric metric) {
-            this.metrics.add(metric);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -156,6 +134,7 @@ public class CcmParser extends IssueParser {
      */
     @SuppressWarnings("all")
     public static class Metric {
+
         /**
          * Total CC of the method.
          */
@@ -192,54 +171,54 @@ public class CcmParser extends IssueParser {
         private int endLineNumber;
 
         public int getComplexity() {
-            return complexity;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setComplexity(int complexity) {
-            this.complexity = complexity;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getUnit() {
-            return unit;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setUnit(String unit) {
-            this.unit = unit;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getClassification() {
-            return classification;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setClassification(String classification) {
-            this.classification = classification;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getFile() {
-            return file;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setFile(String file) {
-            this.file = file;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getStartLineNumber() {
-            return startLineNumber;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setStartLineNumber(int startLineNumber) {
-            this.startLineNumber = startLineNumber;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getEndLineNumber() {
-            return endLineNumber;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setEndLineNumber(int endLineNumber) {
-            this.endLineNumber = endLineNumber;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

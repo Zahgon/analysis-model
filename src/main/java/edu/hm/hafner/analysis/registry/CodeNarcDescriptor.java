@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.CodeNarcAdapter;
  * @author Lorenz Munsch
  */
 class CodeNarcDescriptor extends ParserDescriptor {
+
     private static final String ID = "codenarc";
+
     private static final String NAME = "CodeNarc";
 
     CodeNarcDescriptor() {
@@ -18,6 +20,6 @@ class CodeNarcDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CodeNarcAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

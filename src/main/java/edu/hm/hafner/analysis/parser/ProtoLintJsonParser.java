@@ -1,10 +1,8 @@
 package edu.hm.hafner.analysis.parser;
 
 import java.io.Serial;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
@@ -22,15 +20,13 @@ import edu.hm.hafner.analysis.Severity;
  * @see <a href="https://github.com/yoheimuta/protolint">https://github.com/yoheimuta/protolint</a>
  */
 public class ProtoLintJsonParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = 573706779074579673L;
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        var basedir = jsonReport.optString("basedir");
-        var results = jsonReport.optJSONArray("lints", new JSONArray(0));
-
-        parseResults(report, basedir, results, issueBuilder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseResults(final Report report, final String basedir, final JSONArray jsonReport, final IssueBuilder issueBuilder) {
@@ -47,13 +43,7 @@ public class ProtoLintJsonParser extends JsonIssueParser {
         if (!basedir.isEmpty()) {
             filename = basedir + "/" + filename;
         }
-        return issueBuilder.setFileName(filename)
-                .setLineStart(finding.getInt("line"))
-                .setColumnStart(finding.getInt("column"))
-                .setMessage(finding.getString("message"))
-                .setSeverity(mapSeverity(finding.optString("severity")))
-                .setType(finding.getString("rule"))
-                .buildAndClean();
+        return issueBuilder.setFileName(filename).setLineStart(finding.getInt("line")).setColumnStart(finding.getInt("column")).setMessage(finding.getString("message")).setSeverity(mapSeverity(finding.optString("severity"))).setType(finding.getString("rule")).buildAndClean();
     }
 
     private Severity mapSeverity(final String aProtoLintSeverity) {

@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.SqlFluffParser;
  * @author Akash Manna
  */
 class SqlFluffDescriptor extends ParserDescriptor {
+
     private static final String ID = "sqlfluff";
+
     private static final String NAME = "SQLFluff";
 
     SqlFluffDescriptor() {
@@ -19,27 +21,26 @@ class SqlFluffDescriptor extends ParserDescriptor {
 
     @Override
     public IssueType getType() {
-        return IssueType.WARNING;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueParser create(final Option... options) {
-        return new SqlFluffParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/sqlfluff.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>sqlfluff lint --format json &gt; report.json</code> to generate JSON output.<br/>"
-                + "See <a href='https://www.sqlfluff.com/'>SQLFluff documentation</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.sqlfluff.com/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

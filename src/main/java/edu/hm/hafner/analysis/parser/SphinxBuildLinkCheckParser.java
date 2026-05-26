@@ -3,13 +3,11 @@ package edu.hm.hafner.analysis.parser;
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
 import edu.hm.hafner.analysis.Severity;
 import edu.hm.hafner.util.LookaheadStream;
-
 import static edu.hm.hafner.analysis.Categories.*;
 
 /**
@@ -18,6 +16,7 @@ import static edu.hm.hafner.analysis.Categories.*;
  * @author Davide Mancusi
  */
 public class SphinxBuildLinkCheckParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -31,24 +30,14 @@ public class SphinxBuildLinkCheckParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        var message = matcher.group(4);
-        var category = guessCategoryIfEmpty(matcher.group(3), message);
-
-        return builder.setFileName(matcher.group(1))
-                .setLineStart(matcher.group(2))
-                .setCategory(category)
-                .setMessage(message)
-                .setSeverity(mapPriority(category))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Severity mapPriority(final String priority) {
         if (equalsIgnoreCase(priority, "broken")) {
             return Severity.WARNING_HIGH;
-        }
-        else {
+        } else {
             return Severity.WARNING_NORMAL;
         }
     }

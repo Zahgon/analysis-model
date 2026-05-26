@@ -1,12 +1,10 @@
 package edu.hm.hafner.analysis.parser;
 
 import org.apache.commons.digester3.Digester;
-
 import edu.hm.hafner.analysis.DuplicationGroup;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -19,7 +17,10 @@ import java.util.List;
  * @author Ullrich Hafner
  */
 public class SimianParser extends AbstractDryParser<SimianParser.Set> {
-    /** Unique ID of this class. */
+
+    /**
+     * Unique ID of this class.
+     */
     @Serial
     private static final long serialVersionUID = 6507147028628714706L;
 
@@ -45,36 +46,12 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
 
     @Override
     protected void configureParser(final Digester digester) {
-        var duplicationXPath = "*/simian/check/set";
-        digester.addObjectCreate(duplicationXPath, Set.class);
-        digester.addSetProperties(duplicationXPath);
-        digester.addSetNext(duplicationXPath, "add");
-
-        var fileXPath = duplicationXPath + "/block";
-        digester.addObjectCreate(fileXPath, Block.class);
-        digester.addSetProperties(fileXPath);
-        digester.addSetNext(fileXPath, "addBlock", Block.class.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Report convertDuplicationsToIssues(final List<Set> duplications, final IssueBuilder issueBuilder) {
-        var report = new Report();
-
-        for (Set duplication : duplications) {
-            var group = new DuplicationGroup();
-            for (Block file : duplication.getBlocks()) {
-                issueBuilder.setSeverity(getPriority(duplication.getLineCount()))
-                        .setLineStart(file.getStartLineNumber())
-                        .setLineEnd(file.getEndLineNumber())
-                        .setFileName(file.getSourceFile())
-                        .setAdditionalProperties(group)
-                        .setType("Simian");
-                var issue = issueBuilder.build();
-                group.add(issue);
-                report.add(issue);
-            }
-        }
-        return report;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +60,9 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
      * @author Ullrich Hafner
      */
     public static class Set {
+
         private int lineCount;
+
         private final List<Block> blocks = new ArrayList<>();
 
         /**
@@ -93,7 +72,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          *            the new block
          */
         public void addBlock(final Block block) {
-            blocks.add(block);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -103,7 +82,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          * @return all files
          */
         public Collection<Block> getBlocks() {
-            return Collections.unmodifiableCollection(blocks);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -112,7 +91,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          * @return the lineCount
          */
         public int getLineCount() {
-            return lineCount;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -121,7 +100,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          * @param value the value to set
          */
         public void setLineCount(final int value) {
-            lineCount = value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -132,9 +111,12 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
      */
     @SuppressWarnings("PMD.DataClass")
     public static class Block {
+
         @CheckForNull
         private String sourceFile;
+
         private int startLineNumber;
+
         private int endLineNumber;
 
         /**
@@ -144,7 +126,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          */
         @CheckForNull
         public String getSourceFile() {
-            return sourceFile;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -154,7 +136,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          *            the value to set
          */
         public void setSourceFile(@CheckForNull final String sourceFile) {
-            this.sourceFile = sourceFile;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -163,7 +145,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          * @return the line number of the start of the duplication.
          */
         public int getStartLineNumber() {
-            return startLineNumber;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -174,7 +156,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          *            the value to set
          */
         public void setStartLineNumber(final int startLineNumber) {
-            this.startLineNumber = startLineNumber;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -183,7 +165,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          * @return the line number of the end of the duplication.
          */
         public int getEndLineNumber() {
-            return endLineNumber;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -194,7 +176,7 @@ public class SimianParser extends AbstractDryParser<SimianParser.Set> {
          *            the value to set
          */
         public void setEndLineNumber(final int endLineNumber) {
-            this.endLineNumber = endLineNumber;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

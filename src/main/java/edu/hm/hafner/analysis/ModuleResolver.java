@@ -8,6 +8,7 @@ import java.util.List;
  * @author Ullrich Hafner
  */
 public class ModuleResolver {
+
     private final ModuleDetectorRunner runner;
 
     /**
@@ -26,17 +27,6 @@ public class ModuleResolver {
      *         the issues to resolve the paths for
      */
     public void run(final Report report) {
-        List<Issue> issuesWithoutModule = report.stream()
-                .filter(issue -> !issue.hasModuleName())
-                .toList();
-
-        if (issuesWithoutModule.isEmpty()) {
-            report.logInfo("-> all issues already have a valid module name");
-
-            return;
-        }
-
-        issuesWithoutModule.forEach(issue -> issue.setModuleName(runner.guessModuleName(issue.getAbsolutePath())));
-        report.logInfo("-> resolved module names for %d issues", issuesWithoutModule.size());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

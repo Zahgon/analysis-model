@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.LintParser;
  * @author Lorenz Munsch
  */
 class CssLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "csslint";
+
     private static final String NAME = "CSS-Lint";
 
     CssLintDescriptor() {
@@ -18,6 +20,6 @@ class CssLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new LintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

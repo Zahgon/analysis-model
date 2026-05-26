@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.QtTranslationParser;
  * @author Lorenz Munsch
  */
 class QtTranslationDescriptor extends ParserDescriptor {
+
     private static final String ID = "qt-translation";
+
     private static final String NAME = "Qt translations";
 
     QtTranslationDescriptor() {
@@ -18,16 +20,16 @@ class QtTranslationDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new QtTranslationParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Reads translation files of Qt, which are created by \"lupdate\" or \"Linguist\".";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.qt.io";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

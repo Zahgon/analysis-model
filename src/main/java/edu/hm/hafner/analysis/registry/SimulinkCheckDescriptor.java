@@ -8,9 +8,10 @@ import edu.hm.hafner.analysis.parser.SimulinkCheckParser;
  *
  * @author Eva Habeeb
  */
-
 class SimulinkCheckDescriptor extends ParserDescriptor {
+
     private static final String ID = "simulink-check-parser";
+
     private static final String NAME = "Simulink Check Tool";
 
     SimulinkCheckDescriptor() {
@@ -19,18 +20,16 @@ class SimulinkCheckDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new SimulinkCheckParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.mathworks.com/products/simulink-check.html";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Reads and Parses HTML reports of Simulink Check Tool by MathWorks. "
-                + "Report can be generated with command: "
-                + "<code>ModelAdvisor.summaryReport(ModelAdvisor.run(<SYSTEMS>, <CONFIG>, <FILENAME>, <ARGS>))</code>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

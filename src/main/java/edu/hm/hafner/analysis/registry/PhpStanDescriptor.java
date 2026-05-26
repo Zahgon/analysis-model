@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CheckStyleParser;
  * @author Lorenz Munsch
  */
 class PhpStanDescriptor extends ParserDescriptor {
+
     private static final String ID = "phpstan";
+
     private static final String NAME = "PHPStan";
 
     PhpStanDescriptor() {
@@ -18,16 +20,16 @@ class PhpStanDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CheckStyleParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use the options: --no-progress --error-format checkstyle";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/phpstan/phpstan";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

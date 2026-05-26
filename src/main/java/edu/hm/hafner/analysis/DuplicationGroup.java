@@ -1,10 +1,8 @@
 package edu.hm.hafner.analysis;
 
 import org.apache.commons.lang3.StringUtils;
-
 import edu.hm.hafner.util.Generated;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -16,11 +14,14 @@ import java.util.Objects;
  * detector like CPD, DupFinder, or Simian.
  */
 public final class DuplicationGroup implements Serializable {
+
     @Serial
-    private static final long serialVersionUID = 14L; // release 14.0.0
+    private static final long // release 14.0.0
+    serialVersionUID = 14L;
 
     @SuppressWarnings("serial")
     private final List<Issue> occurrences = new ArrayList<>();
+
     private String codeFragment = StringUtils.EMPTY;
 
     /**
@@ -49,9 +50,7 @@ public final class DuplicationGroup implements Serializable {
      */
     @SuppressWarnings("InstanceVariableUsedBeforeInitialized")
     public void setCodeFragment(@CheckForNull final String codeFragment) {
-        if (StringUtils.isBlank(this.codeFragment)) {
-            this.codeFragment = StringUtils.defaultString(codeFragment);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +60,7 @@ public final class DuplicationGroup implements Serializable {
      *         the issues that reference the position of the duplicated code fragment
      */
     public void add(final Issue issue) {
-        occurrences.add(issue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,29 +69,22 @@ public final class DuplicationGroup implements Serializable {
      * @return the duplicated code fragment
      */
     public String getCodeFragment() {
-        return codeFragment;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Issue> getDuplications() {
-        return new ArrayList<>(occurrences);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated
     public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var that = (DuplicationGroup) o;
-        return Objects.equals(codeFragment, that.codeFragment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated
     public int hashCode() {
-        return Objects.hashCode(codeFragment);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

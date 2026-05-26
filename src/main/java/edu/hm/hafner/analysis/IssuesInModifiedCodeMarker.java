@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis;
 
 import edu.hm.hafner.util.PathUtil;
-
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -13,6 +12,7 @@ import java.util.Set;
  * @author Ullrich Hafner
  */
 public class IssuesInModifiedCodeMarker {
+
     private static final PathUtil PATH_UTIL = new PathUtil();
 
     /**
@@ -24,11 +24,7 @@ public class IssuesInModifiedCodeMarker {
      *         a mapping modified lines within files
      */
     public void markIssuesInModifiedCode(final Report report, final Map<String, Set<Integer>> modifiedLinesInFilesMapping) {
-        for (Entry<String, Set<Integer>> include : modifiedLinesInFilesMapping.entrySet()) {
-            report.filter(issue -> affectsChangedLineInFile(issue, include.getKey(), include.getValue()))
-                    .stream()
-                    .forEach(Issue::markAsPartOfModifiedCode);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,11 +36,7 @@ public class IssuesInModifiedCodeMarker {
      *         a set of modified file names
      */
     public void markIssuesInModifiedFiles(final Report report, final Set<String> modifiedFiles) {
-        for (String fileName : modifiedFiles) {
-            report.filter(issue -> affectsModifiedFile(issue, fileName))
-                    .stream()
-                    .forEach(Issue::markAsPartOfModifiedCode);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean affectsChangedLineInFile(final Issue issue, final String fileName, final Set<Integer> lines) {
@@ -53,7 +45,6 @@ public class IssuesInModifiedCodeMarker {
 
     private boolean affectsModifiedFile(final Issue issue, final String fileName) {
         var normalizedPath = PATH_UTIL.getRelativePath(fileName);
-
         return issue.getFileName().endsWith(normalizedPath);
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.PmdParser;
  * @author Lorenz Munsch
  */
 class InferDescriptor extends ParserDescriptor {
+
     private static final String ID = "infer";
+
     private static final String NAME = "Infer";
 
     InferDescriptor() {
@@ -18,21 +20,21 @@ class InferDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PmdParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use option --pmd-xml.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://fbinfer.com";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/facebook/infer/main/website/static/img/logo.png";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.StaticcheckParser;
  * @author Akash Manna
  */
 class StaticcheckDescriptor extends ParserDescriptor {
+
     private static final String ID = "staticcheck";
+
     private static final String NAME = "Staticcheck";
 
     StaticcheckDescriptor() {
@@ -18,22 +20,21 @@ class StaticcheckDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new StaticcheckParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/staticcheck-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>staticcheck -f json ./... > staticcheck-report.json</code> to generate JSON output.<br/>"
-                + "See <a href='https://github.com/dominikh/go-tools'>Staticcheck on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/dominikh/go-tools";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

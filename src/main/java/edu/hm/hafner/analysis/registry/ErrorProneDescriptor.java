@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis.registry;
 
 import java.util.Collection;
-
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.Report.IssueType;
 import edu.hm.hafner.analysis.parser.ErrorProneParser;
@@ -13,7 +12,9 @@ import edu.hm.hafner.analysis.parser.GradleErrorProneParser;
  * @author Lorenz Munsch
  */
 class ErrorProneDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "error-prone";
+
     private static final String NAME = "Error Prone";
 
     ErrorProneDescriptor() {
@@ -22,16 +23,16 @@ class ErrorProneDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return asList(new ErrorProneParser(), new GradleErrorProneParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://errorprone.info";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueType getType() {
-        return IssueType.BUG;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

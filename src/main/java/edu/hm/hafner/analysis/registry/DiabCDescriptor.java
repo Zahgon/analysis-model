@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.DiabCParser;
  * @author Lorenz Munsch
  */
 class DiabCDescriptor extends ParserDescriptor {
+
     private static final String ID = "diabc";
+
     private static final String NAME = "Wind River Diab Compiler (C/C++)";
 
     DiabCDescriptor() {
@@ -18,6 +20,6 @@ class DiabCDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new DiabCParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

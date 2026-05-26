@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.parser;
 import org.apache.commons.lang3.EnumUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.CaseUtils;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
@@ -11,14 +10,12 @@ import edu.hm.hafner.analysis.ParsingCanceledException;
 import edu.hm.hafner.analysis.ReaderFactory;
 import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.Severity;
-
 import java.io.Serial;
 import java.nio.file.Path;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-
 import static edu.hm.hafner.analysis.Categories.*;
 
 /**
@@ -35,10 +32,12 @@ import static edu.hm.hafner.analysis.Categories.*;
  * @author Bassam Khouri
  */
 public class RfLintParser extends IssueParser {
+
     /**
      * Map of Robot Framework severity to the analysis model severity.
      */
     private enum RfLintSeverity {
+
         ERROR(Severity.WARNING_HIGH),
         E(ERROR),
         WARNING(Severity.WARNING_NORMAL),
@@ -57,7 +56,7 @@ public class RfLintParser extends IssueParser {
         }
 
         Severity getSeverityLevel() {
-            return severityLevel;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -70,10 +69,7 @@ public class RfLintParser extends IssueParser {
          *         character is not valid.
          */
         static RfLintSeverity fromCharacter(final char violationSeverity) {
-            if (EnumUtils.isValidEnum(RfLintSeverity.class, String.valueOf(violationSeverity))) {
-                return RfLintSeverity.valueOf(String.valueOf(violationSeverity));
-            }
-            return WARNING;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -81,11 +77,8 @@ public class RfLintParser extends IssueParser {
      * The possible categories.
      */
     private enum RfLintCategory {
-        SUITE("Suite"),
-        KEYWORD("Keyword"),
-        TEST_CASE("Test Case"),
-        OTHER("Other"),
-        CUSTOM("Custom");
+
+        SUITE("Suite"), KEYWORD("Keyword"), TEST_CASE("Test Case"), OTHER("Other"), CUSTOM("Custom");
 
         private final String name;
 
@@ -94,7 +87,7 @@ public class RfLintParser extends IssueParser {
         }
 
         String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -102,6 +95,7 @@ public class RfLintParser extends IssueParser {
      * The list of the rule names built into rflint.
      */
     private enum RfLintRuleName {
+
         DUPLICATE_KEYWORD_NAMES(RfLintCategory.SUITE),
         DUPLICATE_TEST_NAMES(RfLintCategory.SUITE),
         FILE_TOO_LONG(RfLintCategory.OTHER),
@@ -122,6 +116,7 @@ public class RfLintParser extends IssueParser {
         UNKNOWN(RfLintCategory.CUSTOM);
 
         private static final boolean CAPITALIZE_FIRST_LETTER = true;
+
         private final RfLintCategory category;
 
         RfLintRuleName(final RfLintCategory category) {
@@ -129,7 +124,7 @@ public class RfLintParser extends IssueParser {
         }
 
         RfLintCategory getCategory() {
-            return category;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -141,12 +136,7 @@ public class RfLintParser extends IssueParser {
          * @return An instance of RfLintRuleName matching the name. `UNKNOWN` as the default if the name is not valid.
          */
         static RfLintRuleName fromName(final String name) {
-            for (RfLintRuleName rule : values()) {
-                if (CaseUtils.toCamelCase(rule.name(), CAPITALIZE_FIRST_LETTER, '_').equals(name)) {
-                    return rule;
-                }
-            }
-            return UNKNOWN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -154,17 +144,14 @@ public class RfLintParser extends IssueParser {
     private static final long serialVersionUID = -7903991158616386226L;
 
     private String fileName = StringUtils.EMPTY;
-    private static final Pattern WARNING_PATTERN = Pattern.compile(
-            "(?<severity>[WEI]): (?<lineNumber>\\d+), (?<columnNumber>\\d+): (?<message>.*) \\((?<ruleName>.*)\\)");
+
+    private static final Pattern WARNING_PATTERN = Pattern.compile("(?<severity>[WEI]): (?<lineNumber>\\d+), (?<columnNumber>\\d+): (?<message>.*) \\((?<ruleName>.*)\\)");
+
     private static final Pattern FILE_PATTERN = Pattern.compile("\\+\\s(?<filename>.*)");
 
     @Override
     public Report parseReport(final ReaderFactory readerFactory) {
-        try (Stream<String> lines = readerFactory.readStream(); var builder = new IssueBuilder()) {
-            var warnings = new Report();
-            lines.forEach(line -> parseLine(builder, warnings, line));
-            return warnings;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.DoNotUseThreads")
@@ -187,17 +174,7 @@ public class RfLintParser extends IssueParser {
         var severityStr = guessCategoryIfEmpty(matcher.group("severity"), message);
         var priority = RfLintSeverity.fromCharacter(severityStr.charAt(0)).getSeverityLevel();
         var ruleName = matcher.group("ruleName");
-
         var category = RfLintRuleName.fromName(ruleName).getCategory();
-
-        return builder.setFileName(fileName)
-                .setPackageName(Objects.toString(Path.of(fileName).getParent()))
-                .setLineStart(matcher.group("lineNumber"))
-                .setColumnStart(matcher.group("columnNumber"))
-                .setCategory(category.getName())
-                .setType(ruleName)
-                .setMessage(message)
-                .setSeverity(priority)
-                .buildAndClean();
+        return builder.setFileName(fileName).setPackageName(Objects.toString(Path.of(fileName).getParent())).setLineStart(matcher.group("lineNumber")).setColumnStart(matcher.group("columnNumber")).setCategory(category.getName()).setType(ruleName).setMessage(message).setSeverity(priority).buildAndClean();
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CheckStyleParser;
  * @author Lorenz Munsch
  */
 class SwiftLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "swiftlint";
+
     private static final String NAME = "SwiftLint";
 
     SwiftLintDescriptor() {
@@ -18,16 +20,16 @@ class SwiftLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CheckStyleParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use configuration reporter: \\”checkstyle\\”.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/realm/SwiftLint";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

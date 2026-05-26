@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.BuckminsterParser;
  * @author Lorenz Munsch
  */
 class BuckminsterDescriptor extends ParserDescriptor {
+
     private static final String ID = "buckminster";
+
     private static final String NAME = "Buckminster";
 
     BuckminsterDescriptor() {
@@ -18,6 +20,6 @@ class BuckminsterDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new BuckminsterParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.registry;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.parser.NpmAuditParser;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -12,7 +11,9 @@ import static j2html.TagCreator.*;
  * @author Ulrich Grave
  */
 class NpmAuditDescriptor extends ParserDescriptor {
+
     private static final String ID = "npm-audit";
+
     private static final String NAME = "npm Audit";
 
     NpmAuditDescriptor() {
@@ -21,25 +22,21 @@ class NpmAuditDescriptor extends ParserDescriptor {
 
     @Override
     protected IssueParser create(Option... options) {
-        return new NpmAuditParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return join(text("Use commandline"),
-                code("npm audit --json > npm-audit.json"),
-                text(", see"),
-                a("npm audit").withHref("https://docs.npmjs.com/cli/commands/npm-audit"),
-                text("for usage details.")).render();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://docs.npmjs.com/cli/commands/npm-audit";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Report.IssueType getType() {
-        return Report.IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

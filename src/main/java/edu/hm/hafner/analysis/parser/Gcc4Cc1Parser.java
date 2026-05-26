@@ -20,13 +20,11 @@ import org.apache.commons.text.StringEscapeUtils;
  * @see <a href="https://issues.jenkins.io/browse/JENKINS-73509">Issue 73509</a>
  */
 public class Gcc4Cc1Parser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 2777151484839664688L;
 
-    private static final String GCC_CC1_WARNING_PATTERN = "^(?:In .+?:\\s*)?"
-            + "(?<compiler>cc1(?:plus)?):\\s*"
-            + "(?<severity>warning|error|note):\\s*"
-            + "(?<message>.*)$";
+    private static final String GCC_CC1_WARNING_PATTERN = "^(?:In .+?:\\s*)?" + "(?<compiler>cc1(?:plus)?):\\s*" + "(?<severity>warning|error|note):\\s*" + "(?<message>.*)$";
 
     /**
      * Creates a new instance of {@link Gcc4Cc1Parser}.
@@ -36,37 +34,13 @@ public class Gcc4Cc1Parser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        var compilerName = matcher.group("compiler");
-        var severityLevel = matcher.group("severity");
-        var messageContent = matcher.group("message");
-
-        if (StringUtils.isBlank(compilerName) || StringUtils.isBlank(severityLevel)
-                || StringUtils.isBlank(messageContent)) {
-            return Optional.empty();
-        }
-
-        var completeMessage = new StringBuilder(messageContent);
-        while (lookahead.hasNext() && Gcc4CompilerParser.isMessageContinuation(lookahead, false)) {
-            completeMessage.append(' ');
-            completeMessage.append(lookahead.next());
-        }
-
-        var message = completeMessage.toString();
-        var category = extractCategory(message);
-
-        return builder.setFileName("-")
-                .setLineStart(0)
-                .setCategory(category)
-                .setMessage(StringEscapeUtils.escapeXml10(message))
-                .setSeverity(Severity.guessFromString(severityLevel))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean isLineInteresting(final String line) {
-        return line.contains("warning") || line.contains("error") || line.contains("note");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String extractCategory(final String message) {
@@ -74,12 +48,10 @@ public class Gcc4Cc1Parser extends LookaheadParser {
         if (start == -1) {
             return "GCC warning";
         }
-
         int end = message.indexOf(']', start);
         if (end == -1) {
             return "GCC warning";
         }
-
         var category = message.substring(start + 3, end);
         int equalsPos = category.indexOf('=');
         if (equalsPos != -1) {

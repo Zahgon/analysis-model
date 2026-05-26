@@ -6,7 +6,6 @@ import edu.hm.hafner.analysis.LookaheadParser;
 import edu.hm.hafner.analysis.Severity;
 import edu.hm.hafner.util.LookaheadStream;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -17,11 +16,11 @@ import java.util.regex.Matcher;
  * @author Ladislav Moravek
  */
 public class DoxygenParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 8760302999081711502L;
 
-    private static final String DOXYGEN_WARNING_PATTERN =
-            ANT_TASK + "(?:(?:(.+?):(\\d+):|(.+?)\\((\\d+)\\):)?(?:(\\d+):)?)? ?([wW]arning|[Ee]rror): (.*)$";
+    private static final String DOXYGEN_WARNING_PATTERN = ANT_TASK + "(?:(?:(.+?):(\\d+):|(.+?)\\((\\d+)\\):)?(?:(\\d+):)?)? ?([wW]arning|[Ee]rror): (.*)$";
 
     /**
      * Creates a new instance of {@link DoxygenParser}.
@@ -32,36 +31,12 @@ public class DoxygenParser extends LookaheadParser {
 
     @Override
     protected boolean isLineInteresting(final String line) {
-        return (line.contains("arning") || line.contains("rror")) && !line.contains("[javac]");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-                                          final IssueBuilder builder) {
-        var message = new StringBuilder(matcher.group(7));
-
-        String fileName;
-        if ((matcher.group(1) != null) || (matcher.group(2) != null)) {
-            fileName = cleanupFileName(matcher.group(1));
-            builder.setFileName(fileName);
-            builder.setLineStart(matcher.group(2));
-        }
-        else {
-            fileName = cleanupFileName(matcher.group(3));
-            builder.setFileName(fileName);
-            builder.setLineStart(matcher.group(4));
-        }
-
-        while (lookahead.hasNext() && Gcc4CompilerParser.isMessageContinuation(lookahead, false)) {
-            message.append('\n');
-            message.append(lookahead.next());
-        }
-
-        return builder
-                .setColumnStart(matcher.group(5))
-                .setMessage(message.toString())
-                .setSeverity(Severity.guessFromString(matcher.group(6)))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,13 +50,11 @@ public class DoxygenParser extends LookaheadParser {
         if (fileName == null || !fileName.contains("Generating")) {
             return fileName;
         }
-
         // Try to extract Windows absolute path (e.g., D:/path or D:\path)
         var extracted = extractWindowsPath(fileName);
         if (extracted != null) {
             return extracted;
         }
-
         // Try to extract Unix absolute path (starting with /)
         return extractUnixPath(fileName);
     }
@@ -92,7 +65,6 @@ public class DoxygenParser extends LookaheadParser {
         if (windowsPathIndex == -1) {
             windowsPathIndex = fileName.indexOf(":\\");
         }
-
         if (windowsPathIndex > 0 && windowsPathIndex < fileName.length() - 1) {
             char driveLetter = fileName.charAt(windowsPathIndex - 1);
             if (Character.isLetter(driveLetter)) {
@@ -107,10 +79,8 @@ public class DoxygenParser extends LookaheadParser {
         if (generatingIndex < 0) {
             return fileName;
         }
-
         int pathStart = fileName.indexOf('/', generatingIndex);
         int unixPathIndex = fileName.lastIndexOf('/');
-
         if (pathStart > 0 && pathStart < unixPathIndex) {
             return fileName.substring(pathStart);
         }

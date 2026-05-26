@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.PhanParser;
  * @author Akash Manna
  */
 class PhanDescriptor extends ParserDescriptor {
+
     private static final String ID = "phan";
+
     private static final String NAME = "Phan";
 
     PhanDescriptor() {
@@ -18,23 +20,21 @@ class PhanDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PhanParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/phan-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use <code>phan --output-mode json &gt; phan-report.json</code> to generate JSON output.<br/>"
-                + "See <a href='https://github.com/phan/phan'>Phan on GitHub</a> for usage details. "
-                + "See <a href='https://phpqa.io/projects/phan.html'>Phan documentation</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/phan/phan";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

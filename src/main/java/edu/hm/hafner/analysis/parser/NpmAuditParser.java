@@ -1,11 +1,9 @@
 package edu.hm.hafner.analysis.parser;
 
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
-
 import j2html.TagCreator;
 import j2html.tags.ContainerTag;
 import j2html.tags.DomContent;
@@ -14,7 +12,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.SortedSet;
 import java.util.TreeSet;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -23,20 +20,17 @@ import static j2html.TagCreator.*;
  * @author Ulrich Grave
  */
 public class NpmAuditParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = 1L;
 
     private static final String VALUE_NOT_SET = "-";
+
     private static final String UNCATEGORIZED = "Uncategorized";
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        var vulnerabilities = jsonReport.optJSONObject("vulnerabilities");
-        if (vulnerabilities != null) {
-            for (String name : vulnerabilities.keySet()) {
-                parseVulnerability(report, vulnerabilities.getJSONObject(name), issueBuilder);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseVulnerability(final Report report, final JSONObject vulnerability, final IssueBuilder issueBuilder) {
@@ -55,8 +49,7 @@ public class NpmAuditParser extends JsonIssueParser {
         var fixAvailable = vulnerability.opt("fixAvailable");
         if (fixAvailable instanceof Boolean fixAvailableValue) {
             return fixAvailableValue;
-        }
-        else {
+        } else {
             return fixAvailable != null;
         }
     }
@@ -65,14 +58,12 @@ public class NpmAuditParser extends JsonIssueParser {
         var tags = new ArrayList<String>();
         if (vulnerability.optBoolean("isDirect", false)) {
             tags.add("Direct");
-        }
-        else {
+        } else {
             tags.add("Indirect");
         }
         if (hasFixAvailable(vulnerability)) {
             tags.add("Fix Available");
-        }
-        else {
+        } else {
             tags.add("No Fix");
         }
         return tags;
@@ -97,13 +88,7 @@ public class NpmAuditParser extends JsonIssueParser {
 
     private Issue convertToIssue(final JSONObject vulnerability, final IssueBuilder issueBuilder, final List<String> tags) {
         SortedSet<String> weaknessCategories = collectWeaknessCategories(vulnerability);
-        return issueBuilder
-                .setPackageName(vulnerability.optString("name", VALUE_NOT_SET))
-                .setMessage(vulnerability.optString("title", VALUE_NOT_SET))
-                .guessSeverity(vulnerability.optString("severity", "UNKNOWN"))
-                .setDescription(formatDescription(vulnerability, tags, weaknessCategories))
-                .setCategory(weaknessCategories.isEmpty() ? UNCATEGORIZED : weaknessCategories.getFirst())
-                .buildAndClean();
+        return issueBuilder.setPackageName(vulnerability.optString("name", VALUE_NOT_SET)).setMessage(vulnerability.optString("title", VALUE_NOT_SET)).guessSeverity(vulnerability.optString("severity", "UNKNOWN")).setDescription(formatDescription(vulnerability, tags, weaknessCategories)).setCategory(weaknessCategories.isEmpty() ? UNCATEGORIZED : weaknessCategories.getFirst()).buildAndClean();
     }
 
     private String cvssScore(final JSONObject vulnerability) {

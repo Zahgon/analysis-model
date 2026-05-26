@@ -2,11 +2,9 @@ package edu.hm.hafner.analysis.parser;
 
 import java.io.IOException;
 import java.io.Serial;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.ReaderFactory;
@@ -20,56 +18,89 @@ import edu.umd.cs.findbugs.annotations.CheckForNull;
  * @author Carles Capdevila
  */
 public abstract class SonarQubeParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = 1958805067002376816L;
 
     //Arrays
-    /** The components array. */
+    /**
+     * The components array.
+     */
     private static final String COMPONENTS = "components";
-    /** The issues array. */
+
+    /**
+     * The issues array.
+     */
     private static final String ISSUES = "issues";
 
     //Issues attributes
-    /** issue.component attribute. */
+    /**
+     * issue.component attribute.
+     */
     private static final String ISSUE_COMPONENT = "component";
-    /** issue.message attribute. */
+
+    /**
+     * issue.message attribute.
+     */
     private static final String ISSUE_MESSAGE = "message";
-    /** issue.line attribute. */
+
+    /**
+     * issue.line attribute.
+     */
     private static final String ISSUE_SEVERITY = "severity";
-    /** issue.type attribute. */
+
+    /**
+     * issue.type attribute.
+     */
     private static final String ISSUE_TYPE = "type";
 
     //Component attributes
-    /** component.key attribute. */
+    /**
+     * component.key attribute.
+     */
     private static final String COMPONENT_KEY = "key";
-    /** component.path attribute. */
+
+    /**
+     * component.path attribute.
+     */
     private static final String COMPONENT_PATH = "path";
 
     // Severity values
-    /** severity value: BLOCKER. */
+    /**
+     * severity value: BLOCKER.
+     */
     private static final String SEVERITY_BLOCKER = "BLOCKER";
-    /** severity value: CRITICAL. */
+
+    /**
+     * severity value: CRITICAL.
+     */
     private static final String SEVERITY_CRITICAL = "CRITICAL";
+
     // Severity MAJOR is omitted as it corresponds with default Severity: NORMAL
-    /** severity value: MINOR. */
+    /**
+     * severity value: MINOR.
+     */
     private static final String SEVERITY_MINOR = "MINOR";
-    /** severity value: INFO. */
+
+    /**
+     * severity value: INFO.
+     */
     private static final String SEVERITY_INFO = "INFO";
-    /** Fixed category: SonarQube. */
+
+    /**
+     * Fixed category: SonarQube.
+     */
     private static final String CATEGORY_SONAR_QUBE = "SonarQube";
 
-    /** The components array. */
+    /**
+     * The components array.
+     */
     @CheckForNull
     private transient JSONArray components = new JSONArray();
 
     @Override
     public boolean accepts(final ReaderFactory readerFactory) {
-        try (var reader = readerFactory.create()) {
-            return accepts((JSONObject) new JSONTokener(reader).nextValue());
-        }
-        catch (IOException ignored) {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,11 +115,7 @@ public abstract class SonarQubeParser extends JsonIssueParser {
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        extractComponents(jsonReport);
-
-        if (jsonReport.has(ISSUES)) {
-            extractIssues(jsonReport.optJSONArray(ISSUES), report, issueBuilder);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void extractIssues(final JSONArray elements, final Report report, final IssueBuilder issueBuilder) {
@@ -121,19 +148,11 @@ public abstract class SonarQubeParser extends JsonIssueParser {
      * @return {@code true} if the issue is to be parsed and added, otherwise {@code false}
      */
     boolean filterIssue(final JSONObject issue) {
-        return true; // Parse all issues by default
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Issue createIssueFromJsonObject(final JSONObject issue, final IssueBuilder issueBuilder) {
-        return issueBuilder
-                .setFileName(parseFilename(issue))
-                .setLineStart(parseStart(issue))
-                .setLineEnd(parseEnd(issue))
-                .setType(parseType(issue))
-                .setCategory(CATEGORY_SONAR_QUBE)
-                .setMessage(parseMessage(issue))
-                .setSeverity(parsePriority(issue))
-                .buildAndClean();
+        return issueBuilder.setFileName(parseFilename(issue)).setLineStart(parseStart(issue)).setLineEnd(parseEnd(issue)).setType(parseType(issue)).setCategory(CATEGORY_SONAR_QUBE).setMessage(parseMessage(issue)).setSeverity(parsePriority(issue)).buildAndClean();
     }
 
     /**
@@ -148,15 +167,12 @@ public abstract class SonarQubeParser extends JsonIssueParser {
         // Get component
         var componentKey = issue.optString(ISSUE_COMPONENT, null);
         var component = findComponentByKey(componentKey);
-
         if (component == null) {
             var issueComponentKey = issue.optString(ISSUE_COMPONENT);
             return issueComponentKey.substring(issueComponentKey.lastIndexOf(':'));
-        }
-        else {
+        } else {
             // Get file path inside module
             var filePath = component.optString(COMPONENT_PATH);
-
             // Get module file path
             var modulePath = getModulePath(component, issue);
             return modulePath + filePath;
@@ -232,7 +248,6 @@ public abstract class SonarQubeParser extends JsonIssueParser {
     }
 
     //UTILITIES
-
     /**
      * Find the module path inside the corresponding component.
      *
@@ -244,15 +259,7 @@ public abstract class SonarQubeParser extends JsonIssueParser {
      * @return the module path.
      */
     String parseModulePath(final JSONObject moduleKeyObject, final String componentKey) {
-        var modulePath = "";
-        if (moduleKeyObject.has(componentKey)) {
-            var moduleKey = moduleKeyObject.getString(componentKey);
-            var moduleComponent = findComponentByKey(moduleKey);
-            if (moduleComponent != null && moduleComponent.has(COMPONENT_PATH)) {
-                modulePath = moduleComponent.getString(COMPONENT_PATH) + "/";
-            }
-        }
-        return modulePath;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -267,13 +274,11 @@ public abstract class SonarQubeParser extends JsonIssueParser {
     private JSONObject findComponentByKey(final String key) {
         if (components != null && key != null) {
             for (Object component : components) {
-                if (component instanceof final JSONObject jsonComponent
-                        && key.equals(jsonComponent.optString(COMPONENT_KEY))) {
+                if (component instanceof final JSONObject jsonComponent && key.equals(jsonComponent.optString(COMPONENT_KEY))) {
                     return jsonComponent;
                 }
             }
         }
-
         return null;
     }
 
@@ -296,8 +301,7 @@ public abstract class SonarQubeParser extends JsonIssueParser {
         // Severity MAJOR is omitted as it corresponds with default Severity: NORMAL
         if (SEVERITY_BLOCKER.equals(severity) || SEVERITY_CRITICAL.equals(severity)) {
             return Severity.WARNING_HIGH;
-        }
-        else if (SEVERITY_MINOR.equals(severity) || SEVERITY_INFO.equals(severity)) {
+        } else if (SEVERITY_MINOR.equals(severity) || SEVERITY_INFO.equals(severity)) {
             return Severity.WARNING_LOW;
         }
         return Severity.WARNING_NORMAL;

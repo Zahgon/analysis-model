@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.IdeaInspectionParser;
  * @author Lorenz Munsch
  */
 class IdeaInspectionDescriptor extends ParserDescriptor {
+
     private static final String ID = "idea";
+
     private static final String NAME = "IntelliJ IDEA Inspections";
 
     IdeaInspectionDescriptor() {
@@ -18,11 +20,11 @@ class IdeaInspectionDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new IdeaInspectionParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.jetbrains.com/help/idea/code-inspection.html";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

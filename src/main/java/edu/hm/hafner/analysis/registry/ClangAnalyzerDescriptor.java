@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.ClangAnalyzerPlistParser;
  * @author Lorenz Munsch
  */
 class ClangAnalyzerDescriptor extends ParserDescriptor {
+
     private static final String ID = "clang-analyzer";
+
     private static final String NAME = "Clang Analyzer";
 
     ClangAnalyzerDescriptor() {
@@ -18,16 +20,16 @@ class ClangAnalyzerDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new ClangAnalyzerPlistParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use options --analyze --analyzer-output plist-multi-file";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://clang-analyzer.llvm.org";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

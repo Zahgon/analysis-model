@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -18,13 +17,19 @@ import java.util.UUID;
  * @author Ullrich Hafner
  */
 public class IssueDifference {
+
     private static final List<Issue> EMPTY = Collections.emptyList();
 
     private final Report newIssues;
+
     private final Report newIssuesInChangedCode;
+
     private final Report fixedIssues;
+
     private final Report outstandingIssues;
+
     private final Map<Integer, List<Issue>> referencesByHash;
+
     private final Map<String, List<Issue>> referencesByFingerprint;
 
     /**
@@ -37,8 +42,7 @@ public class IssueDifference {
      * @param referenceIssues
      *         the issues of a previous report (reference)
      */
-    public IssueDifference(final Report currentIssues, final String referenceId,
-            final Report referenceIssues) {
+    public IssueDifference(final Report currentIssues, final String referenceId, final Report referenceIssues) {
         this(currentIssues, referenceId, referenceIssues, Map.of());
     }
 
@@ -55,26 +59,21 @@ public class IssueDifference {
      *         A mapping of files to changed lines. Using this mapping, we can identify which new issues are part
      *         of the changes and which issues are indirectly caused by the changes.
      */
-    public IssueDifference(final Report currentIssues, final String referenceId,
-            final Report referenceIssues, final Map<String, Integer> includes) {
+    public IssueDifference(final Report currentIssues, final String referenceId, final Report referenceIssues, final Map<String, Integer> includes) {
         newIssues = currentIssues.copy();
         fixedIssues = referenceIssues.copy();
         outstandingIssues = referenceIssues.copyEmptyInstance();
         newIssuesInChangedCode = currentIssues.copyEmptyInstance();
-
         referencesByHash = new HashMap<>();
         referencesByFingerprint = new HashMap<>();
-
         for (Issue issue : referenceIssues) {
             addIssueToMap(referencesByHash, issue.hashCode(), issue);
             addIssueToMap(referencesByFingerprint, issue.getFingerprint(), issue);
         }
-
         List<UUID> removed = matchIssuesByEquals(currentIssues);
         var secondPass = currentIssues.copy();
         removed.forEach(secondPass::remove);
         matchIssuesByFingerprint(secondPass);
-
         newIssues.forEach(issue -> issue.setReference(referenceId));
         if (!includes.isEmpty()) {
             findIssuesInChangedCode(includes);
@@ -83,11 +82,7 @@ public class IssueDifference {
 
     private void findIssuesInChangedCode(final Map<String, Integer> includes) {
         for (Entry<String, Integer> include : includes.entrySet()) {
-            newIssues.filter(issue -> isInFileAtPosition(issue, include.getKey(), include.getValue()))
-                    .stream()
-                    .map(Issue::getId)
-                    .map(newIssues::remove)
-                    .forEach(newIssuesInChangedCode::add);
+            newIssues.filter(issue -> isInFileAtPosition(issue, include.getKey(), include.getValue())).stream().map(Issue::getId).map(newIssues::remove).forEach(newIssuesInChangedCode::add);
         }
     }
 
@@ -99,7 +94,6 @@ public class IssueDifference {
         List<UUID> removedIds = new ArrayList<>();
         for (Issue current : currentIssues) {
             List<Issue> equalIssues = findReferenceByEquals(current);
-
             if (!equalIssues.isEmpty()) {
                 removedIds.add(remove(current, selectIssueWithSameFingerprint(current, equalIssues)));
             }
@@ -138,10 +132,7 @@ public class IssueDifference {
     }
 
     private Issue selectIssueWithSameFingerprint(final Issue current, final List<Issue> equalIssues) {
-        return equalIssues.stream()
-                .filter(issue -> issue.getFingerprint().equals(current.getFingerprint()))
-                .findFirst()
-                .orElse(equalIssues.getFirst());
+        return equalIssues.stream().filter(issue -> issue.getFingerprint().equals(current.getFingerprint())).findFirst().orElse(equalIssues.getFirst());
     }
 
     private Optional<Issue> findReferenceByFingerprint(final Issue current) {
@@ -150,13 +141,11 @@ public class IssueDifference {
 
     private List<Issue> findReferenceByEquals(final Issue current) {
         List<Issue> equalIssues = new ArrayList<>();
-
         for (Issue reference : referencesByHash.getOrDefault(current.hashCode(), EMPTY)) {
             if (current.equals(reference)) {
                 equalIssues.add(reference);
             }
         }
-
         return equalIssues;
     }
 
@@ -168,7 +157,7 @@ public class IssueDifference {
      */
     @SuppressFBWarnings("EI")
     public Report getOutstandingIssues() {
-        return outstandingIssues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -180,7 +169,7 @@ public class IssueDifference {
      */
     @SuppressFBWarnings("EI")
     public Report getNewIssues() {
-        return newIssues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,6 +180,6 @@ public class IssueDifference {
      */
     @SuppressFBWarnings("EI")
     public Report getFixedIssues() {
-        return fixedIssues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

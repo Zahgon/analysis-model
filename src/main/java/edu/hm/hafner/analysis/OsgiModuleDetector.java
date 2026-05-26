@@ -2,9 +2,7 @@ package edu.hm.hafner.analysis;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-
 import edu.hm.hafner.analysis.ModuleDetectorRunner.FileSystemFacade;
-
 import java.io.IOException;
 import java.nio.file.InvalidPathException;
 import java.util.List;
@@ -17,12 +15,19 @@ import java.util.jar.Manifest;
  * Detects module names by parsing the name of OSGi specific source files.
  */
 class OsgiModuleDetector extends AbstractModuleDetector {
+
     static final String BUNDLE_PROPERTIES = "OSGI-INF/l10n/bundle.properties";
+
     static final String OSGI_BUNDLE = "META-INF/MANIFEST.MF";
+
     static final String PLUGIN_PROPERTIES = "plugin.properties";
+
     private static final String BUNDLE_NAME = "Bundle-Name";
+
     private static final String BUNDLE_SYMBOLIC_NAME = "Bundle-SymbolicName";
+
     private static final String BUNDLE_VENDOR = "Bundle-Vendor";
+
     private static final String REPLACEMENT_CHAR = "%";
 
     OsgiModuleDetector(final FileSystemFacade fileSystemFacade) {
@@ -31,16 +36,12 @@ class OsgiModuleDetector extends AbstractModuleDetector {
 
     @Override
     String getPattern() {
-        return ALL_DIRECTORIES + OSGI_BUNDLE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void collectProjects(final Map<String, String> mapping, final List<String> projects) {
-        for (String fileName : projects) {
-            if (fileName.endsWith(OSGI_BUNDLE)) {
-                addMapping(mapping, fileName, OSGI_BUNDLE, parseManifest(fileName));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,8 +62,7 @@ class OsgiModuleDetector extends AbstractModuleDetector {
                 return name;
             }
             return getSymbolicName(attributes, properties);
-        }
-        catch (IOException | InvalidPathException ignored) {
+        } catch (IOException | InvalidPathException ignored) {
             // ignore
         }
         return StringUtils.EMPTY;
@@ -72,7 +72,6 @@ class OsgiModuleDetector extends AbstractModuleDetector {
         var properties = new Properties();
         readProperties(path, properties, PLUGIN_PROPERTIES);
         readProperties(path, properties, BUNDLE_PROPERTIES);
-
         return properties;
     }
 
@@ -80,14 +79,12 @@ class OsgiModuleDetector extends AbstractModuleDetector {
     private void readProperties(final String path, final Properties properties, final String fileName) {
         try (var file = getFactory().open(path + SLASH + fileName)) {
             properties.load(file);
-        }
-        catch (IOException | InvalidPathException ignored) {
+        } catch (IOException | InvalidPathException ignored) {
             // ignore if properties are not present or not readable
         }
     }
 
-    private String getLocalizedValue(final Attributes attributes, final Properties properties,
-            final String bundleName) {
+    private String getLocalizedValue(final Attributes attributes, final Properties properties, final String bundleName) {
         var value = attributes.getValue(bundleName);
         if (Strings.CS.startsWith(StringUtils.trim(value), REPLACEMENT_CHAR)) {
             return properties.getProperty(StringUtils.substringAfter(value, REPLACEMENT_CHAR));
@@ -101,8 +98,7 @@ class OsgiModuleDetector extends AbstractModuleDetector {
             var vendor = getLocalizedValue(attributes, properties, BUNDLE_VENDOR);
             if (StringUtils.isNotBlank(vendor)) {
                 return symbolicName + " (" + vendor + ")";
-            }
-            else {
+            } else {
                 return symbolicName;
             }
         }

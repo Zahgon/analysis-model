@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.TruffleHogParser;
  * @author Akash Manna
  */
 class TruffleHogDescriptor extends ParserDescriptor {
+
     private static final String ID = "truffleHog";
+
     private static final String NAME = "TruffleHog";
 
     TruffleHogDescriptor() {
@@ -19,32 +21,31 @@ class TruffleHogDescriptor extends ParserDescriptor {
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/trufflesecurity/trufflehog";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://storage.googleapis.com/trufflehog-static-sources/pixel_pig.png";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/truffleHog.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>truffleHog filesystem /path --json --only-verified</code> to generate JSON output.<br/>"
-                + "See <a href='https://github.com/trufflesecurity/trufflehog'>TruffleHog on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueParser create(final Option... options) {
-        return new TruffleHogParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

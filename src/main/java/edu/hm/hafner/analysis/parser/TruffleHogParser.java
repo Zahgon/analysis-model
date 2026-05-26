@@ -3,12 +3,10 @@ package edu.hm.hafner.analysis.parser;
 import org.apache.commons.lang3.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.Severity;
-
 import java.io.Serial;
 
 /**
@@ -19,28 +17,32 @@ import java.io.Serial;
  * @see <a href="https://trufflesecurity.com/trufflehog-enterprise">TruffleHog Enterprise</a>
  */
 public class TruffleHogParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = 4815162342162342819L;
 
     private static final String RESULTS = "results";
+
     private static final String FINDINGS = "findings";
+
     private static final String FOUND_BY = "found_by";
+
     private static final String TYPE = "type";
+
     private static final String FILE_PATH = "file_path";
+
     private static final String LINE_NUMBER = "line_number";
+
     private static final String IS_VERIFIED = "is_verified";
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        if (jsonReport.has(RESULTS)) {
-            var results = jsonReport.getJSONArray(RESULTS);
-            parseResultsArray(report, results, issueBuilder);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void parseJsonArray(final Report report, final JSONArray jsonReport, final IssueBuilder issueBuilder) {
-        parseResultsArray(report, jsonReport, issueBuilder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseResultsArray(final Report report, final JSONArray array, final IssueBuilder issueBuilder) {
@@ -63,27 +65,17 @@ public class TruffleHogParser extends JsonIssueParser {
         var message = buildMessage(finding);
         var isVerified = finding.optBoolean(IS_VERIFIED, false);
         var severity = isVerified ? Severity.ERROR : Severity.WARNING_NORMAL;
-
-        return issueBuilder
-                .setType(StringUtils.defaultIfBlank(type, "-"))
-                .setMessage(message)
-                .setFileName(fileName)
-                .setLineStart(lineNumber)
-                .setSeverity(severity)
-                .buildAndClean();
+        return issueBuilder.setType(StringUtils.defaultIfBlank(type, "-")).setMessage(message).setFileName(fileName).setLineStart(lineNumber).setSeverity(severity).buildAndClean();
     }
 
     private String buildMessage(final JSONObject finding) {
         var type = finding.optString(TYPE, "");
         var foundBy = finding.optString(FOUND_BY, "");
-
         if (!type.isEmpty() && !foundBy.isEmpty()) {
             return type + " (detected by: " + foundBy + ")";
-        } 
-        else if (!type.isEmpty()) {
+        } else if (!type.isEmpty()) {
             return type;
-        } 
-        else if (!foundBy.isEmpty()) {
+        } else if (!foundBy.isEmpty()) {
             return "Secret detected by: " + foundBy;
         }
         return "Secret detected";

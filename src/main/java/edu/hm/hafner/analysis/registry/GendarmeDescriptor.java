@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.GendarmeParser;
  * @author Lorenz Munsch
  */
 class GendarmeDescriptor extends ParserDescriptor {
+
     private static final String ID = "gendarme";
+
     private static final String NAME = "Gendarme";
 
     GendarmeDescriptor() {
@@ -18,6 +20,6 @@ class GendarmeDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new GendarmeParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

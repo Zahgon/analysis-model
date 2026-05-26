@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.PerlCriticParser;
  * @author Lorenz Munsch
  */
 class PerlCriticDescriptor extends ParserDescriptor {
+
     private static final String ID = "perl-critic";
+
     private static final String NAME = "Perl::Critic";
 
     PerlCriticDescriptor() {
@@ -18,6 +20,6 @@ class PerlCriticDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PerlCriticParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

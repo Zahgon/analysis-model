@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CadenceIncisiveParser;
  * @author Lorenz Munsch
  */
 class CadenceIncisiveDescriptor extends ParserDescriptor {
+
     private static final String ID = "cadence";
+
     private static final String NAME = "Cadence Incisive";
 
     CadenceIncisiveDescriptor() {
@@ -18,6 +20,6 @@ class CadenceIncisiveDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CadenceIncisiveParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

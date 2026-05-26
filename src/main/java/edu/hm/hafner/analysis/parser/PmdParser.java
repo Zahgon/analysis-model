@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.parser;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.xml.sax.SAXException;
-
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.ParsingException;
@@ -12,7 +11,6 @@ import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.SecureDigester;
 import edu.hm.hafner.analysis.Severity;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.IOException;
 import java.io.Serial;
 import java.util.ArrayList;
@@ -26,74 +24,67 @@ import java.util.List;
  * @author Ullrich Hafner
  */
 public class PmdParser extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = 6507147028628714706L;
 
-    /** PMD priorities smaller than this value are mapped to {@link Severity#WARNING_HIGH}. */
+    /**
+     * PMD priorities smaller than this value are mapped to {@link Severity#WARNING_HIGH}.
+     */
     private static final int PMD_PRIORITY_MAPPED_TO_HIGH_PRIORITY = 3;
-    /** PMD priorities greater than this value are mapped to {@link Severity#WARNING_LOW}. */
+
+    /**
+     * PMD priorities greater than this value are mapped to {@link Severity#WARNING_LOW}.
+     */
     private static final int PMD_PRIORITY_MAPPED_TO_LOW_PRIORITY = 4;
 
     @Override
     public Report parseReport(final ReaderFactory readerFactory) throws ParsingException {
-        var issues = parseIssues(readerFactory);
-        parseErrors(readerFactory).stream().forEach(issues::add);
-        return issues;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Report parseIssues(final ReaderFactory readerFactory) {
         var digester = new SecureDigester(PmdParser.class);
-
         var rootXPath = "pmd";
         digester.addObjectCreate(rootXPath, Pmd.class);
         digester.addSetProperties(rootXPath);
-
         var fileXPath = "pmd/file";
         digester.addObjectCreate(fileXPath, File.class);
         digester.addSetProperties(fileXPath);
         digester.addSetNext(fileXPath, "addFile", File.class.getName());
-
         var bugXPath = "pmd/file/violation";
         digester.addObjectCreate(bugXPath, Violation.class);
         digester.addSetProperties(bugXPath);
         digester.addCallMethod(bugXPath, "setMessage", 0);
         digester.addSetNext(bugXPath, "addViolation", Violation.class.getName());
-
         try (var reader = readerFactory.create()) {
             Pmd pmd = digester.parse(reader);
             if (pmd == null) {
                 throw new ParsingException(readerFactory, "Input stream is not a PMD file.");
             }
-
             return convertIssues(pmd);
-        }
-        catch (IOException | SAXException exception) {
+        } catch (IOException | SAXException exception) {
             throw new ParsingException(exception, readerFactory);
         }
     }
 
     private Report parseErrors(final ReaderFactory readerFactory) {
         var digester = new SecureDigester(PmdParser.class);
-
         var rootXPath = "pmd";
         digester.addObjectCreate(rootXPath, Pmd.class);
         digester.addSetProperties(rootXPath);
-
         var errorXPath = "pmd/error";
         digester.addObjectCreate(errorXPath, PmdError.class);
         digester.addSetProperties(errorXPath);
         digester.addSetNext(errorXPath, "addError", PmdError.class.getName());
         digester.addCallMethod(errorXPath, "setDescription", 0);
-
         try (var reader = readerFactory.create()) {
             Pmd pmd = digester.parse(reader);
             if (pmd == null) {
                 throw new ParsingException(readerFactory, "Input stream is not a PMD file.");
             }
-
             return convertErrors(pmd);
-        }
-        catch (IOException | SAXException exception) {
+        } catch (IOException | SAXException exception) {
             throw new ParsingException(exception, readerFactory);
         }
     }
@@ -103,16 +94,7 @@ public class PmdParser extends IssueParser {
             var report = new Report();
             for (File file : pmdIssues.getFiles()) {
                 for (Violation warning : file.getViolations()) {
-                    issueBuilder.setSeverity(mapPriority(warning))
-                            .setMessage(createMessage(warning))
-                            .setCategory(warning.getRuleset())
-                            .setType(warning.getRule())
-                            .setLineStart(warning.getBeginline())
-                            .setLineEnd(warning.getEndline())
-                            .setPackageName(warning.getPackage())
-                            .setFileName(file.getName())
-                            .setColumnStart(warning.getBegincolumn())
-                            .setColumnEnd(warning.getEndcolumn());
+                    issueBuilder.setSeverity(mapPriority(warning)).setMessage(createMessage(warning)).setCategory(warning.getRuleset()).setType(warning.getRule()).setLineStart(warning.getBeginline()).setLineEnd(warning.getEndline()).setPackageName(warning.getPackage()).setFileName(file.getName()).setColumnStart(warning.getBegincolumn()).setColumnEnd(warning.getEndcolumn());
                     report.add(issueBuilder.buildAndClean());
                 }
             }
@@ -124,10 +106,7 @@ public class PmdParser extends IssueParser {
         try (var issueBuilder = new IssueBuilder()) {
             var report = new Report();
             for (PmdError error : pmdIssues.getErrors()) {
-                issueBuilder.setSeverity(Severity.ERROR)
-                        .setMessage(error.getMsg())
-                        .setDescription(error.getDescription())
-                        .setFileName(error.getFilename());
+                issueBuilder.setSeverity(Severity.ERROR).setMessage(error.getMsg()).setDescription(error.getDescription()).setFileName(error.getFilename());
                 report.add(issueBuilder.buildAndClean());
             }
             return report;
@@ -137,8 +116,7 @@ public class PmdParser extends IssueParser {
     private Severity mapPriority(final Violation warning) {
         if (warning.getPriority() < PMD_PRIORITY_MAPPED_TO_HIGH_PRIORITY) {
             return Severity.WARNING_HIGH;
-        }
-        else if (warning.getPriority() > PMD_PRIORITY_MAPPED_TO_LOW_PRIORITY) {
+        } else if (warning.getPriority() > PMD_PRIORITY_MAPPED_TO_LOW_PRIORITY) {
             return Severity.WARNING_LOW;
         }
         return Severity.WARNING_NORMAL;
@@ -151,8 +129,7 @@ public class PmdParser extends IssueParser {
         }
         if (Strings.CS.endsWith(original, ".")) {
             return original;
-        }
-        else {
+        } else {
             return original + ".";
         }
     }
@@ -164,109 +141,122 @@ public class PmdParser extends IssueParser {
      */
     @SuppressWarnings("all")
     public static class Violation {
-        /** IssueType of warning. */
+
+        /**
+         * IssueType of warning.
+         */
         @CheckForNull
         private String rule;
-        /** Category of warning. */
+
+        /**
+         * Category of warning.
+         */
         @CheckForNull
         private String ruleset;
 
         @CheckForNull
         private String externalInfoUrl;
+
         @CheckForNull
         private String javaPackage;
+
         private int priority;
+
         @CheckForNull
         private String message;
+
         private int beginline;
+
         private int endline;
+
         private int begincolumn;
+
         private int endcolumn;
 
         // CHECKSTYLE:OFF
         @CheckForNull
         public String getRule() {
-            return rule;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setRule(final String rule) {
-            this.rule = rule;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getRuleset() {
-            return ruleset;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setRuleset(final String ruleset) {
-            this.ruleset = ruleset;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getExternalInfoUrl() {
-            return externalInfoUrl;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setExternalInfoUrl(final String externalInfoUrl) {
-            this.externalInfoUrl = externalInfoUrl;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getPackage() {
-            return javaPackage;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setPackage(final String packageName) {
-            javaPackage = packageName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getPriority() {
-            return priority;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setPriority(final int priority) {
-            this.priority = priority;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getMessage() {
-            return message;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setMessage(final String message) {
-            this.message = message;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getBeginline() {
-            return beginline;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setBeginline(final int beginline) {
-            this.beginline = beginline;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getEndline() {
-            return endline;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setEndline(final int endline) {
-            this.endline = endline;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getEndcolumn() {
-            return endcolumn;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setEndcolumn(final int endcolumn) {
-            this.endcolumn = endcolumn;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getBegincolumn() {
-            return begincolumn;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setBegincolumn(final int begincolumn) {
-            this.begincolumn = begincolumn;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -276,7 +266,9 @@ public class PmdParser extends IssueParser {
      * @author Ullrich Hafner
      */
     public static class Pmd {
+
         private final List<File> files = new ArrayList<>();
+
         private final List<PmdError> errors = new ArrayList<>();
 
         /**
@@ -286,7 +278,7 @@ public class PmdParser extends IssueParser {
          *         the file to add
          */
         public void addFile(final File file) {
-            files.add(file);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -296,7 +288,7 @@ public class PmdParser extends IssueParser {
          *         the error to add
          */
         public void addError(final PmdError error) {
-            errors.add(error);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -305,7 +297,7 @@ public class PmdParser extends IssueParser {
          * @return all files
          */
         public Collection<File> getFiles() {
-            return Collections.unmodifiableCollection(files);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -314,7 +306,7 @@ public class PmdParser extends IssueParser {
          * @return all errors
          */
         public Collection<PmdError> getErrors() {
-            return Collections.unmodifiableCollection(errors);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -323,40 +315,43 @@ public class PmdParser extends IssueParser {
      *
      * @author Ullrich Hafner
      */
-    @SuppressWarnings({"InstanceVariableMayNotBeInitialized", "PMD.DataClass"})
+    @SuppressWarnings({ "InstanceVariableMayNotBeInitialized", "PMD.DataClass" })
     public static class PmdError {
+
         @CheckForNull
         private String filename;
+
         @CheckForNull
         private String msg;
+
         @CheckForNull
         private String description;
 
         @CheckForNull
         public String getFilename() {
-            return filename;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setFilename(@CheckForNull final String filename) {
-            this.filename = filename;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getMsg() {
-            return msg;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setMsg(@CheckForNull final String msg) {
-            this.msg = msg;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getDescription() {
-            return description;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setDescription(@CheckForNull final String description) {
-            this.description = description;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -367,10 +362,16 @@ public class PmdParser extends IssueParser {
      */
     @SuppressWarnings("InstanceVariableMayNotBeInitialized")
     public static class File {
-        /** Name of the file. */
+
+        /**
+         * Name of the file.
+         */
         @CheckForNull
         private String name;
-        /** All violations of this file. */
+
+        /**
+         * All violations of this file.
+         */
         private final List<Violation> violations = new ArrayList<>();
 
         /**
@@ -380,7 +381,7 @@ public class PmdParser extends IssueParser {
          *            the new violation
          */
         public void addViolation(final Violation violation) {
-            violations.add(violation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -390,7 +391,7 @@ public class PmdParser extends IssueParser {
          * @return all violations in this file
          */
         public Collection<Violation> getViolations() {
-            return Collections.unmodifiableCollection(violations);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -400,7 +401,7 @@ public class PmdParser extends IssueParser {
          */
         @CheckForNull
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -409,7 +410,7 @@ public class PmdParser extends IssueParser {
          * @param name the value to set
          */
         public void setName(@CheckForNull final String name) {
-            this.name = name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

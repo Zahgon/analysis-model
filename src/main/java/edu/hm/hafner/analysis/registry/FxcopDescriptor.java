@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.FxCopParser;
  * @author Lorenz Munsch
  */
 class FxcopDescriptor extends ParserDescriptor {
+
     private static final String ID = "fxcop";
+
     private static final String NAME = "FxCop";
 
     FxcopDescriptor() {
@@ -18,6 +20,6 @@ class FxcopDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new FxCopParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

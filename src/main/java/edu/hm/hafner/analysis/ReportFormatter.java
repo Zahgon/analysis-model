@@ -1,9 +1,7 @@
 package edu.hm.hafner.analysis;
 
 import org.apache.commons.lang3.StringUtils;
-
 import edu.hm.hafner.analysis.Report.IssueType;
-
 import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -14,6 +12,7 @@ import java.util.stream.Collectors;
  * @author Ullrich Hafner
  */
 public class ReportFormatter {
+
     /**
      * Formats the size of the given report for display in the user interface. If the report contains no elements, then
      * a message indicating that no elements are present is returned. Otherwise, the number of elements is returned,
@@ -25,12 +24,7 @@ public class ReportFormatter {
      * @return a formatted string representing the size of the report
      */
     public String formatSizeOfElements(final Report report) {
-        var items = getItemName(report);
-        var count = report.getSize();
-        if (count == 0) {
-            return String.format(Locale.ENGLISH, "No %s", items);
-        }
-        return String.format(Locale.ENGLISH, "%d %s", count, items);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,25 +38,19 @@ public class ReportFormatter {
      * @return a formatted string representing the distribution of severities in the report
      */
     public String formatSeverities(final Report report) {
-        return Severity.getPredefinedValues()
-                .stream()
-                .map(s -> reportSeverity(report, s))
-                .flatMap(Optional::stream)
-                .collect(Collectors.joining(", "));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<String> reportSeverity(final Report report, final Severity severity) {
         var size = report.getSizeOf(severity);
         if (size > 0) {
-            return Optional.of(
-                    String.format(Locale.ENGLISH, "%s: %d", StringUtils.lowerCase(severity.getName()), size));
+            return Optional.of(String.format(Locale.ENGLISH, "%s: %d", StringUtils.lowerCase(severity.getName()), size));
         }
         return Optional.empty();
     }
 
     private String getItemName(final Report report) {
         var elementType = report.getElementType();
-
         if (report.getSize() == 1) {
             return getSingular(elementType);
         }
@@ -70,20 +58,28 @@ public class ReportFormatter {
     }
 
     private String getPlural(final IssueType elementType) {
-        return switch (elementType) {
-            case WARNING -> "warnings";
-            case BUG -> "bugs";
-            case DUPLICATION -> "duplications";
-            case VULNERABILITY -> "vulnerabilities";
+        return switch(elementType) {
+            case WARNING ->
+                "warnings";
+            case BUG ->
+                "bugs";
+            case DUPLICATION ->
+                "duplications";
+            case VULNERABILITY ->
+                "vulnerabilities";
         };
     }
 
     private String getSingular(final IssueType elementType) {
-        return switch (elementType) {
-            case WARNING -> "warning";
-            case BUG -> "bug";
-            case DUPLICATION -> "duplication";
-            case VULNERABILITY -> "vulnerability";
+        return switch(elementType) {
+            case WARNING ->
+                "warning";
+            case BUG ->
+                "bug";
+            case DUPLICATION ->
+                "duplication";
+            case VULNERABILITY ->
+                "vulnerability";
         };
     }
 }

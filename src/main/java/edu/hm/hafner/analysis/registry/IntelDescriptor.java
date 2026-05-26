@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.IntelParser;
  * @author Lorenz Munsch
  */
 class IntelDescriptor extends ParserDescriptor {
+
     private static final String ID = "intel";
+
     private static final String NAME = "Intel Compiler (C, Fortran)";
 
     IntelDescriptor() {
@@ -18,6 +20,6 @@ class IntelDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new IntelParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

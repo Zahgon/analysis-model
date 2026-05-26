@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.ZptLintAdapter;
  * @author Lorenz Munsch
  */
 class ZptLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "zptlint";
+
     private static final String NAME = "ZPT-Lint";
 
     ZptLintDescriptor() {
@@ -18,6 +20,6 @@ class ZptLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new ZptLintAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

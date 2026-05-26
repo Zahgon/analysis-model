@@ -4,7 +4,6 @@ import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.parser.Armcc52CompilerParser;
 import edu.hm.hafner.analysis.parser.Armcc5CompilerParser;
 import edu.hm.hafner.analysis.parser.ArmccCompilerParser;
-
 import java.util.Collection;
 
 /**
@@ -13,7 +12,9 @@ import java.util.Collection;
  * @author Lorenz Munsch
  */
 class ArmccCompilerDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "armcc";
+
     private static final String NAME = "Armcc Compiler";
 
     ArmccCompilerDescriptor() {
@@ -22,6 +23,6 @@ class ArmccCompilerDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return asList(new ArmccCompilerParser(), new Armcc52CompilerParser(), new Armcc5CompilerParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

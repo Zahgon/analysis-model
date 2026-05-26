@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.KubesecParser;
  * @author Akash Manna
  */
 class KubesecDescriptor extends ParserDescriptor {
+
     private static final String ID = "kubesec";
+
     private static final String NAME = "Kubesec";
 
     KubesecDescriptor() {
@@ -18,22 +20,21 @@ class KubesecDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new KubesecParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/kubesec.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>kubesec scan -f deployment.yaml -o json > kubesec.json</code> output.<br/>"
-                + "See <a href='https://kubesec.io/'>Kubesec</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://kubesec.io/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

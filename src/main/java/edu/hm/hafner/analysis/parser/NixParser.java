@@ -20,13 +20,16 @@ import org.apache.commons.lang3.StringUtils;
  * @author Akash Manna
  */
 public class NixParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 938583822798990695L;
 
     private static final String NIX_ERROR_PATTERN = "^(?<severity>error|warning):\\s*(?<message>.*)$";
-    private static final Pattern LOCATION_PATTERN = Pattern.compile(
-            "^\\s+at\\s+(?<file>.+?):(?<line>\\d+):(?<column>\\d+)?:?\\s*$");
+
+    private static final Pattern LOCATION_PATTERN = Pattern.compile("^\\s+at\\s+(?<file>.+?):(?<line>\\d+):(?<column>\\d+)?:?\\s*$");
+
     private static final Pattern LINE_NUMBER_PREFIX = Pattern.compile("^\\s+\\d+\\|.*$");
+
     private static final Pattern LINE_PREFIX = Pattern.compile("^\\s+\\|.*$");
 
     /**
@@ -38,38 +41,22 @@ public class NixParser extends LookaheadParser {
 
     @Override
     protected boolean isLineInteresting(final String line) {
-        return line.startsWith("error:") || line.startsWith("warning:");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        var severityStr = matcher.group("severity");
-        var message = extractMessage(lookahead, matcher.group("message"));
-        builder.guessSeverity(severityStr).setMessage(message.isEmpty() ? "Nix build " + severityStr : message);
-        var location = findLocationInfo(lookahead);
-        if (location.isEmpty()) {
-            return builder.buildOptional();
-        }
-
-        builder.setFileName(location.get().fileName).setLineStart(location.get().lineNumber);
-        if (StringUtils.isNotEmpty(location.get().columnNumber)) {
-            builder.setColumnStart(location.get().columnNumber);
-        }
-
-        return builder.buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String extractMessage(final LookaheadStream lookahead, final String title) {
         String message = title.trim();
-
         if (message.isEmpty() && lookahead.hasNext()) {
             String nextLine = lookahead.peekNext();
             if (isMessageLine(nextLine)) {
                 message = lookahead.next().trim();
             }
         }
-
         return message;
     }
 
@@ -82,9 +69,7 @@ public class NixParser extends LookaheadParser {
      * @return true if the line is a message line
      */
     private boolean isMessageLine(final String line) {
-        return StringUtils.isNotBlank(line)
-                && !line.trim().startsWith("at ")
-                && !line.trim().startsWith("…");
+        return StringUtils.isNotBlank(line) && !line.trim().startsWith("at ") && !line.trim().startsWith("…");
     }
 
     /**
@@ -98,26 +83,18 @@ public class NixParser extends LookaheadParser {
     private Optional<LocationInfo> findLocationInfo(final LookaheadStream lookahead) {
         while (lookahead.hasNext()) {
             String line = lookahead.peekNext();
-
             Matcher locationMatcher = LOCATION_PATTERN.matcher(line);
             if (locationMatcher.matches()) {
                 lookahead.next();
-                var location = new LocationInfo(
-                        locationMatcher.group("file").trim(),
-                        locationMatcher.group("line"),
-                        locationMatcher.group("column")
-                );
+                var location = new LocationInfo(locationMatcher.group("file").trim(), locationMatcher.group("line"), locationMatcher.group("column"));
                 consumeSourceContext(lookahead);
                 return Optional.of(location);
             }
-
             if (isLineInteresting(line.trim())) {
                 break;
             }
-
             lookahead.next();
         }
-
         return Optional.empty();
     }
 
@@ -131,12 +108,9 @@ public class NixParser extends LookaheadParser {
     private void consumeSourceContext(final LookaheadStream lookahead) {
         while (lookahead.hasNext()) {
             String line = lookahead.peekNext();
-
-            if (!LINE_NUMBER_PREFIX.matcher(line).matches()
-                    && !LINE_PREFIX.matcher(line).matches()) {
+            if (!LINE_NUMBER_PREFIX.matcher(line).matches() && !LINE_PREFIX.matcher(line).matches()) {
                 return;
             }
-
             lookahead.next();
         }
     }
@@ -145,8 +119,11 @@ public class NixParser extends LookaheadParser {
      * Helper class to store location information.
      */
     private static final class LocationInfo {
+
         private final String fileName;
+
         private final String lineNumber;
+
         private final String columnNumber;
 
         LocationInfo(final String fileName, final String lineNumber, final String columnNumber) {

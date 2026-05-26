@@ -12,7 +12,9 @@ import edu.hm.hafner.analysis.util.Deferred;
  * @author Lorenz Munsch
  */
 class PyLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "pylint";
+
     private static final String NAME = "Pylint";
 
     private final Deferred<PyLintDescriptions> messages = new Deferred<>(PyLintDescriptions::new);
@@ -23,18 +25,16 @@ class PyLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PyLintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "<p>Start Pylint using this custom message template (can also be configured via a pylintrc configuration file):"
-                + "<p><code>pylint --msg-template='{path}:{line}: [{msg_id}, {obj}] {msg} ({symbol})' modules_or_packages > pylint.log</code></p>"
-                + "</p>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDescription(final Issue issue) {
-        return messages.get().getDescription(issue.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

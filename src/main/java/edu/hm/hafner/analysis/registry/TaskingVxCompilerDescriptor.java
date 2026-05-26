@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.TaskingVxCompilerParser;
  * @author Lorenz Munsch
  */
 class TaskingVxCompilerDescriptor extends ParserDescriptor {
+
     private static final String ID = "tasking-vx";
+
     private static final String NAME = "TASKING VX Compiler";
 
     TaskingVxCompilerDescriptor() {
@@ -18,6 +20,6 @@ class TaskingVxCompilerDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new TaskingVxCompilerParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

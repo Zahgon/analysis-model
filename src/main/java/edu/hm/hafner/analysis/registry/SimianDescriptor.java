@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.SimianParser;
  * @author Lorenz Munsch
  */
 class SimianDescriptor extends DryDescriptor {
+
     private static final String ID = "simian";
+
     private static final String NAME = "Simian";
 
     SimianDescriptor() {
@@ -18,6 +20,6 @@ class SimianDescriptor extends DryDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new SimianParser(getHighThreshold(options), getNormalThreshold(options));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

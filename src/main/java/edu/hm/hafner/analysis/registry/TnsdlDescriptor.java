@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.TnsdlParser;
  * @author Lorenz Munsch
  */
 class TnsdlDescriptor extends ParserDescriptor {
+
     private static final String ID = "tnsdl";
+
     private static final String NAME = "TNSDL Translator";
 
     TnsdlDescriptor() {
@@ -18,6 +20,6 @@ class TnsdlDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new TnsdlParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

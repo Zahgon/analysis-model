@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.DrMemoryParser;
  * @author Lorenz Munsch
  */
 class DrMemoryDescriptor extends ParserDescriptor {
+
     private static final String ID = "dr-memory";
+
     private static final String NAME = "Dr. Memory";
 
     DrMemoryDescriptor() {
@@ -18,6 +20,6 @@ class DrMemoryDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new DrMemoryParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

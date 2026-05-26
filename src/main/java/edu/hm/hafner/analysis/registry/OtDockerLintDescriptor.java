@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.OtDockerLintParser;
  * @author Lorenz Munsch
  */
 class OtDockerLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "ot-docker-linter";
+
     private static final String NAME = "OT Docker Linter";
 
     OtDockerLintDescriptor() {
@@ -18,17 +20,16 @@ class OtDockerLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new OtDockerLintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>ot-docker-linter audit --docker.file Dockerfile -o json</code> output.<br/>"
-                + "See <a href='https://github.com/opstree/OT-Dockerlinter'>ot-docker-linter on Github</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/opstree/OT-Dockerlinter";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

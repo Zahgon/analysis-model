@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.parser;
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
@@ -19,6 +18,7 @@ import edu.hm.hafner.util.LookaheadStream;
  * @see <a href="https://github.com/yoheimuta/protolint">https://github.com/yoheimuta/protolint</a>
  */
 public class ProtoLintParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = -8347619672754062010L;
 
@@ -32,13 +32,7 @@ public class ProtoLintParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        return builder.setFileName(matcher.group("file"))
-                .setLineStart(matcher.group("line"))
-                .setColumnStart(matcher.group("column"))
-                .setMessage(matcher.group("message"))
-                .setSeverity(Severity.WARNING_NORMAL)
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

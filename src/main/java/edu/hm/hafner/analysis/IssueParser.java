@@ -2,11 +2,9 @@ package edu.hm.hafner.analysis;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-
 import edu.hm.hafner.analysis.Report.IssueType;
 import edu.hm.hafner.util.SecureXmlParserFactory;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Locale;
@@ -19,37 +17,65 @@ import java.util.stream.Stream;
  */
 @SuppressWarnings("checkstyle:JavadocVariable")
 public abstract class IssueParser implements Serializable {
+
     @Serial
-    private static final long serialVersionUID  = 14L; // release 14.0.0
+    private static final long // release 14.0.0
+    serialVersionUID = 14L;
 
     protected static final String ADDITIONAL_PROPERTIES = "additionalProperties";
+
     protected static final String CATEGORY = "category";
+
     protected static final String COLUMN_END = "columnEnd";
+
     protected static final String COLUMN_START = "columnStart";
+
     protected static final String DESCRIPTION = "description";
+
     protected static final String FILE_NAME = "fileName";
+
     protected static final String FINGERPRINT = "fingerprint";
+
     protected static final String ID = "id";
+
     protected static final String LINE_START = "lineStart";
+
     protected static final String LINE_END = "lineEnd";
+
     protected static final String LINE_RANGES = "lineRanges";
+
     protected static final String LINE_RANGE_START = "start";
+
     protected static final String LINE_RANGE_END = "end";
+
     protected static final String LOCATIONS = "locations";
+
     protected static final String FILE_LOCATION_FILE_NAME = "fileName";
+
     protected static final String FILE_LOCATION_LINE_START = "lineStart";
+
     protected static final String FILE_LOCATION_LINE_END = "lineEnd";
+
     protected static final String FILE_LOCATION_COLUMN_START = "columnStart";
+
     protected static final String FILE_LOCATION_COLUMN_END = "columnEnd";
+
     protected static final String FILE_LOCATION_MESSAGE = "message";
+
     protected static final String MESSAGE = "message";
+
     protected static final String MODULE_NAME = "moduleName";
+
     protected static final String PACKAGE_NAME = "packageName";
+
     protected static final String SEVERITY = "severity";
+
     protected static final String TYPE = "type";
 
     private String id = Report.DEFAULT_ID;
+
     private String name = Report.DEFAULT_ID;
+
     private IssueType type = IssueType.WARNING;
 
     /**
@@ -66,11 +92,7 @@ public abstract class IssueParser implements Serializable {
      *         signals that the user has aborted the parsing
      */
     public Report parse(final ReaderFactory readerFactory) throws ParsingException, ParsingCanceledException {
-        var report = parseReport(readerFactory);
-
-        report.setOrigin(id, name, type, readerFactory.getFileName());
-
-        return report;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,27 +110,27 @@ public abstract class IssueParser implements Serializable {
     protected abstract Report parseReport(ReaderFactory readerFactory) throws ParsingException, ParsingCanceledException;
 
     public final void setId(final String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void setName(final String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void setType(final IssueType type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected IssueType getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +144,7 @@ public abstract class IssueParser implements Serializable {
      *         parsed by this parser
      */
     public boolean accepts(final ReaderFactory readerFactory) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,12 +157,7 @@ public abstract class IssueParser implements Serializable {
      * @return {@code true} if the file is an XML file, {@code false} otherwise
      */
     protected boolean isXmlFile(final ReaderFactory readerFactory) {
-        try (Stream<String> lines = readerFactory.readStream()) {
-            return lines.limit(10).anyMatch(line -> line.contains("<?xml"));
-        }
-        catch (ParsingException | SecureXmlParserFactory.ParsingException ignored) {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,7 +184,7 @@ public abstract class IssueParser implements Serializable {
      * @return {@code true} if the CharSequences are equal (case-insensitive), or both {@code null}
      */
     public static boolean equalsIgnoreCase(@CheckForNull final String a, @CheckForNull final String b) {
-        return Strings.CI.equals(normalize(a), normalize(b));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String normalize(@CheckForNull final String input) {

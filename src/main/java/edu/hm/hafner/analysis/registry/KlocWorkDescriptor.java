@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.KlocWorkAdapter;
  * @author Lorenz Munsch
  */
 class KlocWorkDescriptor extends ParserDescriptor {
+
     private static final String ID = "klocwork";
+
     private static final String NAME = "Klocwork";
 
     KlocWorkDescriptor() {
@@ -18,6 +20,6 @@ class KlocWorkDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new KlocWorkAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

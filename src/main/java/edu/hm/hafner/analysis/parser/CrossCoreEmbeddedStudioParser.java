@@ -13,6 +13,7 @@ import java.util.regex.Matcher;
  * A parser for the CrossCoreEmbeddedStudio (CCES) log files.
  */
 public class CrossCoreEmbeddedStudioParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 8530148364775682773L;
 
@@ -24,8 +25,7 @@ public class CrossCoreEmbeddedStudioParser extends LookaheadParser {
      *  - Assume warnings description are always spread over two lines (what was observed so far)
      *  - Errors are not parsed, only warnings
      */
-    private static final String CCES_WARNING_PATTERN =
-            "^\"(?<file>.+?)\", line (?<line>\\d+).*(?<category>cc\\d+).*warning:(?<messageBegin>.*)";
+    private static final String CCES_WARNING_PATTERN = "^\"(?<file>.+?)\", line (?<line>\\d+).*(?<category>cc\\d+).*warning:(?<messageBegin>.*)";
 
     /**
      * Creates a new instance of {@link CrossCoreEmbeddedStudioParser}.
@@ -35,21 +35,7 @@ public class CrossCoreEmbeddedStudioParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        var message = new StringBuilder(matcher.group("messageBegin").trim());
-
-        // always grab the second line
-        if (lookahead.hasNext()) {
-            message.append(" ");
-            message.append(lookahead.next().trim());
-        }
-
-        return builder.setFileName(matcher.group("file"))
-                .setLineStart(matcher.group("line"))
-                .setSeverity(Severity.WARNING_NORMAL)
-                .setCategory(matcher.group("category"))
-                .setMessage(message.toString())
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

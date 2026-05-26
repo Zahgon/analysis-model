@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.parser;
 import org.apache.commons.lang3.StringUtils;
 import org.dom4j.DocumentException;
 import org.xml.sax.SAXException;
-
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.Location;
@@ -20,7 +19,6 @@ import edu.umd.cs.findbugs.SortedBugCollection;
 import edu.umd.cs.findbugs.SourceLineAnnotation;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.ba.SourceFinder;
-
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Serial;
@@ -29,7 +27,6 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import static edu.hm.hafner.analysis.parser.FindBugsParser.PriorityProperty.*;
 
 /**
@@ -39,6 +36,7 @@ import static edu.hm.hafner.analysis.parser.FindBugsParser.PriorityProperty.*;
  */
 @SuppressWarnings("ClassFanOutComplexity")
 public class FindBugsParser extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = 8306319007761954027L;
 
@@ -50,19 +48,28 @@ public class FindBugsParser extends IssueParser {
      * confidence. Issues of different bug patterns should be compared by their rank, not their confidence.
      */
     public enum PriorityProperty {
-        /** Use the priority/confidence to create corresponding {@link Severity priorities}. */
+
+        /**
+         * Use the priority/confidence to create corresponding {@link Severity priorities}.
+         */
         CONFIDENCE,
-        /** Use rank to create corresponding {@link Severity priorities}. */
+        /**
+         * Use rank to create corresponding {@link Severity priorities}.
+         */
         RANK
     }
 
     private static final String DOT = ".";
+
     private static final String SLASH = "/";
 
     private static final int HIGH_PRIORITY_LOWEST_RANK = 4;
+
     private static final int NORMAL_PRIORITY_LOWEST_RANK = 9;
 
-    /** Determines whether to use the rank when evaluation the priority. */
+    /**
+     * Determines whether to use the rank when evaluation the priority.
+     */
     private final PriorityProperty priorityProperty;
 
     /**
@@ -73,41 +80,17 @@ public class FindBugsParser extends IssueParser {
      */
     public FindBugsParser(final PriorityProperty priorityProperty) {
         super();
-
         this.priorityProperty = priorityProperty;
     }
 
     @Override
     public Report parseReport(final ReaderFactory readerFactory) throws ParsingException {
-        try (var builder = new IssueBuilder()) {
-            List<String> sources = new ArrayList<>();
-            var moduleRoot = StringUtils.substringBefore(readerFactory.getFileName(), "/target/");
-            sources.add(moduleRoot + "/src/main/java");
-            sources.add(moduleRoot + "/src/test/java");
-            sources.add(moduleRoot + "/src");
-
-            return parse(readerFactory, sources, builder);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @VisibleForTesting
-    Report parse(final ReaderFactory readerFactory, final Collection<String> sources, final IssueBuilder builder)
-            throws ParsingException {
-        Map<String, String> hashToMessageMapping = new HashMap<>();
-        Map<String, String> categories = new HashMap<>();
-
-        try (var input = readerFactory.create()) {
-            List<XmlBugInstance> bugs = preParse(input);
-            for (XmlBugInstance bug : bugs) {
-                hashToMessageMapping.put(bug.getInstanceHash(), bug.getMessage());
-                categories.put(bug.getType(), bug.getCategory());
-            }
-        }
-        catch (SAXException | IOException exception) {
-            throw new ParsingException(exception, readerFactory);
-        }
-
-        return parse(readerFactory, sources, builder, hashToMessageMapping, categories);
+    Report parse(final ReaderFactory readerFactory, final Collection<String> sources, final IssueBuilder builder) throws ParsingException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,26 +109,19 @@ public class FindBugsParser extends IssueParser {
      *
      * @return the parsed result (stored in the module instance)
      */
-    private Report parse(final ReaderFactory readerFactory, final Collection<String> sources,
-            final IssueBuilder builder, final Map<String, String> hashToMessageMapping,
-            final Map<String, String> categories) {
+    private Report parse(final ReaderFactory readerFactory, final Collection<String> sources, final IssueBuilder builder, final Map<String, String> hashToMessageMapping, final Map<String, String> categories) {
         try (var input = readerFactory.create()) {
             var bugs = readXml(input);
-
             try (var project = bugs.getProject()) {
                 return convertBugsToIssues(sources, builder, hashToMessageMapping, categories, bugs, project);
             }
-        }
-        catch (DocumentException | IOException exception) {
+        } catch (DocumentException | IOException exception) {
             throw new ParsingException(exception, readerFactory);
         }
     }
 
-    private Report convertBugsToIssues(final Collection<String> sources, final IssueBuilder builder,
-            final Map<String, String> hashToMessageMapping, final Map<String, String> categories,
-            final SortedBugCollection collection, final Project project) {
+    private Report convertBugsToIssues(final Collection<String> sources, final IssueBuilder builder, final Map<String, String> hashToMessageMapping, final Map<String, String> categories, final SortedBugCollection collection, final Project project) {
         project.addSourceDirs(sources);
-
         try (var sourceFinder = new SourceFinder(project)) {
             var report = new Report();
             var pathBuilder = new TreeStringBuilder();
@@ -153,17 +129,9 @@ public class FindBugsParser extends IssueParser {
                 if (StringUtils.isNotBlank(project.getProjectName())) {
                     builder.setModuleName(project.getProjectName());
                 }
-
                 var type = warning.getType();
-                builder.setSeverity(getPriority(warning))
-                        .setMessage(createMessage(hashToMessageMapping, warning, warning.getMessage()))
-                        .addLocation(extractPrimaryLocation(warning, pathBuilder, sourceFinder))
-                        .setCategory(categories.getOrDefault(type, warning.getBugPattern().getCategory()))
-                        .setType(type)
-                        .setPackageName(warning.getPrimaryClass().getPackageName())
-                        .setFingerprint(warning.getInstanceHash());
+                builder.setSeverity(getPriority(warning)).setMessage(createMessage(hashToMessageMapping, warning, warning.getMessage())).addLocation(extractPrimaryLocation(warning, pathBuilder, sourceFinder)).setCategory(categories.getOrDefault(type, warning.getBugPattern().getCategory())).setType(type).setPackageName(warning.getPrimaryClass().getPackageName()).setFingerprint(warning.getInstanceHash());
                 setAffectedLines(warning, builder, pathBuilder, sourceFinder);
-
                 report.add(builder.buildAndClean());
             }
             pathBuilder.dedup();
@@ -171,8 +139,7 @@ public class FindBugsParser extends IssueParser {
         }
     }
 
-    private Location extractPrimaryLocation(final BugInstance warning, final TreeStringBuilder pathBuilder,
-            final SourceFinder sourceFinder) {
+    private Location extractPrimaryLocation(final BugInstance warning, final TreeStringBuilder pathBuilder, final SourceFinder sourceFinder) {
         var sourceLine = warning.getPrimarySourceLineAnnotation();
         var primaryPath = pathBuilder.intern(findSourceFile(sourceFinder, sourceLine));
         return new Location(primaryPath, sourceLine.getStartLine(), sourceLine.getEndLine());
@@ -194,25 +161,10 @@ public class FindBugsParser extends IssueParser {
      */
     @VisibleForTesting
     List<XmlBugInstance> preParse(final Reader file) throws SAXException, IOException {
-        var digester = new SecureDigester(FindBugsParser.class);
-
-        var rootXPath = "BugCollection/BugInstance";
-        digester.addObjectCreate(rootXPath, XmlBugInstance.class);
-        digester.addSetProperties(rootXPath);
-
-        var fileXPath = rootXPath + "/LongMessage";
-        digester.addCallMethod(fileXPath, "setMessage", 0);
-
-        digester.addSetNext(rootXPath, "add", Object.class.getName());
-        List<XmlBugInstance> bugs = new ArrayList<>();
-        digester.push(bugs);
-        digester.parse(file);
-
-        return bugs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private String createMessage(final Map<String, String> hashToMessageMapping, final BugInstance warning,
-            final String message) {
+    private String createMessage(final Map<String, String> hashToMessageMapping, final BugInstance warning, final String message) {
         return StringUtils.defaultIfEmpty(hashToMessageMapping.get(warning.getInstanceHash()), message);
     }
 
@@ -231,14 +183,12 @@ public class FindBugsParser extends IssueParser {
             var collection = new SortedBugCollection();
             collection.readXML(file);
             return collection;
-        }
-        finally {
+        } finally {
             Thread.currentThread().setContextClassLoader(contextClassLoader);
         }
     }
 
-    private void setAffectedLines(final BugInstance warning, final IssueBuilder builder,
-            final TreeStringBuilder pathBuilder, final SourceFinder sourceFinder) {
+    private void setAffectedLines(final BugInstance warning, final IssueBuilder builder, final TreeStringBuilder pathBuilder, final SourceFinder sourceFinder) {
         var annotationIterator = warning.annotationIterator();
         while (annotationIterator.hasNext()) {
             var bugAnnotation = annotationIterator.next();
@@ -253,8 +203,7 @@ public class FindBugsParser extends IssueParser {
         try {
             var sourceFile = sourceFinder.findSourceFile(sourceLine);
             return sourceFile.getFullFileName();
-        }
-        catch (IOException ignored) {
+        } catch (IOException ignored) {
             return sourceLine.getPackageName().replace(DOT, SLASH) + SLASH + sourceLine.getSourceFile();
         }
     }
@@ -287,10 +236,13 @@ public class FindBugsParser extends IssueParser {
      * @return mapped priority enumeration
      */
     private Severity getPriorityByPriority(final BugInstance warning) {
-        return switch (warning.getPriority()) {
-            case 1 -> Severity.WARNING_HIGH;
-            case 2 -> Severity.WARNING_NORMAL;
-            default -> Severity.WARNING_LOW;
+        return switch(warning.getPriority()) {
+            case 1 ->
+                Severity.WARNING_HIGH;
+            case 2 ->
+                Severity.WARNING_NORMAL;
+            default ->
+                Severity.WARNING_LOW;
         };
     }
 
@@ -301,49 +253,53 @@ public class FindBugsParser extends IssueParser {
      */
     @SuppressWarnings("all")
     public static class XmlBugInstance {
+
         @CheckForNull
         private String instanceHash;
+
         @CheckForNull
         private String message;
+
         @CheckForNull
         private String type;
+
         @CheckForNull
         private String category;
 
         @CheckForNull
         public String getInstanceHash() {
-            return instanceHash;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setInstanceHash(final String instanceHash) {
-            this.instanceHash = instanceHash;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getMessage() {
-            return message;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setMessage(final String message) {
-            this.message = message;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getType() {
-            return type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setType(final String type) {
-            this.type = type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getCategory() {
-            return category;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setCategory(final String category) {
-            this.category = category;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -10,11 +10,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import org.apache.commons.lang3.StringUtils;
-
 import com.google.errorprone.annotations.MustBeClosed;
-
 import edu.hm.hafner.util.PathUtil;
 
 /**
@@ -24,16 +21,29 @@ import edu.hm.hafner.util.PathUtil;
  * @author Christoph Laeubrich (support for OSGi-Bundles)
  */
 public class ModuleDetectorRunner {
+
     private static final String BACK_SLASH = "\\";
+
     private static final String SLASH = "/";
 
-    /** A list of all module detectors (e.g., Maven). */
+    /**
+     * A list of all module detectors (e.g., Maven).
+     */
     private final List<AbstractModuleDetector> moduleDetectors;
-    /** The factory to create input streams with. */
+
+    /**
+     * The factory to create input streams with.
+     */
     private final FileSystemFacade fileSystemFacade;
-    /** Maps file names to module names. */
+
+    /**
+     * Maps file names to module names.
+     */
     private final Map<String, String> fileNameToModuleName;
-    /** Sorted list of file name prefixes. */
+
+    /**
+     * Sorted list of file name prefixes.
+     */
     private final List<String> prefixes;
 
     /**
@@ -46,14 +56,7 @@ public class ModuleDetectorRunner {
      */
     public ModuleDetectorRunner(final Path workspace, final FileSystemFacade fileSystemFacade) {
         this.fileSystemFacade = fileSystemFacade;
-
-        moduleDetectors = Arrays.asList(
-                new AntModuleDetector(this.fileSystemFacade),
-                new GradleModuleDetector(this.fileSystemFacade),
-                new MavenModuleDetector(this.fileSystemFacade),
-                new OsgiModuleDetector(this.fileSystemFacade)
-        );
-
+        moduleDetectors = Arrays.asList(new AntModuleDetector(this.fileSystemFacade), new GradleModuleDetector(this.fileSystemFacade), new MavenModuleDetector(this.fileSystemFacade), new OsgiModuleDetector(this.fileSystemFacade));
         fileNameToModuleName = createFilesToModuleMapping(workspace);
         prefixes = new ArrayList<>(fileNameToModuleName.keySet());
         Collections.sort(prefixes);
@@ -69,13 +72,10 @@ public class ModuleDetectorRunner {
      */
     private Map<String, String> createFilesToModuleMapping(final Path workspace) {
         Map<String, String> mapping = new HashMap<>();
-
         List<String> projects = find(workspace);
-
         for (AbstractModuleDetector moduleDetector : moduleDetectors) {
             moduleDetector.collectProjects(mapping, projects);
         }
-
         return mapping;
     }
 
@@ -88,15 +88,7 @@ public class ModuleDetectorRunner {
      * @return a module name or an empty string
      */
     public String guessModuleName(final String originalFileName) {
-        var fullPath = originalFileName.replace('\\', '/');
-
-        var guessedModule = StringUtils.EMPTY;
-        for (String path : prefixes) {
-            if (fullPath.startsWith(path) && fileNameToModuleName.containsKey(path)) {
-                guessedModule = fileNameToModuleName.get(path);
-            }
-        }
-        return guessedModule;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,20 +101,17 @@ public class ModuleDetectorRunner {
      */
     private List<String> find(final Path path) {
         List<String> absoluteFileNames = new ArrayList<>();
-
         for (AbstractModuleDetector moduleDetector : moduleDetectors) {
             var relativeFileNames = fileSystemFacade.find(path, moduleDetector.getPattern());
             for (String relativeFileName : relativeFileNames) {
                 var relativePath = normalizePath(relativeFileName);
                 if (relativePath.startsWith(SLASH)) {
                     absoluteFileNames.add(relativePath);
-                }
-                else {
+                } else {
                     absoluteFileNames.add(new PathUtil().getAbsolutePath(path) + SLASH + relativePath);
                 }
             }
         }
-
         return absoluteFileNames;
     }
 
@@ -134,6 +123,7 @@ public class ModuleDetectorRunner {
      * Facade for file system operations. May be replaced by stubs in test cases.
      */
     public interface FileSystemFacade {
+
         /**
          * Returns all file names that match the specified pattern.
          *

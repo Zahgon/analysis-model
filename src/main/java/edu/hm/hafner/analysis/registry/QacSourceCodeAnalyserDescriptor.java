@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.QacSourceCodeAnalyserParser;
  * @author Lorenz Munsch
  */
 class QacSourceCodeAnalyserDescriptor extends ParserDescriptor {
+
     private static final String ID = "qac";
+
     private static final String NAME = "QA-C Sourcecode Analyser";
 
     QacSourceCodeAnalyserDescriptor() {
@@ -18,6 +20,6 @@ class QacSourceCodeAnalyserDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new QacSourceCodeAnalyserParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

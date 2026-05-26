@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.P4Parser;
  * @author Lorenz Munsch
  */
 class PerforceDescriptor extends ParserDescriptor {
+
     private static final String ID = "perforce";
+
     private static final String NAME = "Perforce Compiler";
 
     PerforceDescriptor() {
@@ -18,6 +20,6 @@ class PerforceDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new P4Parser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

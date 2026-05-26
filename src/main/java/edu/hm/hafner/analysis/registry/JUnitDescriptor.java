@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.JUnitAdapter;
  * @author Lorenz Munsch
  */
 class JUnitDescriptor extends ParserDescriptor {
+
     private static final String ID = "junit";
+
     private static final String NAME = "JUnit";
 
     JUnitDescriptor() {
@@ -18,11 +20,11 @@ class JUnitDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new JUnitAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://junit.org";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

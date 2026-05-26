@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.JavacParser;
  * @author Lorenz Munsch
  */
 class KotlinDescriptor extends ParserDescriptor {
+
     private static final String ID = "kotlin";
+
     private static final String NAME = "Kotlin";
 
     KotlinDescriptor() {
@@ -18,6 +20,6 @@ class KotlinDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new JavacParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

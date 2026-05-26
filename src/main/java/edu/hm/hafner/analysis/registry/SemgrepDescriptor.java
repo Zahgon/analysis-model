@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.violations.SemgrepAdapter;
  * @author Ullrich Hafner
  */
 class SemgrepDescriptor extends ParserDescriptor {
+
     private static final String ID = "semgrep";
+
     private static final String NAME = "Semgrep";
 
     SemgrepDescriptor() {
@@ -19,26 +21,26 @@ class SemgrepDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new SemgrepAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use <code>--json</code>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://semgrep.dev/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/returntocorp/semgrep/develop/semgrep.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

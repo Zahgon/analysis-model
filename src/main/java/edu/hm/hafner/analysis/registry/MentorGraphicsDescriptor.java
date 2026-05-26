@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.MentorParser;
  * @author Lorenz Munsch
  */
 class MentorGraphicsDescriptor extends ParserDescriptor {
+
     private static final String ID = "modelsim";
+
     private static final String NAME = "Mentor Graphics Modelsim/Questa Simulators";
 
     MentorGraphicsDescriptor() {
@@ -18,6 +20,6 @@ class MentorGraphicsDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new MentorParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

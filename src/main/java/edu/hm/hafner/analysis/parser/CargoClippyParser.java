@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis.parser;
 
 import org.apache.commons.lang3.StringUtils;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
@@ -10,12 +9,10 @@ import edu.hm.hafner.analysis.util.IntegerParser;
 import edu.hm.hafner.util.LookaheadStream;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -24,56 +21,50 @@ import static j2html.TagCreator.*;
  * @author Mike Delaney
  */
 public class CargoClippyParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = -2677728927938443703L;
 
-    /** First line in a cargo-clippy message should just be the level and summary of the issue. */
+    /**
+     * First line in a cargo-clippy message should just be the level and summary of the issue.
+     */
     private static final String CARGO_CLIPPY_REGEX_STRING = "^(?<level>.+):\\s+(?<summary>(?!.+generated [0-9]+ warning).+)";
 
     /**
      * Find the line that contains the offending file, start line number, and starting column number.
      */
-    private static final Pattern CARGO_CLIPPY_FILE_PATTERN = Pattern
-            .compile("^\\s+-->\\s(?<file>.+):(?<line>\\d+):(?<column>\\d+)");
+    private static final Pattern CARGO_CLIPPY_FILE_PATTERN = Pattern.compile("^\\s+-->\\s(?<file>.+):(?<line>\\d+):(?<column>\\d+)");
 
-    /** Find the lines that are the rustc recommendation on what action should be taken. */
+    /**
+     * Find the lines that are the rustc recommendation on what action should be taken.
+     */
     private static final Pattern CARGO_CLIPPY_REC_PATTERN = Pattern.compile("^(\\s+(\\d+\\s+)?)\\|(.+|\\n)");
 
-    /** Find the line that is a note ine from the rust compiler. */
-    private static final Pattern CARGO_CLIPPY_NOTE_PATTERN = Pattern
-            .compile("^\\s+=\\snote:\\s`#\\[(?<level>.+)\\((?<category>.+)\\)]`.+");
+    /**
+     * Find the line that is a note ine from the rust compiler.
+     */
+    private static final Pattern CARGO_CLIPPY_NOTE_PATTERN = Pattern.compile("^\\s+=\\snote:\\s`#\\[(?<level>.+)\\((?<category>.+)\\)]`.+");
 
-    /** Find the line that is a help line from the rust compiler. */
+    /**
+     * Find the line that is a help line from the rust compiler.
+     */
     private static final Pattern CARGO_CLIPPY_HELP_PATTERN = Pattern.compile("^\\s+=\\shelp:(.+?)(?<url>http?s:.*)?");
 
-    /** RegEx to determine if the current issue continues to the next line. */
+    /**
+     * RegEx to determine if the current issue continues to the next line.
+     */
     private static final String CARGO_CLIPP_CONTEXT_CONTINUES = "^(\\s+|help\\:|[0-9]+).+";
 
-    /** Creates a new instance of {@link CargoClippyParser}. */
+    /**
+     * Creates a new instance of {@link CargoClippyParser}.
+     */
     public CargoClippyParser() {
         super(CARGO_CLIPPY_REGEX_STRING);
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        final var defaultSeverity = Severity.guessFromString(matcher.group("level").trim());
-
-        var description = createRecommendationMessage(lookahead);
-        description.setLevel(matcher.group("level"));
-        description.setSummary(matcher.group("summary"));
-
-        builder.setFileName(description.getFile())
-                .setLineStart(description.getLine())
-                .setSeverity(defaultSeverity)
-                .setCategory(description.getCategory())
-                .setColumnStart(description.getColumnStart())
-                .setColumnEnd(description.getColumnEnd())
-                .setDescription(description.getHelp())
-                .setType(description.getLevel())
-                .setMessage(description.getSummary());
-
-        return builder.buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,29 +78,24 @@ public class CargoClippyParser extends LookaheadParser {
     private FileInformation createRecommendationMessage(final LookaheadStream lookahead) {
         var description = new StringBuilder();
         var fileInformation = new FileInformation();
-
         while (lookahead.hasNext(CARGO_CLIPP_CONTEXT_CONTINUES)) {
             var line = lookahead.next();
-
             var fileInfoMatcher = CARGO_CLIPPY_FILE_PATTERN.matcher(line);
             if (fileInfoMatcher.matches()) {
                 fileInformation.setFileName(fileInfoMatcher.group("file"));
                 fileInformation.setFileLine(IntegerParser.parseInt(fileInfoMatcher.group("line")));
                 fileInformation.setColumnStart(IntegerParser.parseInt(fileInfoMatcher.group("column")));
-            }
-            else {
+            } else {
                 var clippyRecommendationMatcher = CARGO_CLIPPY_REC_PATTERN.matcher(line);
                 if (clippyRecommendationMatcher.matches()) {
                     description.append(line);
                     continue;
                 }
-
                 var clippyHelpMatcher = CARGO_CLIPPY_HELP_PATTERN.matcher(line);
                 if (clippyHelpMatcher.matches()) {
                     fileInformation.setHelp(clippyHelpMatcher.group(1), clippyHelpMatcher.group(2));
                     continue;
                 }
-
                 var clippyNotePatcher = CARGO_CLIPPY_NOTE_PATTERN.matcher(line);
                 if (clippyNotePatcher.matches()) {
                     fileInformation.setCategory(clippyNotePatcher.group(2));
@@ -117,27 +103,35 @@ public class CargoClippyParser extends LookaheadParser {
                 }
             }
         }
-
         if (description.toString().indexOf('^') != -1) {
-            fileInformation.setColumnEnd(StringUtils.countMatches(description.toString(), '^')
-                    + fileInformation.getColumnStart());
+            fileInformation.setColumnEnd(StringUtils.countMatches(description.toString(), '^') + fileInformation.getColumnStart());
         }
-
         fileInformation.setRecommendation(description.toString());
         return fileInformation;
     }
 
-    /** Class to return the additional content of a cargo-clippy message. */
+    /**
+     * Class to return the additional content of a cargo-clippy message.
+     */
     @SuppressWarnings("PMD.DataClass")
     private static final class FileInformation {
+
         private String fileName;
+
         private Integer fileLine;
+
         private String recommendation;
+
         private String category;
+
         private String level;
+
         private Integer columnStart;
+
         private Integer columnEnd;
+
         private String summary;
+
         private String help;
 
         FileInformation() {
@@ -160,7 +154,7 @@ public class CargoClippyParser extends LookaheadParser {
          */
         @SuppressFBWarnings("NM")
         void setFileName(final String fileName) {
-            this.fileName = fileName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -169,7 +163,7 @@ public class CargoClippyParser extends LookaheadParser {
          * @return The filename (relative to the workspace)
          */
         String getFile() {
-            return this.fileName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -179,7 +173,7 @@ public class CargoClippyParser extends LookaheadParser {
          *         The line number.
          */
         void setFileLine(final Integer fileLine) {
-            this.fileLine = fileLine;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -188,7 +182,7 @@ public class CargoClippyParser extends LookaheadParser {
          * @return The line where the recommendation happened.
          */
         Integer getLine() {
-            return this.fileLine;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -198,7 +192,7 @@ public class CargoClippyParser extends LookaheadParser {
          *         The recommendation string.
          */
         void setRecommendation(final String recommendation) {
-            this.recommendation = recommendation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -207,7 +201,7 @@ public class CargoClippyParser extends LookaheadParser {
          * @return The recommendation.
          */
         String getRecommendation() {
-            return this.recommendation;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -217,7 +211,7 @@ public class CargoClippyParser extends LookaheadParser {
          *         The category name.
          */
         void setCategory(final String category) {
-            this.category = category;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -226,7 +220,7 @@ public class CargoClippyParser extends LookaheadParser {
          * @return The category name.
          */
         String getCategory() {
-            return this.category;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -236,7 +230,7 @@ public class CargoClippyParser extends LookaheadParser {
          *         The component level.
          */
         void setLevel(final String level) {
-            this.level = level;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -245,7 +239,7 @@ public class CargoClippyParser extends LookaheadParser {
          * @return The current recommendation level.
          */
         String getLevel() {
-            return this.level;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -255,7 +249,7 @@ public class CargoClippyParser extends LookaheadParser {
          *         The column number.
          */
         void setColumnStart(final Integer column) {
-            this.columnStart = column;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -264,7 +258,7 @@ public class CargoClippyParser extends LookaheadParser {
          * @return The column.
          */
         Integer getColumnStart() {
-            return this.columnStart;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -274,7 +268,7 @@ public class CargoClippyParser extends LookaheadParser {
          *         The value for set to notiate the endinging column.
          */
         void setColumnEnd(final Integer column) {
-            this.columnEnd = column;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -283,7 +277,7 @@ public class CargoClippyParser extends LookaheadParser {
          * @return The column number that ends the issue.
          */
         Integer getColumnEnd() {
-            return this.columnEnd;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -293,7 +287,7 @@ public class CargoClippyParser extends LookaheadParser {
          *         The summary itself.
          */
         void setSummary(final String summary) {
-            this.summary = summary;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -302,7 +296,7 @@ public class CargoClippyParser extends LookaheadParser {
          * @return The summary.
          */
         String getSummary() {
-            return this.summary;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -314,12 +308,7 @@ public class CargoClippyParser extends LookaheadParser {
          *         the optional URL
          */
         void setHelp(final String text, @CheckForNull final String url) {
-            if (StringUtils.isBlank(url)) {
-                help = text;
-            }
-            else {
-                help = text + a().withHref(url).withText("cargo clippy documentation").render();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -328,7 +317,7 @@ public class CargoClippyParser extends LookaheadParser {
          * @return The help context.
          */
         String getHelp() {
-            return this.help;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

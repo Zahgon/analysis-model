@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.IarParser;
  * @author Lorenz Munsch
  */
 class IarDescriptor extends ParserDescriptor {
+
     private static final String ID = "iar";
+
     private static final String NAME = "IAR Compiler (C/C++)";
 
     IarDescriptor() {
@@ -18,12 +20,11 @@ class IarDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new IarParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "The IAR compilers need to be started with option <strong>--no_wrap_diagnostics</strong>. "
-                + "Then the IAR compilers will create single-line warnings.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

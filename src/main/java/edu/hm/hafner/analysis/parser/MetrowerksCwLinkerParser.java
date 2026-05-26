@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.parser;
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
@@ -16,10 +15,13 @@ import edu.hm.hafner.util.LookaheadStream;
  * @author Sven Lübke
  */
 public class MetrowerksCwLinkerParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 5993528761040876178L;
 
-    /** Pattern of MW CodeWarrior linker warnings. */
+    /**
+     * Pattern of MW CodeWarrior linker warnings.
+     */
     private static final String CW_LINKER_WARNING_PATTERN = "^(INFORMATION|WARNING|ERROR) (.+)$";
 
     /**
@@ -30,30 +32,7 @@ public class MetrowerksCwLinkerParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        var message = matcher.group(2);
-        var messageCategory = matcher.group(1);
-
-        Severity priority;
-        String category;
-        if (equalsIgnoreCase(messageCategory, "error")) {
-            priority = Severity.WARNING_HIGH;
-            category = "ERROR";
-        }
-        else if (equalsIgnoreCase(messageCategory, "information")) {
-            priority = Severity.WARNING_LOW;
-            category = "Info";
-        }
-        else {
-            priority = Severity.WARNING_NORMAL;
-            category = "Warning";
-        }
-        return builder.setFileName("See Warning message")
-                .setLineStart(0)
-                .setCategory(category)
-                .setMessage(message)
-                .setSeverity(priority)
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

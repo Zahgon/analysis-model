@@ -5,7 +5,6 @@ import javax.xml.transform.OutputKeys;
 import javax.xml.transform.TransformerException;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
-
 import org.apache.commons.beanutils.MethodUtils;
 import org.apache.commons.digester3.NodeCreateRule;
 import org.apache.commons.lang3.StringUtils;
@@ -13,7 +12,6 @@ import org.apache.commons.lang3.Strings;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.xml.sax.SAXException;
-
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.ParsingException;
@@ -23,7 +21,6 @@ import edu.hm.hafner.analysis.SecureDigester;
 import edu.hm.hafner.util.SecureXmlParserFactory;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.IOException;
 import java.io.Serial;
 import java.io.StringWriter;
@@ -39,43 +36,18 @@ import java.util.List;
  * @author Ullrich Hafner
  */
 public class CheckStyleParser extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = -3187275729854832128L;
 
     @Override
     public boolean accepts(final ReaderFactory readerFactory) {
-        return isXmlFile(readerFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Report parseReport(final ReaderFactory readerFactory) throws ParsingException {
-        var digester = new SecureDigester(CheckStyleParser.class);
-
-        var rootXPath = "checkstyle";
-        digester.addObjectCreate(rootXPath, CheckStyle.class);
-        digester.addSetProperties(rootXPath);
-
-        var fileXPath = "checkstyle/file";
-        digester.addObjectCreate(fileXPath, File.class);
-        digester.addSetProperties(fileXPath);
-        digester.addSetNext(fileXPath, "addFile", File.class.getName());
-
-        var bugXPath = "checkstyle/file/error";
-        digester.addObjectCreate(bugXPath, Error.class);
-        digester.addSetProperties(bugXPath);
-        digester.addSetNext(bugXPath, "addError", Error.class.getName());
-
-        try (var reader = readerFactory.create()) {
-            CheckStyle checkStyle = digester.parse(reader);
-            if (checkStyle == null) {
-                throw new ParsingException(readerFactory, "Input stream is not a Checkstyle file.");
-            }
-
-            return convert(checkStyle);
-        }
-        catch (IOException | SAXException exception) {
-            throw new ParsingException(exception, readerFactory);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +61,6 @@ public class CheckStyleParser extends IssueParser {
     private Report convert(final CheckStyle collection) {
         try (var issueBuilder = new IssueBuilder()) {
             var report = new Report();
-
             for (File file : collection.getFiles()) {
                 if (isValidWarning(file)) {
                     for (Error error : file.getErrors()) {
@@ -141,10 +112,16 @@ public class CheckStyleParser extends IssueParser {
      * @author Ullrich Hafner
      */
     public static class File {
-        /** Name of the file. */
+
+        /**
+         * Name of the file.
+         */
         @CheckForNull
         private String name;
-        /** All errors of this file. */
+
+        /**
+         * All errors of this file.
+         */
         private final List<Error> errors = new ArrayList<>();
 
         /**
@@ -154,7 +131,7 @@ public class CheckStyleParser extends IssueParser {
          *            the new violation
          */
         public void addError(final Error violation) {
-            errors.add(violation);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -164,7 +141,7 @@ public class CheckStyleParser extends IssueParser {
          * @return all violations in this file
          */
         public Collection<Error> getErrors() {
-            return Collections.unmodifiableCollection(errors);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -174,7 +151,7 @@ public class CheckStyleParser extends IssueParser {
          */
         @CheckForNull
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -183,7 +160,7 @@ public class CheckStyleParser extends IssueParser {
          * @param name the value to set
          */
         public void setName(@CheckForNull final String name) {
-            this.name = name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -192,58 +169,63 @@ public class CheckStyleParser extends IssueParser {
      *
      * @author Ullrich Hafner
      */
-    @SuppressWarnings({"all", "JavaLangClash"})
+    @SuppressWarnings({ "all", "JavaLangClash" })
     public static class Error {
+
         @CheckForNull
         private String source;
+
         @CheckForNull
         private String severity;
+
         @CheckForNull
         private String message;
+
         private int line;
+
         private int column;
 
         public int getColumn() {
-            return column;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setColumn(final int column) {
-            this.column = column;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getSource() {
-            return source;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setSource(final String source) {
-            this.source = source;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getSeverity() {
-            return severity;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setSeverity(final String severity) {
-            this.severity = severity;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @CheckForNull
         public String getMessage() {
-            return message;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setMessage(final String message) {
-            this.message = message;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getLine() {
-            return line;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setLine(final int line) {
-            this.line = line;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -253,7 +235,10 @@ public class CheckStyleParser extends IssueParser {
      * @author Ullrich Hafner
      */
     public static class CheckStyle {
-        /** All files of this violations collection. */
+
+        /**
+         * All files of this violations collection.
+         */
         private final List<File> files = new ArrayList<>();
 
         /**
@@ -262,7 +247,7 @@ public class CheckStyleParser extends IssueParser {
          * @param file the file to add
          */
         public void addFile(final File file) {
-            files.add(file);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -272,7 +257,7 @@ public class CheckStyleParser extends IssueParser {
          * @return all files of this bug collection
          */
         public Collection<File> getFiles() {
-            return Collections.unmodifiableCollection(files);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -283,13 +268,20 @@ public class CheckStyleParser extends IssueParser {
      */
     @SuppressWarnings("PMD.DataClass")
     public static class Rule {
-        /** Description to indicate that the rules stored in this plug-in don't match with the generators version. */
+
+        /**
+         * Description to indicate that the rules stored in this plug-in don't match with the generators version.
+         */
         static final String UNDEFINED_DESCRIPTION = StringUtils.EMPTY;
-        /** The name of the subsection that defines a description in the docbook files. */
+
+        /**
+         * The name of the subsection that defines a description in the docbook files.
+         */
         private static final String DESCRIPTION_SUBSECTION_NAME = "Description";
 
         @CheckForNull
         private String name;
+
         @CheckForNull
         private String description;
 
@@ -317,7 +309,7 @@ public class CheckStyleParser extends IssueParser {
          * @return the name
          */
         public String getName() {
-            return StringUtils.defaultString(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -327,7 +319,7 @@ public class CheckStyleParser extends IssueParser {
          *         the name
          */
         public void setName(@CheckForNull final String name) {
-            this.name = name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -336,7 +328,7 @@ public class CheckStyleParser extends IssueParser {
          * @return the description
          */
         public String getDescription() {
-            return StringUtils.defaultString(description);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -347,9 +339,7 @@ public class CheckStyleParser extends IssueParser {
          */
         @SuppressFBWarnings("IMPROPER_UNICODE")
         public void setDescription(final Topic topic) {
-            if (DESCRIPTION_SUBSECTION_NAME.equalsIgnoreCase(topic.getName())) {
-                description = topic.getValue();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -360,8 +350,10 @@ public class CheckStyleParser extends IssueParser {
      */
     @SuppressWarnings("PMD.DataClass")
     public static class Topic {
+
         @CheckForNull
         private String name;
+
         @CheckForNull
         private String value;
 
@@ -371,7 +363,7 @@ public class CheckStyleParser extends IssueParser {
          * @return the name
          */
         public String getName() {
-            return StringUtils.defaultString(name);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -381,7 +373,7 @@ public class CheckStyleParser extends IssueParser {
          *         the name
          */
         public void setName(@CheckForNull final String name) {
-            this.name = name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -390,7 +382,7 @@ public class CheckStyleParser extends IssueParser {
          * @return the value
          */
         public String getValue() {
-            return StringUtils.defaultString(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -400,7 +392,7 @@ public class CheckStyleParser extends IssueParser {
          *         the value
          */
         public void setValue(@CheckForNull final String value) {
-            this.value = value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -411,6 +403,7 @@ public class CheckStyleParser extends IssueParser {
      * @author Ullrich Hafner
      */
     public static class TopicRule extends NodeCreateRule {
+
         /**
          * Instantiates a new topic rule.
          *
@@ -422,12 +415,8 @@ public class CheckStyleParser extends IssueParser {
         }
 
         @Override
-        public void end(final String namespace, final String name)
-                throws TransformerException, InvocationTargetException, NoSuchMethodException, IllegalAccessException {
-            Element subsection = getDigester().pop();
-            var description = extractNodeContent(subsection);
-
-            MethodUtils.invokeExactMethod(getDigester().peek(), "setValue", description);
+        public void end(final String namespace, final String name) throws TransformerException, InvocationTargetException, NoSuchMethodException, IllegalAccessException {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -442,16 +431,13 @@ public class CheckStyleParser extends IssueParser {
          */
         private String extractNodeContent(final Element subsection) throws TransformerException {
             var content = new StringWriter();
-
             var transformer = new SecureXmlParserFactory().createTransformer();
             transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
             transformer.transform(new DOMSource(subsection), new StreamResult(content));
             var text = content.toString();
             var prefixRemoved = StringUtils.substringAfter(text, ">");
             var suffixRemoved = StringUtils.substringBeforeLast(prefixRemoved, "<");
-
             var endSourceRemoved = Strings.CS.replace(suffixRemoved, "</source>", "</code></pre>");
-
             return Strings.CS.replace(endSourceRemoved, "<source>", "<pre><code>");
         }
     }

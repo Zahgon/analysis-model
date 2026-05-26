@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis.parser;
 
 import org.xml.sax.SAXException;
-
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.ParsingException;
@@ -10,7 +9,6 @@ import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.SecureDigester;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.IOException;
 import java.io.Serial;
 import java.util.ArrayList;
@@ -23,33 +21,13 @@ import java.util.List;
  * @author Johann Vierthaler, johann.vierthaler@web.de
  */
 public class JcReportParser extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = -1302787609831475403L;
 
     @Override
     public Report parseReport(final ReaderFactory reader) {
-        try (var issueBuilder = new IssueBuilder()) {
-            var report = createReport(reader);
-            var warnings = new Report();
-            for (int i = 0; i < report.getFiles().size(); i++) {
-                var file = report.getFiles().get(i);
-
-                for (int j = 0; j < file.getItems().size(); j++) {
-                    var item = file.getItems().get(j);
-                    issueBuilder.setFileName(file.getName())
-                            .setLineStart(item.getLine())
-                            .setColumnStart(item.getColumn())
-                            .setColumnEnd(item.getEndcolumn())
-                            .setCategory(item.getFindingtype())
-                            .setPackageName(file.getPackageName())
-                            .setMessage(item.getMessage())
-                            .guessSeverity(item.getSeverity());
-
-                    warnings.add(issueBuilder.buildAndClean());
-                }
-            }
-            return warnings;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,35 +40,8 @@ public class JcReportParser extends IssueParser {
      * @throws ParsingException
      *         due to digester.parse(new InputSource(source))
      */
-    JcReport createReport(final ReaderFactory readerFactory)
-            throws ParsingException {
-        var digester = new SecureDigester(JcReportParser.class);
-
-        var report = "report";
-        digester.addObjectCreate(report, JcReport.class);
-        digester.addSetProperties(report);
-
-        var file = "report/file";
-        digester.addObjectCreate(file, File.class);
-        digester.addSetProperties(file, "package", "packageName");
-        digester.addSetProperties(file, "src-dir", "srcdir");
-        digester.addSetProperties(file);
-        digester.addSetNext(file, "addFile", File.class.getName());
-
-        var item = "report/file/item";
-        digester.addObjectCreate(item, Item.class);
-        digester.addSetProperties(item);
-        digester.addSetProperties(item, "finding-type", "findingtype");
-        digester.addSetProperties(item, "end-line", "endline");
-        digester.addSetProperties(item, "end-column", "endcolumn");
-        digester.addSetNext(item, "addItem", Item.class.getName());
-
-        try (var reader = readerFactory.create()) {
-            return digester.parse(reader);
-        }
-        catch (IOException | SAXException e) {
-            throw new ParsingException(e, readerFactory);
-        }
+    JcReport createReport(final ReaderFactory readerFactory) throws ParsingException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,12 +52,16 @@ public class JcReportParser extends IssueParser {
      */
     @SuppressWarnings("PMD.DataClass")
     public static class File {
+
         @CheckForNull
         private String name;
+
         @CheckForNull
         private String packageName;
+
         @CheckForNull
         private String srcdir;
+
         private final List<Item> items = new ArrayList<>();
 
         /**
@@ -115,8 +70,10 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         private String level;
+
         @CheckForNull
         private String loc;
+
         @CheckForNull
         private String classname;
 
@@ -126,7 +83,7 @@ public class JcReportParser extends IssueParser {
          * @return unmodifiable collection of Item-Objects
          */
         public List<Item> getItems() {
-            return Collections.unmodifiableList(items);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -135,9 +92,8 @@ public class JcReportParser extends IssueParser {
          * @param item add this item.
          */
         public void addItem(final Item item) {
-            items.add(item);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
 
         /**
          * Getter for className-Field.
@@ -146,7 +102,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getClassname() {
-            return classname;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -155,7 +111,7 @@ public class JcReportParser extends IssueParser {
          * @param classname lassNamesetter
          */
         public void setClassname(@CheckForNull final String classname) {
-            this.classname = classname;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -165,7 +121,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getLevel() {
-            return level;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -174,9 +130,8 @@ public class JcReportParser extends IssueParser {
          * @param level set level
          */
         public void setLevel(@CheckForNull final String level) {
-            this.level = level;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
 
         /**
          * Getter for loc-Field.
@@ -185,7 +140,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getLoc() {
-            return loc;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -194,9 +149,8 @@ public class JcReportParser extends IssueParser {
          * @param loc locsetter
          */
         public void setLoc(@CheckForNull final String loc) {
-            this.loc = loc;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
 
         /**
          * Getter for name-Field.
@@ -205,7 +159,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -214,9 +168,8 @@ public class JcReportParser extends IssueParser {
          * @param name name
          */
         public void setName(@CheckForNull final String name) {
-            this.name = name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
 
         /**
          * Getter for packageName-Field.
@@ -225,7 +178,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getPackageName() {
-            return packageName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -234,7 +187,7 @@ public class JcReportParser extends IssueParser {
          * @param packageName packageName Setter
          */
         public void setPackageName(@CheckForNull final String packageName) {
-            this.packageName = packageName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -244,7 +197,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getSrcdir() {
-            return srcdir;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -253,7 +206,7 @@ public class JcReportParser extends IssueParser {
          * @param srcdir srcdir
          */
         public void setSrcdir(@CheckForNull final String srcdir) {
-            this.srcdir = srcdir;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -265,18 +218,25 @@ public class JcReportParser extends IssueParser {
      */
     @SuppressWarnings("PMD.DataClass")
     public static class Item {
+
         @CheckForNull
         private String column;
+
         @CheckForNull
         private String findingtype;
+
         @CheckForNull
         private String line;
+
         @CheckForNull
         private String message;
+
         @CheckForNull
         private String origin;
+
         @CheckForNull
         private String severity;
+
         @CheckForNull
         private String endcolumn;
 
@@ -294,7 +254,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getColumn() {
-            return column;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -303,7 +263,7 @@ public class JcReportParser extends IssueParser {
          * @param column setter
          */
         public void setColumn(@CheckForNull final String column) {
-            this.column = column;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -313,7 +273,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getFindingtype() {
-            return findingtype;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -322,7 +282,7 @@ public class JcReportParser extends IssueParser {
          * @param findingtype setter
          */
         public void setFindingtype(@CheckForNull final String findingtype) {
-            this.findingtype = findingtype;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -332,7 +292,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getLine() {
-            return line;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -341,7 +301,7 @@ public class JcReportParser extends IssueParser {
          * @param line setter
          */
         public void setLine(@CheckForNull final String line) {
-            this.line = line;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -351,7 +311,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getMessage() {
-            return message;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -360,7 +320,7 @@ public class JcReportParser extends IssueParser {
          * @param message setter
          */
         public void setMessage(@CheckForNull final String message) {
-            this.message = message;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -370,7 +330,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getOrigin() {
-            return origin;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -379,7 +339,7 @@ public class JcReportParser extends IssueParser {
          * @param origin setter
          */
         public void setOrigin(@CheckForNull final String origin) {
-            this.origin = origin;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -389,7 +349,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getSeverity() {
-            return severity;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -398,9 +358,8 @@ public class JcReportParser extends IssueParser {
          * @param severity setter
          */
         public void setSeverity(@CheckForNull final String severity) {
-            this.severity = severity;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
 
         /**
          * Getter for endline-Field.
@@ -409,7 +368,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getEndline() {
-            return endline;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -418,7 +377,7 @@ public class JcReportParser extends IssueParser {
          * @param endline setter
          */
         public void setEndline(@CheckForNull final String endline) {
-            this.endline = endline;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -428,7 +387,7 @@ public class JcReportParser extends IssueParser {
          */
         @CheckForNull
         public String getEndcolumn() {
-            return endcolumn;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -437,7 +396,7 @@ public class JcReportParser extends IssueParser {
          * @param endcolumn setter
          */
         public void setEndcolumn(@CheckForNull final String endcolumn) {
-            this.endcolumn = endcolumn;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -449,6 +408,7 @@ public class JcReportParser extends IssueParser {
      */
     @SuppressFBWarnings("EI")
     public static class JcReport {
+
         private List<File> files = new ArrayList<>();
 
         /**
@@ -457,7 +417,7 @@ public class JcReportParser extends IssueParser {
          * @return files getter
          */
         public List<File> getFiles() {
-            return Collections.unmodifiableList(files);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -466,7 +426,7 @@ public class JcReportParser extends IssueParser {
          * @param files a list of files.
          */
         public void setFiles(final List<File> files) {
-            this.files = files;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -475,7 +435,7 @@ public class JcReportParser extends IssueParser {
          * @param file setter
          */
         public void addFile(final File file) {
-            files.add(file);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

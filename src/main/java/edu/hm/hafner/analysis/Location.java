@@ -2,7 +2,6 @@ package edu.hm.hafner.analysis;
 
 import edu.hm.hafner.util.TreeString;
 import edu.hm.hafner.util.VisibleForTesting;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.NavigableSet;
@@ -15,13 +14,19 @@ import java.util.TreeSet;
  * @author Akash Manna
  */
 public class Location implements Serializable {
+
     @Serial
-    private static final long serialVersionUID = 14L; // release 14.0.0
+    private static final long // release 14.0.0
+    serialVersionUID = 14L;
 
     private final TreeString fileName;
+
     private final int lineStart;
+
     private final int lineEnd;
+
     private final int columnStart;
+
     private final int columnEnd;
 
     /**
@@ -38,28 +43,23 @@ public class Location implements Serializable {
      * @param columnEnd
      *         the last column (columns start at 1)
      */
-    public Location(final TreeString fileName, final int lineStart, final int lineEnd,
-            final int columnStart, final int columnEnd) {
+    public Location(final TreeString fileName, final int lineStart, final int lineEnd, final int columnStart, final int columnEnd) {
         this.fileName = fileName;
-
         int providedLineStart = defaultInteger(lineStart);
         int providedLineEnd = defaultInteger(lineEnd) == 0 ? providedLineStart : defaultInteger(lineEnd);
         if (providedLineStart == 0) {
             this.lineStart = providedLineEnd;
             this.lineEnd = providedLineEnd;
-        }
-        else {
+        } else {
             this.lineStart = Math.min(providedLineStart, providedLineEnd);
             this.lineEnd = Math.max(providedLineStart, providedLineEnd);
         }
-
         int providedColumnStart = defaultInteger(columnStart);
         int providedColumnEnd = defaultInteger(columnEnd) == 0 ? providedColumnStart : defaultInteger(columnEnd);
         if (providedColumnStart == 0) {
             this.columnStart = providedColumnEnd;
             this.columnEnd = providedColumnEnd;
-        }
-        else {
+        } else {
             // if the line ends on the next line, columnStart can be greater then columnEnd
             this.columnStart = providedLineStart < providedLineEnd ? providedColumnStart : Math.min(providedColumnStart, providedColumnEnd);
             this.columnEnd = providedLineStart < providedLineEnd ? providedColumnEnd : Math.max(providedColumnStart, providedColumnEnd);
@@ -83,8 +83,7 @@ public class Location implements Serializable {
      *         the last column (columns start at 1)
      */
     @VisibleForTesting
-    public Location(final String fileName, final int lineStart, final int lineEnd,
-            final int columnStart, final int columnEnd) {
+    public Location(final String fileName, final int lineStart, final int lineEnd, final int columnStart, final int columnEnd) {
         this(TreeString.valueOf(fileName), lineStart, lineEnd, columnStart, columnEnd);
     }
 
@@ -142,11 +141,11 @@ public class Location implements Serializable {
      * @return the file name
      */
     public String getFileName() {
-        return fileName.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     TreeString getFileNameTreeString() {
-        return fileName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -155,7 +154,7 @@ public class Location implements Serializable {
      * @return the first line
      */
     public int getLineStart() {
-        return lineStart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -164,7 +163,7 @@ public class Location implements Serializable {
      * @return the last line
      */
     public int getLineEnd() {
-        return lineEnd;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -173,7 +172,7 @@ public class Location implements Serializable {
      * @return the first column
      */
     public int getColumnStart() {
-        return columnStart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,7 +181,7 @@ public class Location implements Serializable {
      * @return the last column
      */
     public int getColumnEnd() {
-        return columnEnd;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -191,7 +190,7 @@ public class Location implements Serializable {
      * @return {@code true} if this range is just a single line, {@code false} otherwise
      */
     public boolean isSingleLine() {
-        return lineStart == lineEnd;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,11 +199,7 @@ public class Location implements Serializable {
      * @return the containing lines, one by one
      */
     public NavigableSet<Integer> getLines() {
-        var lines = new TreeSet<Integer>();
-        for (int line = getLineStart(); line <= getLineEnd(); line++) {
-            lines.add(line);
-        }
-        return lines;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,22 +209,12 @@ public class Location implements Serializable {
      * @return {@code true} if the line is contained in this range, {@code false} otherwise
      */
     public boolean contains(final int line) {
-        return line >= lineStart && line <= lineEnd;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        var builder = new StringBuilder(fileName.toString());
-        if (lineStart > 0) {
-            builder.append(':').append(lineStart);
-            if (lineEnd != lineStart) {
-                builder.append('-').append(lineEnd);
-            }
-            if (columnStart > 0) {
-                appendColumns(builder);
-            }
-        }
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void appendColumns(final StringBuilder builder) {
@@ -241,37 +226,11 @@ public class Location implements Serializable {
 
     @Override
     public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        var that = (Location) o;
-
-        if (lineStart != that.lineStart) {
-            return false;
-        }
-        if (lineEnd != that.lineEnd) {
-            return false;
-        }
-        if (columnStart != that.columnStart) {
-            return false;
-        }
-        if (columnEnd != that.columnEnd) {
-            return false;
-        }
-        return fileName.equals(that.fileName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        var result = fileName.hashCode();
-        result = 31 * result + lineStart;
-        result = 31 * result + lineEnd;
-        result = 31 * result + columnStart;
-        result = 31 * result + columnEnd;
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

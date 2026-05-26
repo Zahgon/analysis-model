@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.ShellCheckParser;
  * @author Akash Manna
  */
 class ShellCheckDescriptor extends ParserDescriptor {
+
     private static final String ID = "shellcheck";
+
     private static final String NAME = "ShellCheck";
 
     ShellCheckDescriptor() {
@@ -18,22 +20,21 @@ class ShellCheckDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new ShellCheckParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>shellcheck -f json script.sh</code> to generate the JSON report.<br/>"
-                + "See <a href='https://github.com/koalaman/shellcheck'>ShellCheck Documentation</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/koalaman/shellcheck";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/shellcheck.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

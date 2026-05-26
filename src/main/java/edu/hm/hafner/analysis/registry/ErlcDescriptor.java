@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.ErlcParser;
  * @author Lorenz Munsch
  */
 class ErlcDescriptor extends ParserDescriptor {
+
     private static final String ID = "erlc";
+
     private static final String NAME = "Erlang Compiler (erlc)";
 
     ErlcDescriptor() {
@@ -18,6 +20,6 @@ class ErlcDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new ErlcParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

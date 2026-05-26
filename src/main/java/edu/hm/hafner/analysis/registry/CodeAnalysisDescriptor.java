@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CodeAnalysisParser;
  * @author Lorenz Munsch
  */
 class CodeAnalysisDescriptor extends ParserDescriptor {
+
     private static final String ID = "code-analysis";
+
     private static final String NAME = "Code Analysis";
 
     CodeAnalysisDescriptor() {
@@ -18,6 +20,6 @@ class CodeAnalysisDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CodeAnalysisParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.NagFortranParser;
  * @author Lorenz Munsch
  */
 class NagFortranDescriptor extends ParserDescriptor {
+
     private static final String ID = "nag-fortran";
+
     private static final String NAME = "NAG Fortran Compiler";
 
     NagFortranDescriptor() {
@@ -18,6 +20,6 @@ class NagFortranDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new NagFortranParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

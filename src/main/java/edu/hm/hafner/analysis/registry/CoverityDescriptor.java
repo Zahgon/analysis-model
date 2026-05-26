@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.CoverityAdapter;
  * @author Ullrich Hafner
  */
 class CoverityDescriptor extends ParserDescriptor {
+
     private static final String ID = "coverity";
+
     private static final String NAME = "Coverity Scan";
 
     CoverityDescriptor() {
@@ -18,11 +20,11 @@ class CoverityDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CoverityAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://scan.coverity.com/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

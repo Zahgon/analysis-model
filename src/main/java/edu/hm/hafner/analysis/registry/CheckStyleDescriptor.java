@@ -12,7 +12,9 @@ import edu.hm.hafner.analysis.util.Deferred;
  * @author Lorenz Munsch
  */
 class CheckStyleDescriptor extends ParserDescriptor {
+
     private static final String ID = "checkstyle";
+
     private static final String NAME = "CheckStyle";
 
     private final Deferred<CheckStyleRules> messages = new Deferred<>(CheckStyleRules::new);
@@ -23,26 +25,26 @@ class CheckStyleDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CheckStyleParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/checkstyle-result.xml";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://checkstyle.org";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/checkstyle/checkstyle/master/src/site/resources/images/checkstyle_logo_small_64.png";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDescription(final Issue issue) {
-        return messages.get().getDescription(issue.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

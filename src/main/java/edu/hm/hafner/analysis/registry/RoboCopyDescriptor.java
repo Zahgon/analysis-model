@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.RobocopyParser;
  * @author Lorenz Munsch
  */
 class RoboCopyDescriptor extends ParserDescriptor {
+
     private static final String ID = "robocopy";
+
     private static final String NAME = "Robocopy";
 
     RoboCopyDescriptor() {
@@ -18,6 +20,6 @@ class RoboCopyDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new RobocopyParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.PyDocStyleAdapter;
  * @author Lorenz Munsch
  */
 class PyDocStyleDescriptor extends ParserDescriptor {
+
     private static final String ID = "pydocstyle";
+
     private static final String NAME = "PyDocStyle";
 
     PyDocStyleDescriptor() {
@@ -18,6 +20,6 @@ class PyDocStyleDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PyDocStyleAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

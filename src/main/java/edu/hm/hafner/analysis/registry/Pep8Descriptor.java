@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.Pep8Parser;
  * @author Lorenz Munsch
  */
 class Pep8Descriptor extends ParserDescriptor {
+
     private static final String ID = "pep8";
+
     private static final String NAME = "PEP8";
 
     Pep8Descriptor() {
@@ -18,6 +20,6 @@ class Pep8Descriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new Pep8Parser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CpdParser;
  * @author Lorenz Munsch
  */
 class CpdDescriptor extends DryDescriptor {
+
     private static final String ID = "cpd";
+
     private static final String NAME = "CPD";
 
     CpdDescriptor() {
@@ -18,16 +20,16 @@ class CpdDescriptor extends DryDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CpdParser(getHighThreshold(options), getNormalThreshold(options));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/cpd.xml";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://pmd.github.io/latest/pmd_userdocs_cpd.html";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

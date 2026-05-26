@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis.registry;
 
 import java.util.Collection;
-
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.parser.SbtScalacParser;
 import edu.hm.hafner.analysis.parser.ScalacParser;
@@ -12,7 +11,9 @@ import edu.hm.hafner.analysis.parser.ScalacParser;
  * @author Lorenz Munsch
  */
 class ScalaDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "scala";
+
     private static final String NAME = "Scala Compiler";
 
     ScalaDescriptor() {
@@ -21,6 +22,6 @@ class ScalaDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return asList(new ScalacParser(), new SbtScalacParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

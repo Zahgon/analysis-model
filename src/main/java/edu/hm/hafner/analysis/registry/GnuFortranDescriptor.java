@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.GnuFortranParser;
  * @author Lorenz Munsch
  */
 class GnuFortranDescriptor extends ParserDescriptor {
+
     private static final String ID = "fortran";
+
     private static final String NAME = "GNU Fortran Compiler";
 
     GnuFortranDescriptor() {
@@ -18,6 +20,6 @@ class GnuFortranDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new GnuFortranParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

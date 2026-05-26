@@ -8,7 +8,9 @@ import edu.hm.hafner.analysis.parser.OwaspDependencyCheckParser;
  * Descriptor for OWASP dependency check report parser.
  */
 class OwaspDependencyCheckDescriptor extends ParserDescriptor {
+
     private static final String ID = "owasp-dependency-check";
+
     private static final String NAME = "OWASP Dependency Check";
 
     OwaspDependencyCheckDescriptor() {
@@ -17,26 +19,26 @@ class OwaspDependencyCheckDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new OwaspDependencyCheckParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/dependency-check-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/jeremylong/DependencyCheck";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/jeremylong/DependencyCheck/main/src/site/resources/images/logo.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

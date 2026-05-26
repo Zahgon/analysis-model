@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.GosecParser;
  * @author Akash Manna
  */
 class GosecDescriptor extends ParserDescriptor {
+
     private static final String ID = "gosec";
+
     private static final String NAME = "gosec";
 
     GosecDescriptor() {
@@ -18,22 +20,21 @@ class GosecDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new GosecParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/gosec-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>gosec -fmt=json -out=gosec-report.json ./...</code> to generate JSON output.<br/>"
-                + "See <a href='https://github.com/securego/gosec'>gosec on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/securego/gosec";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

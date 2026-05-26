@@ -8,9 +8,10 @@ import edu.hm.hafner.analysis.parser.CodeGeneratorParser;
  *
  * @author Eva Habeeb
  */
-
 class CodeGeneratorDescriptor extends ParserDescriptor {
+
     private static final String ID = "code-generator";
+
     private static final String NAME = "Code Generator Tool";
 
     CodeGeneratorDescriptor() {
@@ -19,11 +20,11 @@ class CodeGeneratorDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CodeGeneratorParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.mathworks.com/help/stats/code-generation.html";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

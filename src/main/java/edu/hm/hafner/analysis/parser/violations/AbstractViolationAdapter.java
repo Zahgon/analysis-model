@@ -11,7 +11,6 @@ import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.Severity;
 import edu.hm.hafner.util.TreeString;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.Serial;
 import java.util.Set;
 import java.util.logging.Level;
@@ -19,7 +18,6 @@ import se.bjurr.violations.lib.ViolationsLogger;
 import se.bjurr.violations.lib.model.SEVERITY;
 import se.bjurr.violations.lib.model.Violation;
 import se.bjurr.violations.lib.parsers.ViolationsParser;
-
 import static se.bjurr.violations.lib.model.SEVERITY.*;
 
 /**
@@ -29,22 +27,14 @@ import static se.bjurr.violations.lib.model.SEVERITY.*;
  * @author Ullrich Hafner
  */
 public abstract class AbstractViolationAdapter extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = 7203311857999721045L;
 
-    @SuppressWarnings({"illegalcatch", "OverlyBroadCatchBlock"})
+    @SuppressWarnings({ "illegalcatch", "OverlyBroadCatchBlock" })
     @Override
-    public Report parseReport(final ReaderFactory readerFactory)
-            throws ParsingCanceledException, ParsingException {
-        try {
-            var parser = createParser();
-            Set<Violation> violations = parser.parseReportOutput(readerFactory.readString(),
-                    new NullViolationsLogger());
-            return convertToReport(violations);
-        }
-        catch (Exception exception) {
-            throw new ParsingException(exception, readerFactory);
-        }
+    public Report parseReport(final ReaderFactory readerFactory) throws ParsingCanceledException, ParsingException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,18 +53,7 @@ public abstract class AbstractViolationAdapter extends IssueParser {
      * @return the report
      */
     Report convertToReport(final Set<Violation> violations) {
-        try (var builder = new IssueBuilder()) {
-            var report = new Report();
-
-            for (Violation violation : violations) {
-                if (isValid(violation)) {
-                    report.add(convertToIssue(violation, builder));
-                }
-            }
-            postProcess(report, violations);
-
-            return report;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +65,7 @@ public abstract class AbstractViolationAdapter extends IssueParser {
      *         the violations that have been converted
      */
     void postProcess(final Report report, final Set<Violation> violations) {
-        // empty default implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +78,7 @@ public abstract class AbstractViolationAdapter extends IssueParser {
      * @return {@code true} if the violation is valid, {@code false} otherwise
      */
     boolean isValid(final Violation violation) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,10 +92,7 @@ public abstract class AbstractViolationAdapter extends IssueParser {
      * @return corresponding {@link Issue}
      */
     Issue convertToIssue(final Violation violation, final IssueBuilder builder) {
-        updateIssueBuilder(violation, builder);
-        extractAdditionalProperties(builder, violation);
-
-        return builder.buildAndClean();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,16 +105,7 @@ public abstract class AbstractViolationAdapter extends IssueParser {
      *         the issue builder to change
      */
     void updateIssueBuilder(final Violation violation, final IssueBuilder builder) {
-        var location = new Location(TreeString.valueOf(getFileName(violation)),
-                toValidInt(violation.getStartLine()),
-                toValidInt(violation.getEndLine()),
-                toValidInt(violation.getColumn()),
-                toValidInt(violation.getEndColumn()));
-        builder.setSeverity(convertSeverity(violation.getSeverity(), violation))
-                .setMessage(violation.getMessage())
-                .addLocation(location)
-                .setType(violation.getRule())
-                .setCategory(violation.getCategory());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +118,7 @@ public abstract class AbstractViolationAdapter extends IssueParser {
      * @return the file name
      */
     protected String getFileName(final Violation violation) {
-        return violation.getFile();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,10 +130,7 @@ public abstract class AbstractViolationAdapter extends IssueParser {
      * @return the valid integer value or 0 if the specified {@link Integer} is {@code null} or less than 0
      */
     int toValidInt(@CheckForNull final Integer integer) {
-        if (integer == null) {
-            return 0;
-        }
-        return Math.max(integer, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,7 +143,7 @@ public abstract class AbstractViolationAdapter extends IssueParser {
      *         the violation instance
      */
     void extractAdditionalProperties(final IssueBuilder builder, final Violation violation) {
-        // default implementation is empty
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,27 +158,22 @@ public abstract class AbstractViolationAdapter extends IssueParser {
      * @return the {@link Severity}
      */
     Severity convertSeverity(final SEVERITY severity, final Violation violation) {
-        if (severity == ERROR) {
-            return Severity.WARNING_HIGH;
-        }
-        if (severity == WARN) {
-            return Severity.WARNING_NORMAL;
-        }
-        return Severity.WARNING_LOW;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A logger that does nothing.
      */
     private static class NullViolationsLogger implements ViolationsLogger {
+
         @Override
         public void log(final Level level, final String s) {
-            // do not log anything
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void log(final Level level, final String s, final Throwable throwable) {
-            // do not log anything
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

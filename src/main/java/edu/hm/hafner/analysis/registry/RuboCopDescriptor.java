@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.RuboCopParser;
  * @author Lorenz Munsch
  */
 class RuboCopDescriptor extends ParserDescriptor {
+
     private static final String ID = "rubocop";
+
     private static final String NAME = "Rubocop";
 
     RuboCopDescriptor() {
@@ -18,11 +20,11 @@ class RuboCopDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new RuboCopParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>rubocop --format progress</code>.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

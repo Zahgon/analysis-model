@@ -4,14 +4,11 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.Severity;
-
 import java.io.Serial;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -20,19 +17,19 @@ import static j2html.TagCreator.*;
  * @author Juri Duval
  */
 public class VeraCodePipelineScannerParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = 1735309035894412065L;
 
     private static final String VALUE_NOT_SET = "-";
+
     private static final int VERACODE_LOW_THRESHOLD = 2;
+
     private static final int VERACODE_HIGH_THRESHOLD = 4;
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        var findings = jsonReport.optJSONArray("findings");
-        if (findings != null) {
-            parseFindings(report, findings, issueBuilder);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseFindings(final Report report, final JSONArray resources, final IssueBuilder issueBuilder) {
@@ -54,16 +51,7 @@ public class VeraCodePipelineScannerParser extends JsonIssueParser {
         final var issueTypeId = finding.getString("issue_type_id");
         final var scope = getSourceFileField(finding, "scope", VALUE_NOT_SET);
         final var packageName = getPackageName(scope);
-        return issueBuilder
-                .setFileName(enrichedFileName)
-                .setLineStart(line)
-                .setSeverity(mapSeverity(severity))
-                .setMessage(issueType)
-                .setPackageName(packageName)
-                .setType(title)
-                .setCategory(issueTypeId)
-                .setDescription(formatDescription(enrichedFileName, finding))
-                .buildAndClean();
+        return issueBuilder.setFileName(enrichedFileName).setLineStart(line).setSeverity(mapSeverity(severity)).setMessage(issueType).setPackageName(packageName).setType(title).setCategory(issueTypeId).setDescription(formatDescription(enrichedFileName, finding)).buildAndClean();
     }
 
     /**
@@ -79,8 +67,7 @@ public class VeraCodePipelineScannerParser extends JsonIssueParser {
     private String getEnrichedFileName(final String rawFileName) {
         if (Strings.CS.endsWith(rawFileName, ".java") && !Strings.CS.startsWith(rawFileName, "src/main/java/")) {
             return "src/main/java/" + rawFileName;
-        }
-        else if (Strings.CS.endsWith(rawFileName, ".kt") && !Strings.CS.startsWith(rawFileName, "src/main/kotlin/")) {
+        } else if (Strings.CS.endsWith(rawFileName, ".kt") && !Strings.CS.startsWith(rawFileName, "src/main/kotlin/")) {
             return "src/main/kotlin/" + rawFileName;
         }
         return rawFileName;
@@ -89,8 +76,7 @@ public class VeraCodePipelineScannerParser extends JsonIssueParser {
     private String getPackageName(final String scope) {
         if (scope.contains(".")) {
             return StringUtils.substringBeforeLast(scope, ".");
-        }
-        else {
+        } else {
             return VALUE_NOT_SET;
         }
     }
@@ -119,7 +105,6 @@ public class VeraCodePipelineScannerParser extends JsonIssueParser {
                 return (T) sourceFile.get(key);
             }
         }
-
         return altValue;
     }
 
@@ -136,11 +121,9 @@ public class VeraCodePipelineScannerParser extends JsonIssueParser {
     private Severity mapSeverity(final int severity) {
         if (severity <= VERACODE_LOW_THRESHOLD) {
             return Severity.WARNING_LOW;
-        }
-        else if (severity >= VERACODE_HIGH_THRESHOLD) {
+        } else if (severity >= VERACODE_HIGH_THRESHOLD) {
             return Severity.WARNING_HIGH;
-        }
-        else {
+        } else {
             return Severity.WARNING_NORMAL;
         }
     }
@@ -150,11 +133,6 @@ public class VeraCodePipelineScannerParser extends JsonIssueParser {
         final var flawLink = finding.optString("flaw_details_link", VALUE_NOT_SET);
         final var severity = finding.optString("severity", VALUE_NOT_SET);
         final var displayHtml = finding.optString("display_text", VALUE_NOT_SET);
-        return join(div(b("Resource: "), text(fileName)),
-                div(b("CWE Id: "), text(cweId)),
-                div(b("Flaw Details: "), text(flawLink)),
-                div(b("Severity: "), text(severity)),
-                p(rawHtml(displayHtml)))
-                .render();
+        return join(div(b("Resource: "), text(fileName)), div(b("CWE Id: "), text(cweId)), div(b("Flaw Details: "), text(flawLink)), div(b("Severity: "), text(severity)), p(rawHtml(displayHtml))).render();
     }
 }

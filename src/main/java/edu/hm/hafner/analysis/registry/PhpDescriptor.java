@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.PhpParser;
  * @author Lorenz Munsch
  */
 class PhpDescriptor extends ParserDescriptor {
+
     private static final String ID = "php";
+
     private static final String NAME = "PHP Runtime";
 
     PhpDescriptor() {
@@ -18,6 +20,6 @@ class PhpDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PhpParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.PreFastParser;
  * @author Lorenz Munsch
  */
 class PreFastDescriptor extends ParserDescriptor {
+
     private static final String ID = "prefast";
+
     private static final String NAME = "PREfast";
 
     PreFastDescriptor() {
@@ -18,6 +20,6 @@ class PreFastDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PreFastParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

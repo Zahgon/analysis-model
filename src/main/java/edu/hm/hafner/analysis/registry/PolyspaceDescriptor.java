@@ -8,9 +8,10 @@ import edu.hm.hafner.analysis.parser.PolyspaceParser;
  *
  * @author Eva Habeeb
  */
-
 class PolyspaceDescriptor extends ParserDescriptor {
+
     private static final String ID = "polyspace-parser";
+
     private static final String NAME = "Polyspace Tool";
 
     PolyspaceDescriptor() {
@@ -19,19 +20,16 @@ class PolyspaceDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PolyspaceParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.mathworks.com/products/polyspace.html";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Reads reports of Polyspace Static Analysis Tool by MathWorks. "
-                + "Used for <a href='https://www.mathworks.com/help/bugfinder/ref/polyspaceresultsexport.html?s_tid=srchtitle_polyspace-results-export_1'>BugFinder</a> and  <a href='https://www.mathworks.com/help/codeprover/ref/polyspaceresultsexport.html?s_tid=srchtitle_polyspace-results-export_2'>CodeProver</a> result files.<br/>"
-                + "Report can be generated with command: "
-                + "polyspace-results-export -format csv -results-dir <RESULTS> -output-name <CSVFILE> -key <KEY>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

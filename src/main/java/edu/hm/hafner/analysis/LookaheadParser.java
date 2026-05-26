@@ -1,9 +1,7 @@
 package edu.hm.hafner.analysis;
 
 import org.apache.commons.lang3.StringUtils;
-
 import edu.hm.hafner.util.LookaheadStream;
-
 import java.io.Serial;
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -22,21 +20,30 @@ import java.util.stream.Stream;
  * @author Ullrich Hafner
  */
 public abstract class LookaheadParser extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = 3240719494150024894L;
 
-    /** Pattern identifying an ant task debug output prefix. */
+    /**
+     * Pattern identifying an ant task debug output prefix.
+     */
     protected static final String ANT_TASK = "^(?:.*\\[[^]]*\\])?\\s*";
 
     private static final String ENTERING_DIRECTORY = "Entering directory";
+
     private static final String LEAVING_DIRECTORY = "Leaving directory";
-    private static final Pattern ENTERING_DIRECTORY_PATH
-            = Pattern.compile(".*" + ENTERING_DIRECTORY + " (?<dir>.*)");
+
+    private static final Pattern ENTERING_DIRECTORY_PATH = Pattern.compile(".*" + ENTERING_DIRECTORY + " (?<dir>.*)");
+
     private static final String CMAKE_PREFIX = "-- Build files have";
+
     private static final Pattern CMAKE_PATH = Pattern.compile(".*" + CMAKE_PREFIX + " been written to: (?<dir>.*)");
+
     private static final String HYPHEN = "'`";
 
-    private static final int MAX_LINE_LENGTH = 4000; // see JENKINS-55805
+    // see JENKINS-55805
+    private static final int MAX_LINE_LENGTH = 4000;
+
     private static final String NO_DIRECTORY = "";
 
     private final Pattern pattern;
@@ -52,21 +59,13 @@ public abstract class LookaheadParser extends IssueParser {
      */
     protected LookaheadParser(final String pattern) {
         super();
-
         this.pattern = Pattern.compile(pattern);
         this.recursiveDirectories = new ArrayDeque<>();
     }
 
     @Override
     public Report parseReport(final ReaderFactory readerFactory) throws ParsingException, ParsingCanceledException {
-        var report = new Report();
-        try (Stream<String> lines = readerFactory.readStream()) {
-            try (var lookahead = new LookaheadStream(lines, readerFactory.getFileName())) {
-                parse(report, lookahead);
-            }
-        }
-
-        return postProcess(report);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.DoNotUseThreads")
@@ -97,7 +96,7 @@ public abstract class LookaheadParser extends IssueParser {
      *         the line to preprocess
      */
     protected void preprocessLine(final String line) {
-        // empty default implementation does nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -146,11 +145,9 @@ public abstract class LookaheadParser extends IssueParser {
     private void handleDirectoryChanges(final IssueBuilder builder, final String line, final Report log) {
         if (line.contains(ENTERING_DIRECTORY)) {
             builder.setDirectory(enterDirectory(line, log));
-        }
-        else if (line.contains(LEAVING_DIRECTORY)) {
+        } else if (line.contains(LEAVING_DIRECTORY)) {
             builder.setDirectory(leaveDirectory());
-        }
-        else if (line.contains(CMAKE_PREFIX)) {
+        } else if (line.contains(CMAKE_PREFIX)) {
             extractDirectory(line, CMAKE_PATH, log).ifPresent(builder::setDirectory);
         }
     }
@@ -171,13 +168,10 @@ public abstract class LookaheadParser extends IssueParser {
      * @throws ParsingException
      *         If the {@link Pattern} fails to match the input line
      */
-    private Optional<String> extractDirectory(final String line, final Pattern makePath, final Report log)
-            throws ParsingException {
+    private Optional<String> extractDirectory(final String line, final Pattern makePath, final Report log) throws ParsingException {
         if (!makePath.toString().contains("<dir>")) {
-            throw new IllegalArgumentException(
-                    "%s does not contain a capture group named 'dir'".formatted(makePath));
+            throw new IllegalArgumentException("%s does not contain a capture group named 'dir'".formatted(makePath));
         }
-
         var makeLineMatcher = makePath.matcher(line);
         if (makeLineMatcher.matches()) {
             return Optional.of(removeHyphen(makeLineMatcher.group("dir")));
@@ -201,8 +195,7 @@ public abstract class LookaheadParser extends IssueParser {
      * @throws ParsingException
      *         signals that during parsing a non-recoverable error has been occurred
      */
-    protected abstract Optional<Issue> createIssue(Matcher matcher, LookaheadStream lookahead, IssueBuilder builder)
-            throws ParsingException;
+    protected abstract Optional<Issue> createIssue(Matcher matcher, LookaheadStream lookahead, IssueBuilder builder) throws ParsingException;
 
     /**
      * Returns whether the specified line is interesting. Each interesting line will be matched by the defined regular
@@ -216,7 +209,7 @@ public abstract class LookaheadParser extends IssueParser {
      *         line does not contain a warning.
      */
     protected boolean isLineInteresting(final String line) {
-        return line.length() < MAX_LINE_LENGTH; // skip long lines, see JENKINS-55805
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -228,7 +221,7 @@ public abstract class LookaheadParser extends IssueParser {
      * @return the post-processed issues
      */
     protected Report postProcess(final Report report) {
-        return report;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

@@ -1,13 +1,10 @@
 package edu.hm.hafner.analysis;
 
 import org.apache.commons.lang3.Strings;
-
 import com.google.errorprone.annotations.Immutable;
-
 import edu.hm.hafner.util.Ensure;
 import edu.hm.hafner.util.Generated;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -27,21 +24,31 @@ import java.util.Set;
  */
 @Immutable
 public class Severity implements Serializable {
+
     @Serial
     private static final long serialVersionUID = 8921726169259131484L;
 
-    /** An error, e.g. a compile error. */
+    /**
+     * An error, e.g. a compile error.
+     */
     public static final Severity ERROR = new Severity("ERROR");
-    /** A warning with priority high. Mapping of warning priorities is determined by the corresponding tool. */
+
+    /**
+     * A warning with priority high. Mapping of warning priorities is determined by the corresponding tool.
+     */
     public static final Severity WARNING_HIGH = new Severity("HIGH");
-    /** A warning with priority normal. Mapping of warning priorities is determined by the corresponding tool. */
+
+    /**
+     * A warning with priority normal. Mapping of warning priorities is determined by the corresponding tool.
+     */
     public static final Severity WARNING_NORMAL = new Severity("NORMAL");
-    /** A warning with priority low. Mapping of warning priorities is determined by the corresponding tool. */
+
+    /**
+     * A warning with priority low. Mapping of warning priorities is determined by the corresponding tool.
+     */
     public static final Severity WARNING_LOW = new Severity("LOW");
 
-    private static final Set<Severity> ALL_SEVERITIES
-            = Collections.unmodifiableSet(new LinkedHashSet<>(
-                    List.of(ERROR, WARNING_HIGH, WARNING_NORMAL, WARNING_LOW)));
+    private static final Set<Severity> ALL_SEVERITIES = Collections.unmodifiableSet(new LinkedHashSet<>(List.of(ERROR, WARNING_HIGH, WARNING_NORMAL, WARNING_LOW)));
 
     /**
      * Creates a new {@link Severity} with the specified name. If the name is the same as the name of one of the
@@ -53,19 +60,7 @@ public class Severity implements Serializable {
      * @return the severity
      */
     public static Severity valueOf(final String name) {
-        if (ERROR.equalsIgnoreCase(name)) {
-            return ERROR;
-        }
-        if (WARNING_HIGH.equalsIgnoreCase(name)) {
-            return WARNING_HIGH;
-        }
-        if (WARNING_NORMAL.equalsIgnoreCase(name)) {
-            return WARNING_NORMAL;
-        }
-        if (WARNING_LOW.equalsIgnoreCase(name)) {
-            return WARNING_LOW;
-        }
-        return new Severity(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,12 +75,7 @@ public class Severity implements Serializable {
      * @return enumeration value
      */
     public static Severity valueOf(@CheckForNull final String severity, final Severity defaultValue) {
-        if (severity == null || ALL_SEVERITIES.stream()
-                .map(Severity::getName)
-                .noneMatch(name -> name.equals(severity))) {
-            return defaultValue;
-        }
-        return valueOf(severity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,19 +88,7 @@ public class Severity implements Serializable {
      * @return mapped level.
      */
     public static Severity guessFromString(@CheckForNull final String severity) {
-        if (Strings.CI.containsAny(severity, "error", "severe", "critical", "fatal", "fail")) {
-            return ERROR;
-        }
-        if (Strings.CI.containsAny(severity, "info", "note", "low", "suggestion")) {
-            return WARNING_LOW;
-        }
-        if (Strings.CI.containsAny(severity, "warn", "medium", "moderate")) {
-            return WARNING_NORMAL;
-        }
-        if (Strings.CI.contains(severity, "high")) {
-            return WARNING_HIGH;
-        }
-        return WARNING_LOW;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,21 +100,7 @@ public class Severity implements Serializable {
      * @return the priorities starting from the specified priority
      */
     public static Collection<Severity> collectSeveritiesFrom(final Severity minimumSeverity) {
-        List<Severity> priorities = new ArrayList<>();
-        priorities.add(ERROR);
-        if (WARNING_HIGH.equals(minimumSeverity)) {
-            priorities.add(WARNING_HIGH);
-        }
-        else if (WARNING_NORMAL.equals(minimumSeverity)) {
-            priorities.add(WARNING_HIGH);
-            priorities.add(WARNING_NORMAL);
-        }
-        else if (WARNING_LOW.equals(minimumSeverity)) {
-            priorities.add(WARNING_HIGH);
-            priorities.add(WARNING_NORMAL);
-            priorities.add(WARNING_LOW);
-        }
-        return priorities;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -145,7 +109,7 @@ public class Severity implements Serializable {
      * @return all predefined severities
      */
     public static Set<Severity> getPredefinedValues() {
-        return ALL_SEVERITIES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final String name;
@@ -158,7 +122,6 @@ public class Severity implements Serializable {
      */
     public Severity(final String name) {
         Ensure.that(name).isNotBlank();
-
         this.name = name;
     }
 
@@ -168,12 +131,12 @@ public class Severity implements Serializable {
      * @return the name of the severity
      */
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -185,25 +148,18 @@ public class Severity implements Serializable {
      * @return {@code true} if this instance has the same name, {@code false} otherwise
      */
     public boolean equalsIgnoreCase(final String severityName) {
-        return IssueParser.equalsIgnoreCase(getName(), severityName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated
     public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var severity = (Severity) o;
-        return Objects.equals(name, severity.name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated
     public int hashCode() {
-        return Objects.hashCode(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

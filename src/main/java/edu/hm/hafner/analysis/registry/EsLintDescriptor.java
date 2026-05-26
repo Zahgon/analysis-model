@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.registry;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.parser.CheckStyleParser;
 import edu.hm.hafner.analysis.parser.EsLintParser;
-
 import java.util.Collection;
 import java.util.List;
 
@@ -13,7 +12,9 @@ import java.util.List;
  * @author Lorenz Munsch
  */
 class EsLintDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "eslint";
+
     private static final String NAME = "ESLint";
 
     EsLintDescriptor() {
@@ -22,21 +23,21 @@ class EsLintDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return List.of(new CheckStyleParser(), new EsLintParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use option <code>--format json</code> (recommend), <code>--format json-with-metadata</code> or <code>--format checkstyle</code> (deprecated).";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://eslint.org";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/eslint/eslint/main/docs/src/static/icon.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

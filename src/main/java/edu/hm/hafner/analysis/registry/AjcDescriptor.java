@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.AjcParser;
  * @author Lorenz Munsch
  */
 class AjcDescriptor extends ParserDescriptor {
+
     private static final String ID = "aspectj";
+
     private static final String NAME = "AspectJ";
 
     AjcDescriptor() {
@@ -18,6 +20,6 @@ class AjcDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new AjcParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

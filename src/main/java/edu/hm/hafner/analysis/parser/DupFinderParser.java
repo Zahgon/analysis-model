@@ -1,13 +1,11 @@
 package edu.hm.hafner.analysis.parser;
 
 import org.apache.commons.digester3.Digester;
-
 import edu.hm.hafner.analysis.DuplicationGroup;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -20,7 +18,10 @@ import java.util.List;
  * @author Rafal Jasica
  */
 public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate> {
-    /** Unique ID of this class. */
+
+    /**
+     * Unique ID of this class.
+     */
     @Serial
     private static final long serialVersionUID = 1357147358617711901L;
 
@@ -46,53 +47,12 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
 
     @Override
     protected void configureParser(final Digester digester) {
-        var duplicationXPath = "*/DuplicatesReport/Duplicates/Duplicate";
-        digester.addObjectCreate(duplicationXPath, Duplicate.class);
-        digester.addSetProperties(duplicationXPath, "Cost", "cost");
-        digester.addSetNext(duplicationXPath, "add");
-
-        var fragmentXPath = duplicationXPath + "/Fragment";
-        digester.addObjectCreate(fragmentXPath, Fragment.class);
-        digester.addBeanPropertySetter(fragmentXPath + "/FileName", "fileName");
-        digester.addBeanPropertySetter(fragmentXPath + "/Text", "text");
-        digester.addSetNext(fragmentXPath, "addFragment", Fragment.class.getName());
-
-        var lineRangeXPath = fragmentXPath + "/LineRange";
-        digester.addObjectCreate(lineRangeXPath, Range.class);
-        digester.addSetProperties(lineRangeXPath, "Start", "start");
-        digester.addSetProperties(lineRangeXPath, "End", "end");
-        digester.addSetNext(lineRangeXPath, "setLineRange", Range.class.getName());
-
-        var offsetRangeXPath = fragmentXPath + "/OffsetRange";
-        digester.addObjectCreate(offsetRangeXPath, Range.class);
-        digester.addSetProperties(offsetRangeXPath, "Start", "start");
-        digester.addSetProperties(offsetRangeXPath, "End", "end");
-        digester.addSetNext(offsetRangeXPath, "setOffsetRange", Range.class.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Report convertDuplicationsToIssues(final List<Duplicate> duplications, final IssueBuilder issueBuilder) {
-        var report = new Report();
-
-        for (Duplicate duplication : duplications) {
-            var group = new DuplicationGroup();
-            for (Fragment fragment : duplication.getFragments()) {
-                group.setCodeFragment(fragment.getText());
-                var lineRange = fragment.getLineRange();
-                int count = lineRange.getEnd() - lineRange.getStart() + 1;
-                issueBuilder.setSeverity(getPriority(count))
-                        .setLineStart(lineRange.getStart())
-                        .setLineEnd(lineRange.getEnd())
-                        .setFileName(fragment.getFileName())
-                        .setType("DupFinder")
-                        .setAdditionalProperties(group);
-                var issue = issueBuilder.build();
-                group.add(issue);
-                report.add(issue);
-            }
-        }
-
-        return report;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,10 +61,15 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
      * @author Rafal Jasica
      */
     public static class Duplicate {
-        /** The duplicated cost. */
+
+        /**
+         * The duplicated cost.
+         */
         private int cost;
 
-        /** All files of this duplication. */
+        /**
+         * All files of this duplication.
+         */
         private final List<Fragment> fragments = new ArrayList<>();
 
         /**
@@ -113,7 +78,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @return the duplicate cost
          */
         public int getCost() {
-            return cost;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -122,7 +87,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @param cost the value to set
          */
         public void setCost(final int cost) {
-            this.cost = cost;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -132,7 +97,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          *            the new file
          */
         public void addFragment(final Fragment file) {
-            fragments.add(file);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -142,7 +107,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @return all files
          */
         public Collection<Fragment> getFragments() {
-            return Collections.unmodifiableCollection(fragments);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -154,12 +119,16 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
     @SuppressWarnings("PMD.DataClass")
     @SuppressFBWarnings("EI")
     public static class Fragment {
+
         @CheckForNull
         private String fileName;
+
         @CheckForNull
         private String text;
+
         @CheckForNull
         private Range lineRange;
+
         @CheckForNull
         private Range offsetRange;
 
@@ -170,7 +139,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          */
         @CheckForNull
         public String getFileName() {
-            return fileName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -179,7 +148,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @param fileName the value to set
          */
         public void setFileName(@CheckForNull final String fileName) {
-            this.fileName = fileName;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -189,7 +158,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          */
         @CheckForNull
         public String getText() {
-            return text;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -198,7 +167,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @param text the value to set
          */
         public void setText(@CheckForNull final String text) {
-            this.text = text;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -207,10 +176,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @return the line range
          */
         public Range getLineRange() {
-            if (lineRange == null) {
-                return new Range();
-            }
-            return lineRange;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -219,7 +185,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @param lineRange the value to set
          */
         public void setLineRange(@CheckForNull final Range lineRange) {
-            this.lineRange = lineRange;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -229,7 +195,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          */
         @CheckForNull
         public Range getOffsetRange() {
-            return offsetRange;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -238,7 +204,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @param offsetRange the value to set
          */
         public void setOffsetRange(@CheckForNull final Range offsetRange) {
-            this.offsetRange = offsetRange;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -249,7 +215,9 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
      */
     @SuppressWarnings("PMD.DataClass")
     public static class Range {
+
         private int start;
+
         private int end;
 
         /**
@@ -258,7 +226,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @return the start
          */
         public int getStart() {
-            return start;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -267,7 +235,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @param start the value to set
          */
         public void setStart(final int start) {
-            this.start = start;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -276,7 +244,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @return the line range start
          */
         public int getEnd() {
-            return end;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -285,7 +253,7 @@ public class DupFinderParser extends AbstractDryParser<DupFinderParser.Duplicate
          * @param end the value to set
          */
         public void setEnd(final int end) {
-            this.end = end;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

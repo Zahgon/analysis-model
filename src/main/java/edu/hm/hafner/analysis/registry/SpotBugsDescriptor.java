@@ -6,7 +6,9 @@ package edu.hm.hafner.analysis.registry;
  * @author Lorenz Munsch
  */
 class SpotBugsDescriptor extends FindBugsDescriptor {
+
     private static final String ID = "spotbugs";
+
     private static final String NAME = "SpotBugs";
 
     SpotBugsDescriptor() {
@@ -15,16 +17,16 @@ class SpotBugsDescriptor extends FindBugsDescriptor {
 
     @Override
     public String getPattern() {
-        return "**/spotbugsXml.xml";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://spotbugs.github.io";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/spotbugs/spotbugs.github.io/master/images/logos/spotbugs_icon_only_zoom_256px.png";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

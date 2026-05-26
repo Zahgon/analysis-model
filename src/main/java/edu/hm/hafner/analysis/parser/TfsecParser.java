@@ -1,11 +1,9 @@
 package edu.hm.hafner.analysis.parser;
 
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
-
 import java.io.Serial;
 
 /**
@@ -16,42 +14,38 @@ import java.io.Serial;
  * @see <a href="https://aquasecurity.github.io/tfsec/">tfsec documentation</a>
  */
 public class TfsecParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = 1234567890123456789L;
 
     private static final String RESULTS = "results";
+
     private static final String RULE_ID = "rule_id";
+
     private static final String DESCRIPTION = "description";
+
     private static final String SEVERITY = "severity";
+
     private static final String RANGE = "range";
+
     private static final String FILENAME = "filename";
+
     private static final String START = "start";
+
     private static final String END = "end";
+
     private static final String LINE = "line";
+
     private static final String COLUMN = "column";
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        var results = jsonReport.optJSONArray(RESULTS);
-
-        if (results != null) {
-            for (int i = 0; i < results.length(); i++) {
-                var result = results.optJSONObject(i);
-                if (result != null) {
-                    report.add(convertToIssue(result, issueBuilder));
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Issue convertToIssue(final JSONObject result, final IssueBuilder issueBuilder) {
-        issueBuilder
-                .setType(result.optString(RULE_ID, "-"))
-                .setMessage(result.optString(DESCRIPTION, "-"))
-                .guessSeverity(result.optString(SEVERITY, "warning"));
-
+        issueBuilder.setType(result.optString(RULE_ID, "-")).setMessage(result.optString(DESCRIPTION, "-")).guessSeverity(result.optString(SEVERITY, "warning"));
         applyRange(result.optJSONObject(RANGE), issueBuilder);
-
         return issueBuilder.buildAndClean();
     }
 
@@ -59,7 +53,6 @@ public class TfsecParser extends JsonIssueParser {
         if (range == null) {
             return;
         }
-
         issueBuilder.setFileName(range.optString(FILENAME));
         applyStart(range.optJSONObject(START), issueBuilder, LINE, COLUMN);
         applyEnd(range.optJSONObject(END), issueBuilder, LINE, COLUMN);

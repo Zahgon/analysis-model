@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CoolfluxChessccParser;
  * @author Lorenz Munsch
  */
 class CoolfluxChessccDescriptor extends ParserDescriptor {
+
     private static final String ID = "coolflux";
+
     private static final String NAME = "Coolflux DSP Compiler";
 
     CoolfluxChessccDescriptor() {
@@ -18,6 +20,6 @@ class CoolfluxChessccDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CoolfluxChessccParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

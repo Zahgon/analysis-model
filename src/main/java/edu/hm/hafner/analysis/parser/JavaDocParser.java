@@ -4,9 +4,7 @@ import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import org.apache.commons.lang3.StringUtils;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Severity;
@@ -18,10 +16,11 @@ import edu.hm.hafner.util.LookaheadStream;
  * @author Ullrich Hafner
  */
 public class JavaDocParser extends AbstractMavenLogParser {
+
     @Serial
     private static final long serialVersionUID = 7127568148333474921L;
-    private static final String JAVA_DOC_WARNING_PATTERN = "(?:\\s*\\[(?:javadoc|WARNING|ERROR)\\]\\s*)?(?:(?:(?:Exit"
-            + " code: \\d* - )?(.*):(\\d+))|(?:\\s*javadoc\\s*)):\\s*(warning|error)\\s*[-:]\\s*(.*)";
+
+    private static final String JAVA_DOC_WARNING_PATTERN = "(?:\\s*\\[(?:javadoc|WARNING|ERROR)\\]\\s*)?(?:(?:(?:Exit" + " code: \\d* - )?(.*):(\\d+))|(?:\\s*javadoc\\s*)):\\s*(warning|error)\\s*[-:]\\s*(.*)";
 
     private static final Pattern TAG_PATTERN = Pattern.compile(".*(@\\w+).*");
 
@@ -34,16 +33,11 @@ public class JavaDocParser extends AbstractMavenLogParser {
 
     @Override
     protected boolean isLineInteresting(final String line) {
-        return super.isLineInteresting(line)
-                && !hasGoals(MAVEN_COMPILER_PLUGIN)
-                && lineContainsKeywords(line);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean lineContainsKeywords(final String line) {
-        return line.contains("javadoc")
-                || line.contains(" @")
-                || hasErrorPrefixAndErrorInMessage(line)
-                || hasWarningsPrefixAndWarningInMessage(line);
+        return line.contains("javadoc") || line.contains(" @") || hasErrorPrefixAndErrorInMessage(line) || hasWarningsPrefixAndWarningInMessage(line);
     }
 
     private boolean hasErrorPrefixAndErrorInMessage(final String line) {
@@ -55,22 +49,7 @@ public class JavaDocParser extends AbstractMavenLogParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        var type = matcher.group(3);
-
-        var message = matcher.group(4);
-        var tagMatcher = TAG_PATTERN.matcher(message);
-        if (tagMatcher.matches()) {
-            builder.setCategory("JavaDoc %s".formatted(tagMatcher.group(1)));
-        }
-        else {
-            builder.setCategory("-");
-        }
-        return builder.setFileName(StringUtils.defaultIfEmpty(matcher.group(1), " - "))
-                .setLineStart(matcher.group(2))
-                .setMessage(message)
-                .setSeverity(Severity.guessFromString(type))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,10 +2,8 @@ package edu.hm.hafner.analysis.parser;
 
 import java.io.Serial;
 import java.util.List;
-
 import org.apache.commons.lang3.StringUtils;
 import org.w3c.dom.Element;
-
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.ParsingException;
@@ -21,35 +19,20 @@ import edu.hm.hafner.analysis.util.XmlElementUtil;
  * @author Sebastian Seidl
  */
 public class StyleCopParser extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = 7846052338159003458L;
 
     @Override
     public Report parseReport(final ReaderFactory readerFactory) throws ParsingException {
-        var document = readerFactory.readDocument();
-
-        // Pre v4.3 uses SourceAnalysisViolations as the parent node name
-        var mainNode = document.getElementsByTagName("SourceAnalysisViolations");
-        if (mainNode.getLength() == 0) {
-            // v4.3 uses StyleCopViolations as the parent node name
-            mainNode = document.getElementsByTagName("StyleCopViolations");
-        }
-
-        var rootElement = (Element) mainNode.item(0);
-        return parseViolations(XmlElementUtil.getChildElementsByName(rootElement, "Violation"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Report parseViolations(final List<Element> elements) {
         try (var issueBuilder = new IssueBuilder()) {
             var report = new Report();
             for (Element element : elements) {
-                issueBuilder.setFileName(getString(element, "Source"))
-                        .setLineStart(getLineNumber(element))
-                        .setCategory(getCategory(element))
-                        .setType(getString(element, "Rule"))
-                        .setMessage(element.getTextContent())
-                        .setSeverity(Severity.WARNING_NORMAL);
-
+                issueBuilder.setFileName(getString(element, "Source")).setLineStart(getLineNumber(element)).setCategory(getCategory(element)).setType(getString(element, "Rule")).setMessage(element.getTextContent()).setSeverity(Severity.WARNING_NORMAL);
                 report.add(issueBuilder.buildAndClean());
             }
             return report;
@@ -66,12 +49,10 @@ public class StyleCopParser extends IssueParser {
      */
     private String getCategory(final Element element) {
         var ruleNameSpace = getString(element, "RuleNamespace");
-
         int i = ruleNameSpace.lastIndexOf('.');
         if (i == -1) {
             return getString(element, "RuleId");
-        }
-        else {
+        } else {
             return ruleNameSpace.substring(i + 1);
         }
     }
@@ -88,8 +69,7 @@ public class StyleCopParser extends IssueParser {
     private String getString(final Element element, final String name) {
         if (element.hasAttribute(name)) {
             return element.getAttribute(name);
-        }
-        else {
+        } else {
             return StringUtils.EMPTY;
         }
     }
@@ -105,8 +85,7 @@ public class StyleCopParser extends IssueParser {
     private int getLineNumber(final Element violation) {
         if (violation.hasAttribute("LineNumber")) {
             return IntegerParser.parseInt(violation.getAttribute("LineNumber"));
-        }
-        else {
+        } else {
             return 0;
         }
     }

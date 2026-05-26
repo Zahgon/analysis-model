@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.CppCheckAdapter;
  * @author Lorenz Munsch
  */
 class CppCheckDescriptor extends ParserDescriptor {
+
     private static final String ID = "cppcheck";
+
     private static final String NAME = "CPPCheck";
 
     CppCheckDescriptor() {
@@ -18,11 +20,11 @@ class CppCheckDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CppCheckAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use options --xml --xml-version=2";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

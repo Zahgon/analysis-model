@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.JcReportParser;
  * @author Lorenz Munsch
  */
 class JcreportDescriptor extends ParserDescriptor {
+
     private static final String ID = "jc-report";
+
     private static final String NAME = "JCReport";
 
     JcreportDescriptor() {
@@ -18,6 +20,6 @@ class JcreportDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new JcReportParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

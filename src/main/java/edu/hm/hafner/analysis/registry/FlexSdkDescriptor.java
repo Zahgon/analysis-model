@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.FlexSdkParser;
  * @author Lorenz Munsch
  */
 class FlexSdkDescriptor extends ParserDescriptor {
+
     private static final String ID = "flex";
+
     private static final String NAME = "Flex SDK Compiler";
 
     FlexSdkDescriptor() {
@@ -18,6 +20,6 @@ class FlexSdkDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new FlexSdkParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,10 +14,14 @@ import edu.hm.hafner.analysis.util.Deferred;
  * @author Lorenz Munsch
  */
 class FindBugsDescriptor extends ParserDescriptor {
+
     private static final String ID = "findbugs";
+
     private static final String NAME = "FindBugs";
 
-    /** Key to define minimum number of duplicate lines for high priority warnings. */
+    /**
+     * Key to define minimum number of duplicate lines for high priority warnings.
+     */
     static final String PRIORITY_OPTION_KEY = "SPOT_BUGS_CONFIDENCE";
 
     private final Deferred<FindBugsMessages> messages = new Deferred<>(FindBugsMessages::new);
@@ -32,27 +36,21 @@ class FindBugsDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        for (Option option : options) {
-            if (PRIORITY_OPTION_KEY.equals(option.getKey())
-                    && PriorityProperty.CONFIDENCE.name().equals(option.getValue())) {
-                return new FindBugsParser(PriorityProperty.CONFIDENCE);
-            }
-        }
-        return new FindBugsParser(PriorityProperty.RANK);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/findbugsXml.xml";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getDescription(final Issue issue) {
-        return messages.get().getMessage(issue.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueType getType() {
-        return IssueType.BUG;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

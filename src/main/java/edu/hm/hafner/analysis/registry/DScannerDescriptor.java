@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.DScannerParser;
  * @author Lorenz Munsch
  */
 class DScannerDescriptor extends ParserDescriptor {
+
     private static final String ID = "dscanner";
+
     private static final String NAME = "DScanner";
 
     DScannerDescriptor() {
@@ -18,16 +20,16 @@ class DScannerDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new DScannerParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/dscanner-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/dlang-community/D-Scanner";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

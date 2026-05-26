@@ -1,11 +1,10 @@
-package edu.hm.hafner.analysis; // NOPMD
+// NOPMD
+package edu.hm.hafner.analysis;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
-
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.FormatMethod;
-
 import edu.hm.hafner.util.Ensure;
 import edu.hm.hafner.util.FilteredLog;
 import edu.hm.hafner.util.Generated;
@@ -14,7 +13,6 @@ import edu.hm.hafner.util.TreeStringBuilder;
 import edu.hm.hafner.util.VisibleForTesting;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
-
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -54,31 +52,46 @@ import java.util.stream.Stream;
  *
  * @author Ullrich Hafner
  */
-@SuppressWarnings({"PMD.ExcessivePublicCount", "PMD.GodClass", "PMD.CyclomaticComplexity", "checkstyle:ClassFanOutComplexity"})
+@SuppressWarnings({ "PMD.ExcessivePublicCount", "PMD.GodClass", "PMD.CyclomaticComplexity", "checkstyle:ClassFanOutComplexity" })
 public class Report implements Iterable<Issue>, Serializable {
+
     @Serial
-    private static final long serialVersionUID = 14L; // release 14.0.0
+    private static final long // release 14.0.0
+    serialVersionUID = 14L;
 
     @VisibleForTesting
     static final String DEFAULT_ID = "-";
+
     private static final ReportFormatter FORMATTER = new ReportFormatter();
 
     private String id;
+
     private String name;
+
     private String originReportFile;
-    private String icon = StringUtils.EMPTY; // since 13.0.0
-    private String parserId = DEFAULT_ID; // since 13.0.0
-    private IssueType elementType; // since 13.0.0
+
+    // since 13.0.0
+    private String icon = StringUtils.EMPTY;
+
+    // since 13.0.0
+    private String parserId = DEFAULT_ID;
+
+    // since 13.0.0
+    private IssueType elementType;
 
     @SuppressWarnings("serial")
-    private List<Report> subReports = new ArrayList<>(); // almost final
+    private List<Report> // almost final
+    subReports = new ArrayList<>();
 
     @SuppressWarnings("serial")
     private Set<Issue> elements = new LinkedHashSet<>();
+
     @SuppressWarnings("serial")
     private List<String> infoMessages = new ArrayList<>();
+
     @SuppressWarnings("serial")
     private List<String> errorMessages = new ArrayList<>();
+
     @SuppressWarnings("serial")
     private Map<String, Integer> countersByKey = new HashMap<>();
 
@@ -151,9 +164,7 @@ public class Report implements Iterable<Issue>, Serializable {
     @SuppressWarnings("ConstructorLeaksThis")
     public Report(final Report... reports) {
         this();
-
         Ensure.that(reports).isNotEmpty("No reports given.");
-
         subReports.addAll(Arrays.asList(reports));
     }
 
@@ -170,14 +181,12 @@ public class Report implements Iterable<Issue>, Serializable {
     @SuppressWarnings("ConstructorLeaksThis")
     public Report(final Collection<? extends Report> reports) {
         this();
-
         Ensure.that(reports).isNotEmpty("No reports given.");
-
         subReports.addAll(reports);
     }
 
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasId() {
@@ -185,7 +194,7 @@ public class Report implements Iterable<Issue>, Serializable {
     }
 
     public String getParserId() {
-        return aggregateChildProperty(Report::getParserId, parserId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -194,7 +203,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if this report has a parser ID, {@code false} otherwise
      */
     public boolean hasParserId() {
-        return isDefaultId(getParserId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isDefaultId(final String value) {
@@ -208,14 +217,13 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the effective ID of all sub-reports
      */
     public String getEffectiveId() {
-        return aggregateChildProperty(Report::getEffectiveId, getId());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String aggregateChildProperty(final Function<Report, String> idProperty, final String defaultId) {
         Set<String> ids = subReports.stream().map(idProperty).collect(Collectors.toSet());
         ids.add(defaultId);
         ids.remove(DEFAULT_ID);
-
         if (ids.size() == 1) {
             return ids.iterator().next();
         }
@@ -223,7 +231,7 @@ public class Report implements Iterable<Issue>, Serializable {
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,13 +244,8 @@ public class Report implements Iterable<Issue>, Serializable {
      *         a human-readable name for the report
      */
     public void setOrigin(final String originId, final String originName) {
-        var normalizedId = StringUtils.defaultIfBlank(originId, DEFAULT_ID);
-        var normalizedName = StringUtils.defaultIfBlank(originName, DEFAULT_ID);
-
-        id = normalizedId;
-        name = normalizedName;
-        subReports.forEach(report -> report.setOrigin(normalizedId, normalizedName));
-        elements.forEach(issue -> issue.setOrigin(normalizedId, normalizedName));    }
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * Sets the origin of all issues in this report. Calling this method will associate all containing issues and issues
@@ -257,7 +260,6 @@ public class Report implements Iterable<Issue>, Serializable {
      */
     private void setOrigin(final String originId, final String originName, final IssueType originElementType) {
         setOrigin(originId, originName);
-
         elementType = originElementType;
         parserId = originId;
         subReports.forEach(report -> report.setOrigin(this.id, this.name, originElementType));
@@ -279,10 +281,8 @@ public class Report implements Iterable<Issue>, Serializable {
      *         the report file name to add
      */
     @SuppressWarnings("checkstyle:HiddenField")
-    public void setOrigin(final String originId, final String originName, final IssueType elementType,
-            final String reportFile) {
-        setOrigin(originId, originName, elementType);
-        setOriginReportFile(reportFile);
+    public void setOrigin(final String originId, final String originName, final IssueType elementType, final String reportFile) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,11 +292,11 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the effective ID of all sub-reports
      */
     public String getEffectiveName() {
-        return aggregateChildProperty(Report::getEffectiveName, getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOriginReportFile() {
-        return originReportFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -306,7 +306,7 @@ public class Report implements Iterable<Issue>, Serializable {
      *         the report file name to add
      */
     public void setOriginReportFile(final String originReportFile) {
-        this.originReportFile = new PathUtil().getAbsolutePath(originReportFile);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -316,13 +316,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the names of all report files
      */
     public Set<String> getOriginReportFiles() {
-        Set<String> files = subReports.stream()
-                .map(Report::getOriginReportFiles)
-                .flatMap(Collection::stream)
-                .collect(Collectors.toSet());
-        files.add(getOriginReportFile());
-        files.remove(DEFAULT_ID);
-        return files;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -331,19 +325,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the type of the issues in the report
      */
     public IssueType getElementType() {
-        if (elements.isEmpty()) {
-            var types = subReports.stream()
-                    .map(Report::getElementType)
-                    .collect(Collectors.toSet());
-            if (types.size() > 1) {
-                return IssueType.WARNING; // fallback if the element type is not unique
-            }
-            else if (types.isEmpty()) {
-                return elementType;
-            }
-            return types.iterator().next();
-        }
-        return elementType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,7 +334,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the name of te icon
      */
     public String getIcon() {
-        return icon;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -361,9 +343,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @param icon the new icon
      */
     public void setIcon(final String icon) {
-        if (StringUtils.isNotBlank(icon)) {
-            this.icon = icon;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -377,17 +357,7 @@ public class Report implements Iterable<Issue>, Serializable {
      */
     @CanIgnoreReturnValue
     public Report add(final Issue issue) {
-        if (hasId() && !issue.hasOrigin()) {
-            issue.setOrigin(id, name);
-        }
-        if (contains(issue)) {
-            duplicatesSize++; // elements are marked as duplicate if the fingerprint is different
-        }
-        else {
-            elements.add(issue);
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -405,11 +375,7 @@ public class Report implements Iterable<Issue>, Serializable {
      */
     @CanIgnoreReturnValue
     public Report addAll(final Issue issue, final Issue... additionalIssues) {
-        add(issue);
-        for (Issue additional : additionalIssues) {
-            add(additional);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -425,10 +391,7 @@ public class Report implements Iterable<Issue>, Serializable {
      */
     @CanIgnoreReturnValue
     public Report addAll(final Collection<? extends Issue> issues) {
-        for (Issue additional : issues) {
-            add(additional);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -443,38 +406,7 @@ public class Report implements Iterable<Issue>, Serializable {
      */
     @CanIgnoreReturnValue
     public Report addAll(final Report... reports) {
-        Ensure.that(reports).isNotEmpty("No reports given.");
-
-        List<Report> reportsToAdd = new ArrayList<>();
-        for (Report report : reports) {
-            if (!report.elements.isEmpty() && !report.subReports.isEmpty()) {
-                throw new IllegalArgumentException(
-                        "Reports should either contain issues as top-level elements or as leaf elements but not both.");
-            }
-            if (report.subReports.isEmpty()) {
-                reportsToAdd.add(report);
-            }
-            else {
-                reportsToAdd.addAll(report.subReports);
-                infoMessages.addAll(report.infoMessages);
-                errorMessages.addAll(report.errorMessages);
-            }
-        }
-
-        for (Report report : reportsToAdd) {
-            var copyWithoutDuplicates = report.copyEmptyInstance();
-            for (Issue issue : report) {
-                if (contains(issue)) {
-                    duplicatesSize++; // elements are marked as duplicate if the fingerprint is different
-                }
-                else {
-                    copyWithoutDuplicates.add(issue);
-                }
-            }
-            subReports.add(copyWithoutDuplicates);
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean contains(final Issue issue) {
@@ -482,15 +414,12 @@ public class Report implements Iterable<Issue>, Serializable {
     }
 
     private Boolean subReportsContains(final Issue issue) {
-        return subReports.stream()
-                .map(r -> r.contains(issue))
-                .reduce(Boolean::logicalOr)
-                .orElse(false);
+        return subReports.stream().map(r -> r.contains(issue)).reduce(Boolean::logicalOr).orElse(false);
     }
 
     @VisibleForTesting
     List<Report> getSubReports() {
-        return subReports;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -502,21 +431,7 @@ public class Report implements Iterable<Issue>, Serializable {
     @Serial
     @SuppressFBWarnings(value = "RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE", justification = "Deserialization of instances that do not have all fields yet")
     protected Object readResolve() {
-        if (countersByKey == null) {
-            countersByKey = new HashMap<>();
-        }
-        if (subReports == null) { // release 10.0.0
-            subReports = new ArrayList<>();
-            id = DEFAULT_ID;
-            name = DEFAULT_ID;
-            originReportFile = DEFAULT_ID;
-        }
-        if (parserId == null) { // release 13.0.0
-            parserId = DEFAULT_ID;
-            icon = DEFAULT_ID;
-            elementType = IssueType.WARNING;
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -531,11 +446,7 @@ public class Report implements Iterable<Issue>, Serializable {
      *         if there is no such issue found
      */
     Issue remove(final UUID issueId) {
-        Optional<Issue> issue = removeIfContained(issueId);
-        if (issue.isPresent()) {
-            return issue.get();
-        }
-        throw new NoSuchElementException("No removed found with id %s.".formatted(issueId));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<Issue> removeIfContained(final UUID issueId) {
@@ -544,21 +455,17 @@ public class Report implements Iterable<Issue>, Serializable {
             elements.remove(issue.get());
             return issue;
         }
-
         for (Report subReport : subReports) {
             issue = subReport.removeIfContained(issueId);
             if (issue.isPresent()) {
                 return issue;
             }
         }
-
         return Optional.empty();
     }
 
     private Optional<Issue> find(final UUID issueId) {
-        return elements.stream()
-                .filter(issue -> issue.getId().equals(issueId))
-                .findAny();
+        return elements.stream().filter(issue -> issue.getId().equals(issueId)).findAny();
     }
 
     /**
@@ -572,10 +479,7 @@ public class Report implements Iterable<Issue>, Serializable {
      *         if there is no such issue found
      */
     public Issue findById(final UUID issueId) {
-        return stream().filter(issue -> issue.getId().equals(issueId))
-                .findAny()
-                .orElseThrow(() -> new NoSuchElementException(
-                        "No issue found with id %s.".formatted(issueId)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -587,7 +491,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the found issues
      */
     public Set<Issue> findByProperty(final Predicate<? super Issue> criterion) {
-        return filterElements(criterion).collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -599,12 +503,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the found issues
      */
     public Report filter(final Predicate<? super Issue> criterion) {
-        var filtered = copyEmptyInstance();
-        filtered.addAll(elements.stream().filter(criterion).collect(Collectors.toList()));
-        for (Report subReport : subReports) {
-            filtered.addAll(subReport.filter(criterion));
-        }
-        return filtered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Stream<Issue> filterElements(final Predicate<? super Issue> criterion) {
@@ -614,7 +513,7 @@ public class Report implements Iterable<Issue>, Serializable {
     @NonNull
     @Override
     public Iterator<Issue> iterator() {
-        return stream().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -623,7 +522,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return a new {@code Stream}
      */
     public Stream<Issue> stream() {
-        return Stream.concat(elements.stream(), subReports.stream().flatMap(Report::stream));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -632,7 +531,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return all issues in this report
      */
     public Collection<Issue> get() {
-        return stream().collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -646,14 +545,7 @@ public class Report implements Iterable<Issue>, Serializable {
      *         if there is no element for the given index
      */
     public Issue get(final int index) {
-        if (index < 0 || index >= size()) {
-            throw new IndexOutOfBoundsException("No such index " + index + " in " + this);
-        }
-        Iterator<Issue> all = iterator();
-        for (int i = 0; i < index; i++) {
-            all.next(); // skip this element
-        }
-        return all.next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -663,7 +555,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return all issues in this report
      */
     public Collection<Issue> getInModifiedCode() {
-        return stream().filter(Issue::isPartOfModifiedCode).collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -672,7 +564,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return total number of issues
      */
     public int size() {
-        return elements.size() + subReports.stream().mapToInt(Report::size).sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -682,7 +574,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @see #isNotEmpty()
      */
     public boolean isEmpty() {
-        return size() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -692,7 +584,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @see #isEmpty()
      */
     public boolean isNotEmpty() {
-        return !isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -701,7 +593,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return total number of issues
      */
     public int getSize() {
-        return size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -711,7 +603,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return total number of duplicates
      */
     public int getDuplicatesSize() {
-        return duplicatesSize + subReports.stream().mapToInt(Report::getDuplicatesSize).sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -723,7 +615,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return total number of issues
      */
     public int getSizeOf(final String severity) {
-        return getSizeOf(Severity.valueOf(severity));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -735,17 +627,12 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return total number of issues
      */
     public int getSizeOf(final Severity severity) {
-        return stream().filter(issue -> issue.getSeverity().equals(severity)).mapToInt(e -> 1).sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        var summary = String.format(Locale.ENGLISH, "%s%s%s", getNamePrefix(), getSummary(), getDuplicates());
-
-        if (isEmpty()) {
-            return summary;
-        }
-        return summary + getSeverityDistribution();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -754,10 +641,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return a string representation of severity distribution
      */
     public String getSeverityDistribution() {
-        if (isEmpty()) {
-            return StringUtils.EMPTY;
-        }
-        return " (" + FORMATTER.formatSeverities(this) + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -766,14 +650,13 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return a string representation of this report
      */
     public String getSummary() {
-        return FORMATTER.formatSizeOfElements(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String getNamePrefix() {
         if (isEmptyOrDefault(getName()) && isEmptyOrDefault(getId())) {
             return StringUtils.EMPTY;
-        }
-        else {
+        } else {
             return String.format(Locale.ENGLISH, "%s (%s): ", getName(), getId());
         }
     }
@@ -795,7 +678,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the affected modules
      */
     public Set<String> getModules() {
-        return getProperties(Issue::getModuleName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -804,7 +687,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if the number of modules is greater than 1, {@code false} otherwise
      */
     public boolean hasModules() {
-        return hasProperty(getModules());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean hasProperty(final Set<String> propertyValues) {
@@ -821,7 +704,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the affected packages
      */
     public Set<String> getPackages() {
-        return getProperties(Issue::getPackageName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -830,7 +713,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if the number of packages is greater than 1, {@code false} otherwise
      */
     public boolean hasPackages() {
-        return hasProperty(getPackages());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -839,7 +722,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the affected packages
      */
     public Set<String> getFolders() {
-        return getProperties(Issue::getFolder);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -848,10 +731,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if the number of folders is greater than 1, {@code false} otherwise
      */
     public boolean hasFolders() {
-        Set<String> packages = getPackages();
-        packages.remove(DEFAULT_ID);
-
-        return hasProperty(getFolders()) && packages.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -860,7 +740,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the affected files
      */
     public Set<String> getAbsolutePaths() {
-        return getProperties(Issue::getAbsolutePath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -869,7 +749,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the affected files
      */
     public Set<String> getFiles() {
-        return getProperties(Issue::getFileName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -878,7 +758,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if the number of affected files is greater than 1, {@code false} otherwise
      */
     public boolean hasFiles() {
-        return hasProperty(getFiles());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -887,7 +767,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the used categories
      */
     public Set<String> getCategories() {
-        return getProperties(Issue::getCategory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -896,7 +776,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if the number of categories is greater than 1, {@code false} otherwise
      */
     public boolean hasCategories() {
-        return hasProperty(getCategories());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -905,7 +785,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the used types
      */
     public Set<String> getTypes() {
-        return getProperties(Issue::getType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -914,7 +794,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if the number of types is greater than 1, {@code false} otherwise
      */
     public boolean hasTypes() {
-        return hasProperty(getTypes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -923,7 +803,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the tools
      */
     public Set<String> getTools() {
-        return getProperties(Issue::getOrigin);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -932,7 +812,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if the number of tools is greater than 1, {@code false} otherwise
      */
     public boolean hasTools() {
-        return hasProperty(getTools());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -941,7 +821,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the severities
      */
     public Set<Severity> getSeverities() {
-        return getProperties(Issue::getSeverity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -950,7 +830,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if the number of severities is greater than 1, {@code false} otherwise
      */
     public boolean hasSeverities() {
-        return getSeverities().size() > 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -965,7 +845,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @see #getFiles()
      */
     public <T> Set<T> getProperties(final Function<? super Issue, T> propertyMapper) {
-        return stream().map(propertyMapper).collect(Collectors.toSet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -980,8 +860,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @see #getProperties(Function)
      */
     public <T> Map<T, Integer> getPropertyCount(final Function<? super Issue, T> propertyMapper) {
-        return stream().collect(
-                Collectors.groupingBy(propertyMapper, Collectors.reducing(0, issue -> 1, Integer::sum)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -995,13 +874,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @see #getProperties(Function)
      */
     public Map<String, Report> groupByProperty(final String propertyName) {
-        var issues = stream()
-                .collect(Collectors.groupingBy(Issue.getPropertyValueGetter(propertyName)));
-
-        return issues.entrySet().stream()
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        e -> new Report().addAll(e.getValue())));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1010,9 +883,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return a new issue container that contains the same elements in the same order
      */
     public Report copy() {
-        var copied = new Report();
-        copyIssuesAndProperties(this, copied);
-        return copied;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void copyIssuesAndProperties(final Report source, final Report destination) {
@@ -1030,12 +901,11 @@ public class Report implements Iterable<Issue>, Serializable {
         destination.elementType = source.getElementType();
         destination.parserId = source.getParserId();
         destination.originReportFile = source.getOriginReportFile();
-        destination.duplicatesSize += source.duplicatesSize; // not recursively
+        // not recursively
+        destination.duplicatesSize += source.duplicatesSize;
         destination.infoMessages.addAll(source.infoMessages);
         destination.errorMessages.addAll(source.errorMessages);
-        destination.countersByKey = Stream.concat(
-                        destination.countersByKey.entrySet().stream(), source.countersByKey.entrySet().stream())
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, Integer::sum));
+        destination.countersByKey = Stream.concat(destination.countersByKey.entrySet().stream(), source.countersByKey.entrySet().stream()).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, Integer::sum));
     }
 
     /**
@@ -1045,9 +915,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return a new issue container that contains the same properties but no issues
      */
     public Report copyEmptyInstance() {
-        var empty = new Report();
-        copyProperties(this, empty);
-        return empty;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1057,8 +925,7 @@ public class Report implements Iterable<Issue>, Serializable {
      *         the log messages to merge
      */
     public void mergeLogMessages(final FilteredLog log) {
-        infoMessages.addAll(log.getInfoMessages());
-        errorMessages.addAll(log.getErrorMessages());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1076,7 +943,7 @@ public class Report implements Iterable<Issue>, Serializable {
      */
     @FormatMethod
     public void logInfo(final String format, final Object... args) {
-        infoMessages.add(format.formatted(args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1093,7 +960,7 @@ public class Report implements Iterable<Issue>, Serializable {
      */
     @FormatMethod
     public void logError(final String format, final Object... args) {
-        errorMessages.add(format.formatted(args));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1112,8 +979,7 @@ public class Report implements Iterable<Issue>, Serializable {
      */
     @FormatMethod
     public void logException(final Exception exception, final String format, final Object... args) {
-        logError(format, args);
-        Collections.addAll(errorMessages, ExceptionUtils.getRootCauseStackTrace(exception));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1122,7 +988,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the info messages
      */
     public List<String> getInfoMessages() {
-        return mergeMessages(infoMessages, Report::getInfoMessages);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1131,15 +997,11 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the error messages
      */
     public List<String> getErrorMessages() {
-        return mergeMessages(errorMessages, Report::getErrorMessages);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private List<String> mergeMessages(final List<String> thisMessages,
-            final Function<Report, List<String>> sumMessages) {
-        return Stream.concat(
-                        subReports.stream().map(sumMessages).flatMap(Collection::stream),
-                        thisMessages.stream())
-                .collect(Collectors.toList());
+    private List<String> mergeMessages(final List<String> thisMessages, final Function<Report, List<String>> sumMessages) {
+        return Stream.concat(subReports.stream().map(sumMessages).flatMap(Collection::stream), thisMessages.stream()).collect(Collectors.toList());
     }
 
     /**
@@ -1148,57 +1010,34 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if there are error messages, {@code false} otherwise
      */
     public boolean hasErrors() {
-        return !getErrorMessages().isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated
     public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        var issues = (Report) o;
-        return duplicatesSize == issues.duplicatesSize
-                && Objects.equals(id, issues.id)
-                && Objects.equals(name, issues.name)
-                && Objects.equals(icon, issues.icon)
-                && Objects.equals(elementType, issues.elementType)
-                && Objects.equals(parserId, issues.parserId)
-                && Objects.equals(originReportFile, issues.originReportFile)
-                && Objects.equals(subReports, issues.subReports)
-                && Objects.equals(elements, issues.elements)
-                && Objects.equals(infoMessages, issues.infoMessages)
-                && Objects.equals(errorMessages, issues.errorMessages)
-                && Objects.equals(countersByKey, issues.countersByKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Generated
     public int hashCode() {
-        return Objects.hash(id, name, icon, elementType, parserId, originReportFile, subReports, elements,
-                infoMessages, errorMessages, countersByKey, duplicatesSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Serial
     private void writeObject(final ObjectOutputStream output) throws IOException {
         output.writeInt(elements.size());
         writeIssues(output);
-
         output.writeObject(infoMessages);
         output.writeObject(errorMessages);
         output.writeObject(countersByKey);
-
         output.writeInt(duplicatesSize);
-
         output.writeUTF(id);
         output.writeUTF(name);
         output.writeUTF(icon);
         output.writeUTF(parserId);
         output.writeObject(elementType);
-
         output.writeUTF(originReportFile);
         output.writeInt(subReports.size());
         for (Report subReport : subReports) {
@@ -1236,23 +1075,17 @@ public class Report implements Iterable<Issue>, Serializable {
     private void readObject(final ObjectInputStream input) throws IOException, ClassNotFoundException {
         elements = new LinkedHashSet<>();
         readIssues(input, input.readInt());
-
         infoMessages = (List<String>) input.readObject();
         errorMessages = (List<String>) input.readObject();
         countersByKey = (Map<String, Integer>) input.readObject();
-
         duplicatesSize = input.readInt();
-
         id = input.readUTF();
         name = input.readUTF();
-
         icon = input.readUTF();
         parserId = input.readUTF();
         elementType = (IssueType) input.readObject();
-
         originReportFile = input.readUTF();
         subReports = new ArrayList<>();
-
         int subReportCount = input.readInt();
         for (int i = 0; i < subReportCount; i++) {
             var subReport = (Report) input.readObject();
@@ -1261,7 +1094,7 @@ public class Report implements Iterable<Issue>, Serializable {
     }
 
     @SuppressFBWarnings("OBJECT_DESERIALIZATION")
-    @SuppressWarnings({"BanSerializableRead", "unchecked"})
+    @SuppressWarnings({ "BanSerializableRead", "unchecked" })
     private void readIssues(final ObjectInputStream input, final int size) throws IOException, ClassNotFoundException {
         var builder = new TreeStringBuilder();
         for (int i = 0; i < size; i++) {
@@ -1280,10 +1113,7 @@ public class Report implements Iterable<Issue>, Serializable {
             var fingerprint = input.readUTF();
             var additionalProperties = (Serializable) input.readObject();
             var uuid = (UUID) input.readObject();
-
-            var issue = new Issue(path, locations, category, type, packageName, moduleName, severity,
-                    message, description, origin, originName, reference, fingerprint, additionalProperties, uuid);
-
+            var issue = new Issue(path, locations, category, type, packageName, moduleName, severity, message, description, origin, originName, reference, fingerprint, additionalProperties, uuid);
             elements.add(issue);
         }
         builder.dedup();
@@ -1310,17 +1140,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the name, or an empty string if no such name has been set
      */
     public String getNameOfOrigin(final String origin) {
-        if (getId().equals(origin)) {
-            return getName();
-        }
-
-        for (Report subReport : subReports) {
-            var nameOfSubReport = subReport.getNameOfOrigin(origin);
-            if (!DEFAULT_ID.equals(nameOfSubReport)) {
-                return nameOfSubReport;
-            }
-        }
-        return DEFAULT_ID;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1332,7 +1152,7 @@ public class Report implements Iterable<Issue>, Serializable {
      *         the value to set
      */
     public void setCounter(final String key, final int value) {
-        countersByKey.put(Objects.requireNonNull(key), value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1344,7 +1164,7 @@ public class Report implements Iterable<Issue>, Serializable {
      *         the reference
      */
     public void setReference(final String reference) {
-        stream().forEach(issue -> issue.setReference(reference));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1356,7 +1176,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return the value of the specified counter, or 0 if the counter has not been set or is undefined
      */
     public int getCounter(final String key) {
-        return countersByKey.getOrDefault(key, 0) + subReports.stream().mapToInt(r -> r.getCounter(key)).sum();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1368,7 +1188,7 @@ public class Report implements Iterable<Issue>, Serializable {
      * @return {@code true} if the counter has been set, {@code false} otherwise
      */
     public boolean hasCounter(final String key) {
-        return countersByKey.containsKey(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1377,13 +1197,17 @@ public class Report implements Iterable<Issue>, Serializable {
      * @author Raphael Furch
      */
     public static class IssueFilterBuilder {
+
         private final Collection<Predicate<Issue>> includeFilters = new ArrayList<>();
+
         private final Collection<Predicate<Issue>> excludeFilters = new ArrayList<>();
 
-        /** Type of the filter: include or exclude elements. */
+        /**
+         * Type of the filter: include or exclude elements.
+         */
         enum FilterType {
-            INCLUDE,
-            EXCLUDE
+
+            INCLUDE, EXCLUDE
         }
 
         /**
@@ -1396,19 +1220,14 @@ public class Report implements Iterable<Issue>, Serializable {
          * @param type
          *         type of the filter
          */
-        private void addNewFilter(final Collection<String> patterns,
-                final Function<Issue, String> propertyToFilter,
-                final FilterType type) {
+        private void addNewFilter(final Collection<String> patterns, final Function<Issue, String> propertyToFilter, final FilterType type) {
             Collection<Predicate<Issue>> filters = new ArrayList<>();
             for (String pattern : patterns) {
-                filters.add(issueToFilter -> Pattern.compile(pattern, Pattern.DOTALL)
-                        .matcher(propertyToFilter.apply(issueToFilter)).find() == isIncludeFilter(type));
+                filters.add(issueToFilter -> Pattern.compile(pattern, Pattern.DOTALL).matcher(propertyToFilter.apply(issueToFilter)).find() == isIncludeFilter(type));
             }
-
             if (isIncludeFilter(type)) {
                 includeFilters.addAll(filters);
-            }
-            else {
+            } else {
                 excludeFilters.addAll(filters);
             }
         }
@@ -1424,12 +1243,10 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @SuppressWarnings("NoFunctionalReturnType")
         public Predicate<Issue> build() {
-            return includeFilters.stream().reduce(Predicate::or).orElse(issue -> true)
-                    .and(excludeFilters.stream().reduce(Predicate::and).orElse(issue -> true));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         //<editor-fold desc="File name">
-
         /**
          * Add a new filter for {@code Issue::getFileName}.
          *
@@ -1440,8 +1257,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeFileNameFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getFileName, FilterType.INCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1454,7 +1270,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeFileNameFilter(final String... patterns) {
-            return setIncludeFileNameFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1467,8 +1283,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeFileNameFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getFileName, FilterType.EXCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1481,13 +1296,11 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeFileNameFilter(final String... patterns) {
-            return setExcludeFileNameFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         //</editor-fold>
-
         //<editor-fold desc="Package name">
-
         /**
          * Add a new filter for {@code Issue::getPackageName}.
          *
@@ -1498,8 +1311,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludePackageNameFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getPackageName, FilterType.INCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1512,7 +1324,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludePackageNameFilter(final String... patterns) {
-            return setIncludePackageNameFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1525,8 +1337,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludePackageNameFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getPackageName, FilterType.EXCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1539,13 +1350,11 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludePackageNameFilter(final String... patterns) {
-            return setExcludePackageNameFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         //</editor-fold>
-
         //<editor-fold desc="Module name">
-
         /**
          * Add a new filter for {@code Issue::getModuleName}.
          *
@@ -1556,8 +1365,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeModuleNameFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getModuleName, FilterType.INCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1570,7 +1378,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeModuleNameFilter(final String... patterns) {
-            return setIncludeModuleNameFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1583,8 +1391,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeModuleNameFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getModuleName, FilterType.EXCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1597,13 +1404,11 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeModuleNameFilter(final String... patterns) {
-            return setExcludeModuleNameFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         //</editor-fold>
-
         //<editor-fold desc="Category">
-
         /**
          * Add a new filter for {@code Issue::getCategory}.
          *
@@ -1614,8 +1419,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeCategoryFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getCategory, FilterType.INCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1628,7 +1432,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeCategoryFilter(final String... patterns) {
-            return setIncludeCategoryFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1641,8 +1445,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeCategoryFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getCategory, FilterType.EXCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1655,13 +1458,11 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeCategoryFilter(final String... patterns) {
-            return setExcludeCategoryFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         //</editor-fold>
-
         //<editor-fold desc="Type">
-
         /**
          * Add a new filter for {@code Issue::getCategory}.
          *
@@ -1672,8 +1473,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeTypeFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getType, FilterType.INCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1686,7 +1486,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeTypeFilter(final String... patterns) {
-            return setIncludeTypeFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1699,8 +1499,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeTypeFilter(final Collection<String> patterns) {
-            addNewFilter(patterns, Issue::getType, FilterType.EXCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1713,13 +1512,11 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeTypeFilter(final String... patterns) {
-            return setExcludeTypeFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         //</editor-fold>
-
         //<editor-fold desc="Message">
-
         /**
          * Add a new filter for {@code Issue::getMessage}.
          *
@@ -1730,8 +1527,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeMessageFilter(final Collection<String> patterns) {
-            addMessageFilter(patterns, FilterType.INCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1744,7 +1540,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setIncludeMessageFilter(final String... patterns) {
-            return setIncludeMessageFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1757,8 +1553,7 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeMessageFilter(final Collection<String> patterns) {
-            addMessageFilter(patterns, FilterType.EXCLUDE);
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1771,12 +1566,11 @@ public class Report implements Iterable<Issue>, Serializable {
          */
         @CanIgnoreReturnValue
         public IssueFilterBuilder setExcludeMessageFilter(final String... patterns) {
-            return setExcludeMessageFilter(Arrays.asList(patterns));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void addMessageFilter(final Collection<String> patterns, final FilterType filterType) {
-            addNewFilter(patterns, issue -> "%s%n%s".formatted(issue.getMessage(), issue.getDescription()),
-                    filterType);
+            addNewFilter(patterns, issue -> "%s%n%s".formatted(issue.getMessage(), issue.getDescription()), filterType);
         }
         //</editor-fold>
     }
@@ -1785,13 +1579,22 @@ public class Report implements Iterable<Issue>, Serializable {
      * Returns the type of the issues. The type is used to customize reports in the UI.
      */
     public enum IssueType {
-        /** A parser that scans the output of a build tool to find warnings. */
+
+        /**
+         * A parser that scans the output of a build tool to find warnings.
+         */
         WARNING,
-        /** A parser that scans the output of a build tool to find bugs. */
+        /**
+         * A parser that scans the output of a build tool to find bugs.
+         */
         BUG,
-        /** A parser that scans the output of a build tool to find vulnerabilities. */
+        /**
+         * A parser that scans the output of a build tool to find vulnerabilities.
+         */
         VULNERABILITY,
-        /** A parser that scans the output of a build tool to find vulnerabilities. */
+        /**
+         * A parser that scans the output of a build tool to find vulnerabilities.
+         */
         DUPLICATION
     }
 }

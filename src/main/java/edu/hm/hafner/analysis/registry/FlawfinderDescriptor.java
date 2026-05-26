@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.FlawfinderParser;
  * @author Lorenz Munsch
  */
 class FlawfinderDescriptor extends ParserDescriptor {
+
     private static final String ID = "flawfinder";
+
     private static final String NAME = "FlawFinder";
 
     FlawfinderDescriptor() {
@@ -19,21 +21,21 @@ class FlawfinderDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new FlawfinderParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>flawfinder -S</code>.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://dwheeler.com/flawfinder/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

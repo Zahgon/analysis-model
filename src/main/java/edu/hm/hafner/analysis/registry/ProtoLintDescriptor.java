@@ -1,11 +1,9 @@
 package edu.hm.hafner.analysis.registry;
 
 import java.util.Collection;
-
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.parser.ProtoLintJsonParser;
 import edu.hm.hafner.analysis.parser.ProtoLintParser;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -17,7 +15,9 @@ import static j2html.TagCreator.*;
  * @author github@profhenry.de
  */
 class ProtoLintDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "protolint";
+
     private static final String NAME = "ProtoLint";
 
     ProtoLintDescriptor() {
@@ -26,20 +26,16 @@ class ProtoLintDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return asList(new ProtoLintJsonParser(), new ProtoLintParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return join(text("Use protolint with options"),
-                code("-reporter=json -output_file=protolint-report.json"),
-                text(", see"),
-                a("protoLint CLI options").withHref("https://github.com/yoheimuta/protolint?tab=readme-ov-file#usage"),
-                text("for usage details.")).render();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/yoheimuta/protolint";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,13 +2,10 @@ package edu.hm.hafner.analysis.parser;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
-
 import java.io.Serial;
 import java.util.Optional;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -27,21 +24,18 @@ import static j2html.TagCreator.*;
  * @see <a href="https://github.com/anchore/anchorectl">anchorectl</a>
  */
 public class AnchoreCtlParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = 3847261938475610293L;
 
     @Override
-    protected void parseJsonObject(final Report report, final JSONObject jsonReport,
-            final IssueBuilder issueBuilder) {
-        extractVulnerabilities(jsonReport).ifPresent(vulnerabilities -> parseJsonArray(report, vulnerabilities, issueBuilder));
+    protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void parseJsonArray(final Report report, final JSONArray jsonReport,
-            final IssueBuilder issueBuilder) {
-        for (int i = 0; i < jsonReport.length(); i++) {
-            parseVulnerability(report, jsonReport.getJSONObject(i), issueBuilder);
-        }
+    protected void parseJsonArray(final Report report, final JSONArray jsonReport, final IssueBuilder issueBuilder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<JSONArray> extractVulnerabilities(final JSONObject root) {
@@ -63,35 +57,23 @@ public class AnchoreCtlParser extends JsonIssueParser {
         if (vulnerabilityId.isBlank()) {
             return;
         }
-
         var packagePath = firstNonBlank(vulnerability, "packagePath", "package_path");
         var purl = vulnerability.optString("purl", "");
-
         var fix = cleanNone(vulnerability.optString("fix", ""));
         var url = vulnerability.optString("url", "");
         var willNotFix = vulnerability.optBoolean("willNotFix") || vulnerability.optBoolean("will_not_fix");
         var isKev = isKevFromNvdData(vulnerability);
-
         var packageVersion = firstNonBlank(vulnerability, "packageVersion", "package_version");
-        builder.setMessage(vulnerabilityId)
-                .guessSeverity(vulnerability.optString("severity", ""))
-                .setPackageName(firstNonBlank(vulnerability, "packageName", "package_name"))
-                .setCategory(firstNonBlank(vulnerability, "packageType", "package_type"))
-                .setFileName(extractFileName(packagePath, purl))
-                .setDescription(buildDescription(fix, packageVersion, isKev, willNotFix, url, vulnerabilityId))
-                .setFingerprint(vulnerabilityId + ":" + firstNonBlank(vulnerability, "packageName", "package_name") + ":" + packageVersion + ":" + packagePath);
-
+        builder.setMessage(vulnerabilityId).guessSeverity(vulnerability.optString("severity", "")).setPackageName(firstNonBlank(vulnerability, "packageName", "package_name")).setCategory(firstNonBlank(vulnerability, "packageType", "package_type")).setFileName(extractFileName(packagePath, purl)).setDescription(buildDescription(fix, packageVersion, isKev, willNotFix, url, vulnerabilityId)).setFingerprint(vulnerabilityId + ":" + firstNonBlank(vulnerability, "packageName", "package_name") + ":" + packageVersion + ":" + packagePath);
         report.add(builder.build());
     }
 
     private String extractFileName(final String packagePath, final String purl) {
         if (!packagePath.isBlank()) {
             return packagePath;
-        }
-        else if (!purl.isBlank()) {
+        } else if (!purl.isBlank()) {
             return purl;
-        }
-        else {
+        } else {
             return "-";
         }
     }
@@ -113,15 +95,8 @@ public class AnchoreCtlParser extends JsonIssueParser {
         return false;
     }
 
-    private String buildDescription(final String fix, final String packageVersion,
-            final boolean isKev, final boolean willNotFix, final String url, final String vulnId) {
-        return join(
-                fix.isBlank() ? p(text("No fix available")) : p(join(b("Fix:"), text(" " + fix))),
-                iff(!packageVersion.isBlank(), p(join(text("Affected version: "), text(packageVersion)))),
-                iff(isKev, p(b("CISA Known Exploited Vulnerability (KEV)"))),
-                iff(willNotFix, p(text("Vendor will not fix"))),
-                iff(!url.isBlank(), p(a(vulnId).withHref(url)))
-        ).render();
+    private String buildDescription(final String fix, final String packageVersion, final boolean isKev, final boolean willNotFix, final String url, final String vulnId) {
+        return join(fix.isBlank() ? p(text("No fix available")) : p(join(b("Fix:"), text(" " + fix))), iff(!packageVersion.isBlank(), p(join(text("Affected version: "), text(packageVersion)))), iff(isKev, p(b("CISA Known Exploited Vulnerability (KEV)"))), iff(willNotFix, p(text("Vendor will not fix"))), iff(!url.isBlank(), p(a(vulnId).withHref(url)))).render();
     }
 
     private static String cleanNone(final String value) {

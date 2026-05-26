@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.parser;
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
@@ -19,11 +18,11 @@ import edu.hm.hafner.util.LookaheadStream;
  * @author Jon Ware
  */
 public class IarParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 7695540852439013425L;
 
-    static final String IAR_WARNING_PATTERN = ANT_TASK
-            + "(?:\"?(.*?)\"?[\\(,](\\d+)\\)?\\s+(?::\\s)?)?(Error|Remark|Warning|Fatal [Ee]rror)\\[(\\w+)\\]: (.*)$";
+    static final String IAR_WARNING_PATTERN = ANT_TASK + "(?:\"?(.*?)\"?[\\(,](\\d+)\\)?\\s+(?::\\s)?)?(Error|Remark|Warning|Fatal [Ee]rror)\\[(\\w+)\\]: (.*)$";
 
     /**
      * Creates a new instance of {@link IarParser}.
@@ -34,32 +33,23 @@ public class IarParser extends LookaheadParser {
 
     @Override
     protected boolean isLineInteresting(final String line) {
-        return line.contains("Warning") || line.contains("rror") || line.contains("Remark");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        return builder.setSeverity(mapPriority(matcher))
-                .setMessage(normalizeWhitespaceInMessage(matcher.group(5)))
-                .setFileName(matcher.group(1))
-                .setLineStart(matcher.group(2))
-                .setCategory(matcher.group(4))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Severity mapPriority(final Matcher matcher) {
         Severity priority;
         if (equalsIgnoreCase(matcher.group(3), "Remark")) {
             priority = Severity.WARNING_LOW;
-        }
-        else if (equalsIgnoreCase(matcher.group(3), "Error")) {
+        } else if (equalsIgnoreCase(matcher.group(3), "Error")) {
             priority = Severity.ERROR;
-        }
-        else if (equalsIgnoreCase(matcher.group(3), "Fatal error")) {
+        } else if (equalsIgnoreCase(matcher.group(3), "Fatal error")) {
             priority = Severity.ERROR;
-        }
-        else {
+        } else {
             priority = Severity.WARNING_NORMAL;
         }
         return priority;

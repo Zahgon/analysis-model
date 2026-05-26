@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.PitAdapter;
  * @author Lorenz Munsch
  */
 class PitDescriptor extends ParserDescriptor {
+
     private static final String ID = "pit";
+
     private static final String NAME = "PIT";
 
     PitDescriptor() {
@@ -18,21 +20,21 @@ class PitDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PitAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/mutations.xml";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://pitest.org";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://pitest.org/images/pit-black-150x152.png";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

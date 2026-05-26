@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.NixParser;
  * @author Akash Manna
  */
 class NixDescriptor extends ParserDescriptor {
+
     private static final String ID = "nix";
+
     private static final String NAME = "Nix";
 
     NixDescriptor() {
@@ -18,16 +20,16 @@ class NixDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new NixParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://nixos.org/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://brand.nixos.org/logos/nixos-logo-default-gradient-black-regular-horizontal-recommended.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

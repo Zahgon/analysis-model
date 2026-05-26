@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.PhpMdParser;
  * @author Akash Manna
  */
 class PhpMdDescriptor extends ParserDescriptor {
+
     private static final String ID = "php-md";
+
     private static final String NAME = "PHP Mess Detector";
 
     PhpMdDescriptor() {
@@ -19,26 +21,26 @@ class PhpMdDescriptor extends ParserDescriptor {
 
     @Override
     public IssueType getType() {
-        return IssueType.WARNING;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://phpmd.org/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://phpmd.org/images/logo.png";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/phpmd-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PhpMdParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

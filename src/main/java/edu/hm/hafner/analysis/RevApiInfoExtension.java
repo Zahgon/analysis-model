@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis;
 
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collections;
@@ -14,12 +13,17 @@ import java.util.Objects;
  */
 @SuppressWarnings("PMD.DataClass")
 public final class RevApiInfoExtension implements Serializable {
+
     @Serial
     private static final long serialVersionUID = 6058160289391492934L;
+
     @SuppressWarnings("serial")
     private final Map<String, String> severities = new HashMap<>();
+
     private final String issueName;
+
     private final String oldFile;
+
     private final String newFile;
 
     /**
@@ -34,8 +38,7 @@ public final class RevApiInfoExtension implements Serializable {
      * @param severities
      *         the severities of Binary and source
      */
-    public RevApiInfoExtension(@CheckForNull final String code, final String oldFile,
-            final String newFile, final Map<String, String> severities) {
+    public RevApiInfoExtension(@CheckForNull final String code, final String oldFile, final String newFile, final Map<String, String> severities) {
         this.issueName = Objects.toString(code, "-");
         this.oldFile = oldFile;
         this.newFile = newFile;
@@ -43,18 +46,18 @@ public final class RevApiInfoExtension implements Serializable {
     }
 
     public Map<String, String> getSeverities() {
-        return Collections.unmodifiableMap(severities);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getIssueName() {
-        return issueName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOldFile() {
-        return oldFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNewFile() {
-        return newFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

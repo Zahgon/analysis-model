@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.TaglistParser;
  * @author Lorenz Munsch
  */
 class TaglistDescriptor extends ParserDescriptor {
+
     private static final String ID = "taglist";
+
     private static final String NAME = "Maven Taglist Plugin";
 
     TaglistDescriptor() {
@@ -18,16 +20,16 @@ class TaglistDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new TaglistParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/taglist.xml";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.mojohaus.org/taglist-maven-plugin";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

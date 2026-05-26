@@ -3,12 +3,10 @@ package edu.hm.hafner.analysis.parser;
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
 import edu.hm.hafner.util.LookaheadStream;
-
 import static edu.hm.hafner.analysis.Categories.*;
 
 /**
@@ -17,6 +15,7 @@ import static edu.hm.hafner.analysis.Categories.*;
  * @author Ryan Cox
  */
 public class GoVetParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 1451787851164850844L;
 
@@ -31,12 +30,7 @@ public class GoVetParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        return builder.setFileName(matcher.group(1))
-                .setLineStart(matcher.group(2))
-                .setCategory(guessCategory(matcher.group(3)))
-                .setMessage(matcher.group(3))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

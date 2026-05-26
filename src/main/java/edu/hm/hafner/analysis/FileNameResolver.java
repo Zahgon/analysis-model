@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis;
 
 import edu.hm.hafner.util.PathUtil;
-
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -14,7 +13,9 @@ import java.util.stream.Collectors;
  * @author Ullrich Hafner
  */
 public class FileNameResolver {
+
     static final String NOTHING_TO_DO = "-> none of the issues requires resolving of paths";
+
     private static final PathUtil PATH_UTIL = new PathUtil();
 
     /**
@@ -27,9 +28,8 @@ public class FileNameResolver {
      * @param skipFileNamePredicate
      *         skip specific files based on the file name
      */
-    public void run(final Report report, final String sourceDirectoryPrefix,
-            final Predicate<String> skipFileNamePredicate) {
-        run(report, sourceDirectoryPrefix, skipFileNamePredicate, "", "");
+    public void run(final Report report, final String sourceDirectoryPrefix, final Predicate<String> skipFileNamePredicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,37 +48,8 @@ public class FileNameResolver {
      * @param targetPathPrefix
      *         the path prefix to replace with (e.g., path in Jenkins workspace). Empty string means no remapping.
      */
-    public void run(final Report report, final String sourceDirectoryPrefix,
-            final Predicate<String> skipFileNamePredicate, final String sourcePathPrefix,
-            final String targetPathPrefix) {
-        Set<String> filesToProcess = report.getFiles()
-                .stream()
-                .filter(fileName -> isInterestingFileName(fileName, skipFileNamePredicate))
-                .collect(Collectors.toSet());
-
-        if (filesToProcess.isEmpty()) {
-            report.logInfo(NOTHING_TO_DO);
-
-            return;
-        }
-
-        filesToProcess = applyPathMapping(report, sourcePathPrefix, targetPathPrefix, skipFileNamePredicate);
-
-        Map<String, String> pathMapping = filesToProcess.parallelStream()
-                .collect(Collectors.toMap(fileName -> fileName,
-                        fileName -> makeRelative(sourceDirectoryPrefix, fileName)))
-                .entrySet().parallelStream()
-                .filter(entry -> PATH_UTIL.exists(entry.getValue(), sourceDirectoryPrefix))
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-
-        try (var builder = new IssueBuilder()) {
-            report.stream()
-                    .filter(issue -> pathMapping.containsKey(issue.getFileName()))
-                    .forEach(issue -> issue.setFileName(sourceDirectoryPrefix,
-                            builder.internFileName(pathMapping.get(issue.getFileName()))));
-        }
-        report.logInfo("-> resolved paths in source directory (%d found, %d not found)",
-                pathMapping.size(), filesToProcess.size() - pathMapping.size());
+    public void run(final Report report, final String sourceDirectoryPrefix, final Predicate<String> skipFileNamePredicate, final String sourcePathPrefix, final String targetPathPrefix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,34 +67,26 @@ public class FileNameResolver {
      *
      * @return the updated set of files to process after remapping
      */
-    private Set<String> applyPathMapping(final Report report, final String sourcePathPrefix,
-            final String targetPathPrefix, final Predicate<String> skipFileNamePredicate) {
+    private Set<String> applyPathMapping(final Report report, final String sourcePathPrefix, final String targetPathPrefix, final Predicate<String> skipFileNamePredicate) {
         boolean shouldRemap = !sourcePathPrefix.isEmpty() && !targetPathPrefix.isEmpty();
         if (shouldRemap) {
             report.logInfo("-> remapping paths from '%s' to '%s'", sourcePathPrefix, targetPathPrefix);
             try (var builder = new IssueBuilder()) {
-                report.stream()
-                        .filter(issue -> issue.getFileName().startsWith(sourcePathPrefix))
-                        .forEach(issue -> {
-                            var originalPath = issue.getFileName();
-                            var remappedPath = targetPathPrefix + originalPath.substring(sourcePathPrefix.length());
-                            issue.setFileName(issue.getPath(), builder.internFileName(remappedPath));
-                        });
+                report.stream().filter(issue -> issue.getFileName().startsWith(sourcePathPrefix)).forEach(issue -> {
+                    var originalPath = issue.getFileName();
+                    var remappedPath = targetPathPrefix + originalPath.substring(sourcePathPrefix.length());
+                    issue.setFileName(issue.getPath(), builder.internFileName(remappedPath));
+                });
             }
         }
-
-        return report.getFiles()
-                .stream()
-                .filter(fileName -> isInterestingFileName(fileName, skipFileNamePredicate))
-                .collect(Collectors.toSet());
+        return report.getFiles().stream().filter(fileName -> isInterestingFileName(fileName, skipFileNamePredicate)).collect(Collectors.toSet());
     }
 
     private String makeRelative(final String sourceDirectoryPrefix, final String fileName) {
         return PATH_UTIL.getRelativePath(sourceDirectoryPrefix, fileName);
     }
 
-    private boolean isInterestingFileName(final String fileName,
-            final Predicate<String> skipFileNamePredicate) {
+    private boolean isInterestingFileName(final String fileName, final Predicate<String> skipFileNamePredicate) {
         return !"-".equals(fileName) && !skipFileNamePredicate.test(fileName);
     }
 }

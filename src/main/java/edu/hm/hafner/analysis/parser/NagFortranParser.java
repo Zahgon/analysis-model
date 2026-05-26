@@ -7,7 +7,6 @@ import edu.hm.hafner.analysis.ParsingException;
 import edu.hm.hafner.analysis.Severity;
 import edu.hm.hafner.analysis.util.IntegerParser;
 import edu.hm.hafner.util.LookaheadStream;
-
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
@@ -18,13 +17,11 @@ import java.util.regex.Matcher;
  * @author Mat Cross.
  */
 public class NagFortranParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 2072414911276743946L;
 
-    private static final String NAGFOR_MSG_PATTERN = "^(Info|Warning|Questionable|Extension|Obsolescent|Deleted "
-            + "feature used|Error|Runtime Error|Fatal Error|Panic|Non-standard\\(Obsolete\\)|Extension\\(NAG\\)|Extension\\(F[0-9]+\\)): "
-            + "(.+\\.[^,:\\n]+)(, line (\\d+))?: (.+(\\s+detected"
-            + " at .+)?)";
+    private static final String NAGFOR_MSG_PATTERN = "^(Info|Warning|Questionable|Extension|Obsolescent|Deleted " + "feature used|Error|Runtime Error|Fatal Error|Panic|Non-standard\\(Obsolete\\)|Extension\\(NAG\\)|Extension\\(F[0-9]+\\)): " + "(.+\\.[^,:\\n]+)(, line (\\d+))?: (.+(\\s+detected" + " at .+)?)";
 
     /**
      * Creates a new instance of {@link NagFortranParser}.
@@ -34,29 +31,18 @@ public class NagFortranParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder)
-            throws ParsingException {
-        var messageBuilder = new StringBuilder(matcher.group(5));
-
-        while (lookahead.hasNext("\\s+ .+")) {
-            messageBuilder.append("\n");
-            messageBuilder.append(lookahead.next());
-        }
-
-        return builder.setFileName(matcher.group(2))
-                .setLineStart(IntegerParser.parseInt(matcher.group(4)))
-                .setCategory(matcher.group(1))
-                .setMessage(messageBuilder.toString())
-                .setSeverity(mapPriority(matcher.group(1)))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) throws ParsingException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Severity mapPriority(final String category) {
-        return switch (category) {
-            case "Error", "Runtime Error", "Fatal Error", "Panic" -> Severity.WARNING_HIGH;
-            case "Info" -> Severity.WARNING_LOW;
-            default -> Severity.WARNING_NORMAL;
+        return switch(category) {
+            case "Error", "Runtime Error", "Fatal Error", "Panic" ->
+                Severity.WARNING_HIGH;
+            case "Info" ->
+                Severity.WARNING_LOW;
+            default ->
+                Severity.WARNING_NORMAL;
         };
     }
 }

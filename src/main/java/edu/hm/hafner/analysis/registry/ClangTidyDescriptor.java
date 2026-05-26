@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.ClangTidyParser;
  * @author Lorenz Munsch
  */
 class ClangTidyDescriptor extends ParserDescriptor {
+
     private static final String ID = "clang-tidy";
+
     private static final String NAME = "Clang-Tidy";
 
     ClangTidyDescriptor() {
@@ -18,6 +20,6 @@ class ClangTidyDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new ClangTidyParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

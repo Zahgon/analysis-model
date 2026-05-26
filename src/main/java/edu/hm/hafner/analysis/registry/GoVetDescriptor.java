@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.GoVetParser;
  * @author Lorenz Munsch
  */
 class GoVetDescriptor extends ParserDescriptor {
+
     private static final String ID = "go-vet";
+
     private static final String NAME = "Go Vet";
 
     GoVetDescriptor() {
@@ -18,6 +20,6 @@ class GoVetDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new GoVetParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

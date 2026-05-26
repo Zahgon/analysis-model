@@ -3,22 +3,18 @@ package edu.hm.hafner.analysis;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
-
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
-
 import edu.hm.hafner.util.Ensure;
 import edu.hm.hafner.util.LineRangeList;
 import edu.hm.hafner.util.PathUtil;
 import edu.hm.hafner.util.TreeString;
 import edu.hm.hafner.util.TreeStringBuilder;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-
 import static edu.hm.hafner.analysis.util.IntegerParser.*;
 
 /**
@@ -39,52 +35,73 @@ import static edu.hm.hafner.analysis.util.IntegerParser.*;
  *
  * @author Ullrich Hafner
  */
-@SuppressWarnings({"InstanceVariableMayNotBeInitialized", "JavaDocMethod", "PMD.TooManyFields", "PMD.GodClass"})
+@SuppressWarnings({ "InstanceVariableMayNotBeInitialized", "JavaDocMethod", "PMD.TooManyFields", "PMD.GodClass" })
 public class IssueBuilder implements AutoCloseable {
+
     private static final String EMPTY = StringUtils.EMPTY;
+
     private static final String UNDEFINED = "-";
+
     private static final TreeString UNDEFINED_TREE_STRING = TreeString.valueOf(UNDEFINED);
+
     private static final TreeString EMPTY_TREE_STRING = TreeString.valueOf(StringUtils.EMPTY);
+
     private static final PathUtil PATH_UTIL = new PathUtil();
 
     private final TreeStringBuilder fileNameBuilder = new TreeStringBuilder();
+
     private final TreeStringBuilder packageNameBuilder = new TreeStringBuilder();
+
     private final TreeStringBuilder messageBuilder = new TreeStringBuilder();
 
     private int lineStart;
+
     private int lineEnd;
+
     private int columnStart;
+
     private int columnEnd;
 
     private List<Location> locations = new ArrayList<>();
 
     @CheckForNull
     private String pathName;
+
     private TreeString fileName = UNDEFINED_TREE_STRING;
+
     private TreeString packageName = UNDEFINED_TREE_STRING;
 
     @CheckForNull
     private String directory;
+
     @CheckForNull
     private String category;
+
     @CheckForNull
     private String type;
+
     @CheckForNull
     private Severity severity;
 
     private TreeString message = EMPTY_TREE_STRING;
+
     private String description = EMPTY;
 
     @CheckForNull
     private String moduleName;
+
     @CheckForNull
     private String origin;
+
     @CheckForNull
     private String originName;
+
     @CheckForNull
     private String reference;
+
     @CheckForNull
     private String fingerprint;
+
     @CheckForNull
     private Serializable additionalProperties;
 
@@ -100,8 +117,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setId(final UUID id) {
-        this.id = id;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,8 +131,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setAdditionalProperties(@CheckForNull final Serializable additionalProperties) {
-        this.additionalProperties = additionalProperties;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,13 +146,11 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setFingerprint(@CheckForNull final String fingerprint) {
-        this.fingerprint = fingerprint;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void ensureThatLocationsAreEmpty() {
-        Ensure.that(locations.isEmpty()).isTrue(
-                "Cannot set single location properties when locations are already defined");
+        Ensure.that(locations.isEmpty()).isTrue("Cannot set single location properties when locations are already defined");
     }
 
     /**
@@ -151,28 +164,15 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setFileName(@CheckForNull final String fileName) {
-        ensureThatLocationsAreEmpty();
-
-        this.fileName = internFileName(fileName);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     TreeString getFileName() {
-        return ObjectUtils.requireNonEmpty(fileName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     TreeString internFileName(@CheckForNull final String unsafeFileName) {
-        if (unsafeFileName == null || StringUtils.isEmpty(unsafeFileName)) {
-            return UNDEFINED_TREE_STRING;
-        }
-        else {
-            if (directory != null && PATH_UTIL.isAbsolute(normalizeFileName(unsafeFileName))) {
-                return fileNameBuilder.intern(normalizeFileName(unsafeFileName));
-            }
-            return fileNameBuilder.intern(normalizeFileName(
-                    PATH_UTIL.createAbsolutePath(directory, unsafeFileName)));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,8 +189,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setDirectory(@CheckForNull final String directory) {
-        this.directory = directory;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,8 +205,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setPathName(@CheckForNull final String pathName) {
-        this.pathName = pathName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -220,10 +218,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setLineStart(final int lineStart) {
-        ensureThatLocationsAreEmpty();
-
-        this.lineStart = lineStart;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,14 +231,11 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setLineStart(@CheckForNull final String lineStart) {
-        ensureThatLocationsAreEmpty();
-
-        this.lineStart = parseInt(lineStart);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int getLineStart() {
-        return lineStart;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,10 +248,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setLineEnd(final int lineEnd) {
-        ensureThatLocationsAreEmpty();
-
-        this.lineEnd = lineEnd;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -272,14 +261,11 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setLineEnd(@CheckForNull final String lineEnd) {
-        ensureThatLocationsAreEmpty();
-
-        this.lineEnd = parseInt(lineEnd);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     int getLineEnd() {
-        return lineEnd;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,10 +278,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setColumnStart(final int columnStart) {
-        ensureThatLocationsAreEmpty();
-
-        this.columnStart = columnStart;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -308,10 +291,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setColumnStart(@CheckForNull final String columnStart) {
-        ensureThatLocationsAreEmpty();
-
-        this.columnStart = parseInt(columnStart);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getColumnStart() {
@@ -328,10 +308,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setColumnEnd(final int columnEnd) {
-        ensureThatLocationsAreEmpty();
-
-        this.columnEnd = columnEnd;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -344,10 +321,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setColumnEnd(@CheckForNull final String columnEnd) {
-        ensureThatLocationsAreEmpty();
-
-        this.columnEnd = parseInt(columnEnd);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int getColumnEnd() {
@@ -365,8 +339,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setCategory(@CheckForNull final String category) {
-        this.category = category;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -380,8 +353,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setType(@CheckForNull final String type) {
-        this.type = type;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -394,16 +366,11 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setPackageName(@CheckForNull final String packageName) {
-        this.packageName = internPackageName(packageName);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     TreeString internPackageName(@CheckForNull final String unsafePackageName) {
-        if (unsafePackageName == null || StringUtils.isBlank(unsafePackageName)) {
-            return UNDEFINED_TREE_STRING;
-        }
-        return packageNameBuilder.intern(unsafePackageName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -416,8 +383,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setModuleName(@CheckForNull final String moduleName) {
-        this.moduleName = moduleName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -430,8 +396,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setOrigin(@CheckForNull final String origin) {
-        this.origin = origin;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -444,8 +409,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setOriginName(@CheckForNull final String originName) {
-        this.originName = originName;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -458,8 +422,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setReference(@CheckForNull final String reference) {
-        this.reference = reference;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -472,8 +435,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setSeverity(@CheckForNull final Severity severity) {
-        this.severity = severity;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -487,8 +449,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder guessSeverity(@CheckForNull final String severityString) {
-        severity = Severity.guessFromString(severityString);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,7 +462,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setMessage(final StringBuilder message) {
-        return setMessage(message.toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -514,13 +475,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setMessage(@CheckForNull final String message) {
-        if (StringUtils.isBlank(message)) {
-            this.message = EMPTY_TREE_STRING;
-        }
-        else {
-            this.message = messageBuilder.intern(StringUtils.stripToEmpty(message));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -534,8 +489,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setDescription(@CheckForNull final String description) {
-        this.description = StringUtils.stripToEmpty(description);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -554,10 +508,7 @@ public class IssueBuilder implements AutoCloseable {
         if (getLineStart() > 0 || getLineEnd() > 0) {
             locations.add(new Location(getFileName(), getLineStart(), getLineEnd(), getColumnStart(), getColumnEnd()));
         }
-        lineRanges.stream()
-                .map(lr -> new Location(getFileName(), lr.getStart(), lr.getEnd()))
-                .filter(l -> !locations.contains(l))
-                .forEach(locations::add);
+        lineRanges.stream().map(lr -> new Location(getFileName(), lr.getStart(), lr.getEnd())).filter(l -> !locations.contains(l)).forEach(locations::add);
         return this;
     }
 
@@ -571,9 +522,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder setLocations(final List<Location> locations) {
-        this.locations = new ArrayList<>(locations);
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -586,19 +535,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder addLocation(final Location location) {
-        if (locations.contains(location)) { // do not add duplicates
-            return this;
-        }
-        if (isInPrimaryFile(location)) { // reuse file name instance of the primary location
-            locations.add(new Location(locations.get(0).getFileNameTreeString(),
-                    location.getLineStart(), location.getLineEnd(),
-                    location.getColumnStart(), location.getColumnEnd()));
-        }
-        else {
-            locations.add(location);
-        }
-
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -619,10 +556,8 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     @SuppressWarnings("checkstyle:HiddenField")
-    public IssueBuilder addLocation(final String fileName,
-            final int lineStart, final int lineEnd,
-            final int columnStart, final int columnEnd) {
-        return addLocation(new Location(internFileName(fileName), lineStart, lineEnd, columnStart, columnEnd));
+    public IssueBuilder addLocation(final String fileName, final int lineStart, final int lineEnd, final int columnStart, final int columnEnd) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -637,7 +572,7 @@ public class IssueBuilder implements AutoCloseable {
      */
     @CanIgnoreReturnValue
     public IssueBuilder addLocation(final int start, final int end) {
-        return addLocation(new Location(getFileName(), start, end));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -646,12 +581,11 @@ public class IssueBuilder implements AutoCloseable {
      * @return {@code true} if this issue has at least one location, {@code false} otherwise
      */
     public boolean hasLocations() {
-        return !locations.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isInPrimaryFile(final Location location) {
-        return !locations.isEmpty()
-                && locations.get(0).getFileName().equals(location.getFileName());
+        return !locations.isEmpty() && locations.get(0).getFileName().equals(location.getFileName());
     }
 
     /**
@@ -663,20 +597,7 @@ public class IssueBuilder implements AutoCloseable {
      * @return the initialized builder
      */
     IssueBuilder copy(final Issue copy) {
-        locations = new ArrayList<>(copy.getLocations());
-        category = copy.getCategory();
-        type = copy.getType();
-        severity = copy.getSeverity();
-        message = copy.getInternalMessage();
-        description = copy.getDescription();
-        packageName = copy.getInternalPackageName();
-        moduleName = copy.getModuleName();
-        origin = copy.getOrigin();
-        originName = copy.getOriginName();
-        reference = copy.getReference();
-        fingerprint = copy.getFingerprint();
-        additionalProperties = copy.getAdditionalProperties();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -686,9 +607,7 @@ public class IssueBuilder implements AutoCloseable {
      * @return the created issue
      */
     public Issue build() {
-        var issue = buildWithConstructor();
-        id = UUID.randomUUID(); // make sure that multiple invocations will create different IDs
-        return issue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -698,36 +617,18 @@ public class IssueBuilder implements AutoCloseable {
      * @return the created issue
      */
     public Issue buildAndClean() {
-        var issue = buildWithConstructor();
-        clean();
-        return issue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Issue buildWithConstructor() {
         List<Location> actualLocations;
         if (locations.isEmpty()) {
-            var primary = new Location(getFileName(), getLineStart(), getLineEnd(),
-                    getColumnStart(), getColumnEnd());
+            var primary = new Location(getFileName(), getLineStart(), getLineEnd(), getColumnStart(), getColumnEnd());
             actualLocations = List.of(primary);
-        }
-        else {
+        } else {
             actualLocations = List.copyOf(locations);
         }
-
-        return new Issue(pathName, actualLocations,
-                StringUtils.defaultString(category).intern(),
-                defaultString(type),
-                packageName,
-                defaultString(moduleName),
-                severity == null ? Severity.WARNING_NORMAL : severity,
-                message,
-                description.intern(),
-                stripToEmpty(origin),
-                stripToEmpty(originName),
-                stripToEmpty(reference),
-                defaultString(fingerprint),
-                additionalProperties,
-                id);
+        return new Issue(pathName, actualLocations, StringUtils.defaultString(category).intern(), defaultString(type), packageName, defaultString(moduleName), severity == null ? Severity.WARNING_NORMAL : severity, message, description.intern(), stripToEmpty(origin), stripToEmpty(originName), stripToEmpty(reference), defaultString(fingerprint), additionalProperties, id);
     }
 
     /**
@@ -750,37 +651,31 @@ public class IssueBuilder implements AutoCloseable {
      * @see #buildAndClean()
      */
     public Optional<Issue> buildOptional() {
-        return Optional.of(buildAndClean());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("PMD.NullAssignment")
     private void clean() {
-        id = UUID.randomUUID(); // make sure that multiple invocations will create different IDs
-
+        // make sure that multiple invocations will create different IDs
+        id = UUID.randomUUID();
         lineStart = 0;
         lineEnd = 0;
         columnStart = 0;
         columnEnd = 0;
-
         locations = new ArrayList<>();
-
         fileName = UNDEFINED_TREE_STRING;
         packageName = UNDEFINED_TREE_STRING;
-
         category = null;
         type = null;
         severity = null;
-
         message = EMPTY_TREE_STRING;
         description = EMPTY;
-
         moduleName = null;
         additionalProperties = null;
     }
 
     private static String normalizeFileName(@CheckForNull final String platformFileName) {
-        return defaultString(Strings.CS.replace(
-                StringUtils.strip(platformFileName), "\\", "/"));
+        return defaultString(Strings.CS.replace(StringUtils.strip(platformFileName), "\\", "/"));
     }
 
     /**
@@ -800,8 +695,6 @@ public class IssueBuilder implements AutoCloseable {
      */
     @Override
     public void close() {
-        fileNameBuilder.dedup();
-        packageNameBuilder.dedup();
-        messageBuilder.dedup();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

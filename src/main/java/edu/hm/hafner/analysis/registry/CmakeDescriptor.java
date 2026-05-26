@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CMakeParser;
  * @author Lorenz Munsch
  */
 class CmakeDescriptor extends ParserDescriptor {
+
     private static final String ID = "cmake";
+
     private static final String NAME = "CMake";
 
     CmakeDescriptor() {
@@ -18,16 +20,16 @@ class CmakeDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CMakeParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://cmake.org/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://cmake.org/wp-content/uploads/2023/08/CMake-Mark-1.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

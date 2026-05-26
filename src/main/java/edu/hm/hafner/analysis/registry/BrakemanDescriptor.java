@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.BrakemanParser;
  * @author Lorenz Munsch
  */
 class BrakemanDescriptor extends ParserDescriptor {
+
     private static final String ID = "brakeman";
+
     private static final String NAME = "Brakeman";
 
     BrakemanDescriptor() {
@@ -18,24 +20,21 @@ class BrakemanDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new BrakemanParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Reads Brakeman JSON reports. "
-                + "Use commandline <code>brakeman -o brakeman-output.json</code> output.<br/>"
-                + "See <a href='https://brakemanscanner.org/docs/jenkins/'>"
-                + "Brakeman documentation</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/brakeman-output.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://brakemanscanner.org";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

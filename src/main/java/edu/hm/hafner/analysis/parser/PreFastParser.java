@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.parser;
 import java.io.Serial;
 import java.util.Optional;
 import java.util.regex.Matcher;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.LookaheadParser;
@@ -16,6 +15,7 @@ import edu.hm.hafner.util.LookaheadStream;
  * @see <a href="http://msdn.microsoft.com/en-us/library/ms173498.aspx" ></a>
  */
 public class PreFastParser extends LookaheadParser {
+
     @Serial
     private static final long serialVersionUID = 1409381677034028504L;
 
@@ -58,8 +58,7 @@ public class PreFastParser extends LookaheadParser {
      * <DESCRIPTION>(.+?)</DESCRIPTION>
      *     - capture group 4 to get the description
      */
-    private static final String PREFAST_PATTERN_WARNING = "<DEFECT.*?>.*?<FILENAME>(.+?)</FILENAME>.*?<LINE>(.+?)"
-            + "</LINE>.*?<DEFECTCODE>(.+?)</DEFECTCODE>.*?<DESCRIPTION>(.+?)</DESCRIPTION>.*?</DEFECT>";
+    private static final String PREFAST_PATTERN_WARNING = "<DEFECT.*?>.*?<FILENAME>(.+?)</FILENAME>.*?<LINE>(.+?)" + "</LINE>.*?<DEFECTCODE>(.+?)</DEFECTCODE>.*?<DESCRIPTION>(.+?)</DESCRIPTION>.*?</DEFECT>";
 
     /**
      * Creates a new instance of {@link PreFastParser}.
@@ -69,12 +68,7 @@ public class PreFastParser extends LookaheadParser {
     }
 
     @Override
-    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead,
-            final IssueBuilder builder) {
-        return builder.setFileName(matcher.group(1))
-                .setLineStart(matcher.group(2))
-                .setCategory(matcher.group(3))
-                .setMessage(matcher.group(4))
-                .buildOptional();
+    protected Optional<Issue> createIssue(final Matcher matcher, final LookaheadStream lookahead, final IssueBuilder builder) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.StyleCopParser;
  * @author Lorenz Munsch
  */
 class StyleCopDescriptor extends ParserDescriptor {
+
     private static final String ID = "stylecop";
+
     private static final String NAME = "StyleCop";
 
     StyleCopDescriptor() {
@@ -18,6 +20,6 @@ class StyleCopDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new StyleCopParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

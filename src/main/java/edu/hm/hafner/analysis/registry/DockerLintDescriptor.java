@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.DockerLintParser;
  * @author Lorenz Munsch
  */
 class DockerLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "dockerlint";
+
     private static final String NAME = "Dockerfile Lint";
 
     DockerLintDescriptor() {
@@ -18,18 +20,16 @@ class DockerLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new DockerLintParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>dockerfile_lint -j</code> output.<br/>"
-                + "See <a href='https://github.com/projectatomic/dockerfile_lint'>"
-                + "dockerfile_lint on Github</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/projectatomic/dockerfile_lint";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

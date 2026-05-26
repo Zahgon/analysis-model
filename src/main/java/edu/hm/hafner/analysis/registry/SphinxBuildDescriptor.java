@@ -1,7 +1,6 @@
 package edu.hm.hafner.analysis.registry;
 
 import java.util.Collection;
-
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.parser.SphinxBuildLinkCheckParser;
 import edu.hm.hafner.analysis.parser.SphinxBuildParser;
@@ -12,7 +11,9 @@ import edu.hm.hafner.analysis.parser.SphinxBuildParser;
  * @author Lorenz Munsch
  */
 class SphinxBuildDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "sphinx";
+
     private static final String NAME = "Sphinx Build";
 
     SphinxBuildDescriptor() {
@@ -21,6 +22,6 @@ class SphinxBuildDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return asList(new SphinxBuildParser(), new SphinxBuildLinkCheckParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

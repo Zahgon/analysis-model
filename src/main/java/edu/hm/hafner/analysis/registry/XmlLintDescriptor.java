@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.violations.XmlLintAdapter;
  * @author Lorenz Munsch
  */
 class XmlLintDescriptor extends ParserDescriptor {
+
     private static final String ID = "xmllint";
+
     private static final String NAME = "XML-Lint";
 
     XmlLintDescriptor() {
@@ -18,6 +20,6 @@ class XmlLintDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new XmlLintAdapter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

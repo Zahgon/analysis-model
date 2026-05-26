@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.SunCParser;
  * @author Lorenz Munsch
  */
 class SunCDescriptor extends ParserDescriptor {
+
     private static final String ID = "sunc";
+
     private static final String NAME = "SUN C++ Compiler";
 
     SunCDescriptor() {
@@ -18,6 +20,6 @@ class SunCDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new SunCParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

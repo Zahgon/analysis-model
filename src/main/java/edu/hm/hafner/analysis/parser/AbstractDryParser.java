@@ -2,7 +2,6 @@ package edu.hm.hafner.analysis.parser;
 
 import org.apache.commons.digester3.Digester;
 import org.xml.sax.SAXException;
-
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.ParsingCanceledException;
@@ -11,7 +10,6 @@ import edu.hm.hafner.analysis.ReaderFactory;
 import edu.hm.hafner.analysis.Report;
 import edu.hm.hafner.analysis.SecureDigester;
 import edu.hm.hafner.analysis.Severity;
-
 import java.io.IOException;
 import java.io.Serial;
 import java.util.ArrayList;
@@ -24,13 +22,21 @@ import java.util.List;
  *         the type of the parsed warnings
  */
 public abstract class AbstractDryParser<T> extends IssueParser {
-    /** Unique ID of this class. */
+
+    /**
+     * Unique ID of this class.
+     */
     @Serial
     private static final long serialVersionUID = 6328121785037117886L;
 
-    /** Minimum number of duplicate lines for high priority warnings. */
+    /**
+     * Minimum number of duplicate lines for high priority warnings.
+     */
     private final int highThreshold;
-    /** Minimum number of duplicate lines for normal priority warnings. */
+
+    /**
+     * Minimum number of duplicate lines for normal priority warnings.
+     */
     private final int normalThreshold;
 
     /**
@@ -43,7 +49,6 @@ public abstract class AbstractDryParser<T> extends IssueParser {
      */
     protected AbstractDryParser(final int highThreshold, final int normalThreshold) {
         super();
-
         this.highThreshold = highThreshold;
         this.normalThreshold = normalThreshold;
     }
@@ -57,37 +62,12 @@ public abstract class AbstractDryParser<T> extends IssueParser {
      * @return the priority of the warning
      */
     protected Severity getPriority(final int lines) {
-        if (lines >= highThreshold) {
-            return Severity.WARNING_HIGH;
-        }
-        if (lines >= normalThreshold) {
-            return Severity.WARNING_NORMAL;
-        }
-        return Severity.WARNING_LOW;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Report parseReport(final ReaderFactory readerFactory) throws ParsingCanceledException, ParsingException {
-        var digester = new SecureDigester(AbstractDryParser.class);
-
-        configureParser(digester);
-
-        List<T> duplications = new ArrayList<>();
-        digester.push(duplications);
-
-        try (var reader = readerFactory.create(); var issueBuilder = new IssueBuilder()) {
-            var result = digester.parse(reader);
-            if (result != duplications) { // NOPMD
-                throw new ParsingException(readerFactory, "Input stream is not a valid duplications file.");
-            }
-
-            issueBuilder.setMessage("Found duplicated code.")
-                        .setCategory("Code Duplication");
-            return convertDuplicationsToIssues(duplications, issueBuilder);
-        }
-        catch (IOException | SAXException exception) {
-            throw new ParsingException(exception, readerFactory);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

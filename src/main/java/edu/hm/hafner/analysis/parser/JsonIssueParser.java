@@ -4,14 +4,12 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONTokener;
-
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.ParsingException;
 import edu.hm.hafner.analysis.ReaderFactory;
 import edu.hm.hafner.analysis.Report;
 import edu.umd.cs.findbugs.annotations.CheckForNull;
-
 import java.io.IOException;
 import java.io.Serial;
 
@@ -21,33 +19,18 @@ import java.io.Serial;
  * @author Ullrich Hafner
  */
 public abstract class JsonIssueParser extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = -4062256623915009878L;
 
     @Override
     public Report parseReport(final ReaderFactory readerFactory) throws ParsingException {
-        var report = new Report();
-        try (var reader = readerFactory.create(); var issueBuilder = new IssueBuilder()) {
-            var parsedValue = new JSONTokener(reader).nextValue();
-            if (parsedValue instanceof final JSONObject jsonReport) {
-                parseJsonObject(report, jsonReport, issueBuilder);
-            }
-            else if (parsedValue instanceof final JSONArray jsonReport) {
-                parseJsonArray(report, jsonReport, issueBuilder);
-            }
-            else {
-                throw new ParsingException(readerFactory, "Cannot process parsed JSON object '%s'", parsedValue);
-            }
-        }
-        catch (IOException | JSONException | ClassCastException e) {
-            throw new ParsingException(e, readerFactory);
-        }
-        return report;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean accepts(final ReaderFactory readerFactory) {
-        return readerFactory.getFileName().endsWith(".json");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,7 +44,7 @@ public abstract class JsonIssueParser extends IssueParser {
      *         build to be used to create issues
      */
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        // by default, no issues are reported
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,38 +58,18 @@ public abstract class JsonIssueParser extends IssueParser {
      *         build to be used to create issues
      */
     protected void parseJsonArray(final Report report, final JSONArray jsonReport, final IssueBuilder issueBuilder) {
-        // by default, no issues are reported
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void applyStart(@CheckForNull final JSONObject start, final IssueBuilder issueBuilder,
-            final String lineKey, final String columnKey) {
-        if (start == null) {
-            return;
-        }
-
-        issueBuilder.setLineStart(start.optInt(lineKey)).setColumnStart(start.optInt(columnKey));
+    protected void applyStart(@CheckForNull final JSONObject start, final IssueBuilder issueBuilder, final String lineKey, final String columnKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    protected void applyEnd(@CheckForNull final JSONObject end, final IssueBuilder issueBuilder,
-            final String lineKey, final String columnKey) {
-        if (end == null) {
-            return;
-        }
-
-        issueBuilder.setLineEnd(end.optInt(lineKey)).setColumnEnd(end.optInt(columnKey));
+    protected void applyEnd(@CheckForNull final JSONObject end, final IssueBuilder issueBuilder, final String lineKey, final String columnKey) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected static String firstNonBlank(@CheckForNull final JSONObject jsonObject, final String... keys) {
-        if (jsonObject == null) {
-            return "";
-        }
-
-        for (String key : keys) {
-            var value = jsonObject.optString(key, "").trim();
-            if (!value.isBlank()) {
-                return value;
-            }
-        }
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

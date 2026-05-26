@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.PvsStudioParser;
  * @author Lorenz Munsch
  */
 class PvsStudioDescriptor extends ParserDescriptor {
+
     private static final String ID = "pvs-studio";
+
     private static final String NAME = "PVS-Studio";
 
     PvsStudioDescriptor() {
@@ -18,16 +20,16 @@ class PvsStudioDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new PvsStudioParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/*.plog";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://pvs-studio.com/en/pvs-studio/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

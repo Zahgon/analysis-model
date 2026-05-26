@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.ClairParser;
  * @author Lorenz Munsch
  */
 class ClairDescriptor extends ParserDescriptor {
+
     private static final String ID = "clair";
+
     private static final String NAME = "Clair Scanner";
 
     ClairDescriptor() {
@@ -19,24 +21,21 @@ class ClairDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new ClairParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Reads Clair json data. "
-                + "Use commandline <code>clair-scanner --report=\"/target/clair.json\"</code> output.<br/>"
-                + "See <a href='https://github.com/arminc/clair-scanner'>"
-                + "clair-scanner on Github</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/arminc/clair-scanner";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

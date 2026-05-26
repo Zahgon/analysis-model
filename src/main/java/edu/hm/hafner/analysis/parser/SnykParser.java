@@ -2,11 +2,9 @@ package edu.hm.hafner.analysis.parser;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.Report;
-
 import j2html.tags.ContainerTag;
 import j2html.tags.DomContent;
 import j2html.tags.Text;
@@ -16,7 +14,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
-
 import static j2html.TagCreator.*;
 
 /**
@@ -27,55 +24,57 @@ import static j2html.TagCreator.*;
  * @see <a href="https://github.com/snyk">Snyk on GitHub</a>
  */
 public class SnykParser extends JsonIssueParser {
+
     @Serial
     private static final long serialVersionUID = -4522651029150852849L;
 
     private static final String VULNERABILITIES_TAG = "vulnerabilities";
+
     private static final String ID_TAG = "id";
+
     private static final String TITLE_TAG = "title";
+
     private static final String DESCRIPTION_TAG = "description";
+
     private static final String SEVERITY_TAG = "severity";
+
     private static final String PACKAGE_NAME_TAG = "packageName";
+
     private static final String PACKAGE_VERSION_TAG = "packageVersion";
+
     private static final String FILE_PATH_TAG = "filePath";
+
     private static final String IDENTIFIERS_TAG = "identifiers";
+
     private static final String CVE_TAG = "CVE";
+
     private static final String CWE_TAG = "CWE";
+
     private static final String UPGRADE_PATH_TAG = "upgradePath";
+
     private static final String IS_UPGRADABLE_TAG = "isUpgradable";
+
     private static final String CVSS_V3_TAG = "CVSSv3";
+
     private static final String LANGUAGE_TAG = "language";
+
     private static final UnescapedText NBSP = new UnescapedText("&nbsp;");
+
     private static final Text COMMA = text(", ");
+
     private static final Text ARROW = text(" → ");
 
     @Override
     protected void parseJsonObject(final Report report, final JSONObject jsonReport, final IssueBuilder issueBuilder) {
-        if (jsonReport.has(VULNERABILITIES_TAG)) {
-            var vulnerabilities = jsonReport.getJSONArray(VULNERABILITIES_TAG);
-            for (int i = 0; i < vulnerabilities.length(); i++) {
-                var vulnerability = vulnerabilities.getJSONObject(i);
-                var issue = createIssue(issueBuilder, vulnerability);
-                report.add(issue);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Issue createIssue(final IssueBuilder issueBuilder, final JSONObject vulnerability) {
         var message = vulnerability.optString(TITLE_TAG, "");
         var description = vulnerability.optString(DESCRIPTION_TAG, "");
         var descriptionHtml = buildDescription(message, description, vulnerability);
-
         var packageName = formatPackageName(vulnerability);
-        return issueBuilder
-                .setFileName(getFileName(vulnerability, packageName))
-                .setPackageName(packageName)
-                .setCategory(vulnerability.optString(LANGUAGE_TAG, "Unknown"))
-                .guessSeverity(vulnerability.optString(SEVERITY_TAG, "medium"))
-                .setType(vulnerability.optString(ID_TAG, "-"))
-                .setMessage(message)
-                .setDescription(descriptionHtml)
-                .build();
+        return issueBuilder.setFileName(getFileName(vulnerability, packageName)).setPackageName(packageName).setCategory(vulnerability.optString(LANGUAGE_TAG, "Unknown")).guessSeverity(vulnerability.optString(SEVERITY_TAG, "medium")).setType(vulnerability.optString(ID_TAG, "-")).setMessage(message).setDescription(descriptionHtml).build();
     }
 
     private String formatPackageName(final JSONObject vulnerability) {
@@ -103,7 +102,6 @@ public class SnykParser extends JsonIssueParser {
             tags.add(p(strong("CVSS:"), NBSP, new Text(vulnerability.getString(CVSS_V3_TAG))));
         }
         appendUpgradeSection(vulnerability).ifPresent(tags::add);
-
         return join((Object[]) tags.toArray(new DomContent[0])).render();
     }
 
@@ -124,8 +122,7 @@ public class SnykParser extends JsonIssueParser {
     }
 
     private boolean hasNoTag(final JSONObject vulnerability, final String tag) {
-        return !vulnerability.has(IDENTIFIERS_TAG)
-                || !vulnerability.getJSONObject(IDENTIFIERS_TAG).has(tag);
+        return !vulnerability.has(IDENTIFIERS_TAG) || !vulnerability.getJSONObject(IDENTIFIERS_TAG).has(tag);
     }
 
     private List<DomContent> arrayAsElements(final JSONArray cves, final Function<String, DomContent> converter) {
@@ -146,8 +143,7 @@ public class SnykParser extends JsonIssueParser {
         var trimmedCve = cve.trim();
         if (trimmedCve.matches("CVE-\\d{4}-\\d+")) {
             return a().withHref("https://nvd.nist.gov/vuln/detail/" + trimmedCve).withText(trimmedCve);
-        }
-        else {
+        } else {
             return text(trimmedCve);
         }
     }
@@ -176,15 +172,13 @@ public class SnykParser extends JsonIssueParser {
     }
 
     private Optional<DomContent> appendUpgradeSection(final JSONObject vulnerability) {
-        if (!vulnerability.has(UPGRADE_PATH_TAG)
-                || !vulnerability.optBoolean(IS_UPGRADABLE_TAG, false)) {
+        if (!vulnerability.has(UPGRADE_PATH_TAG) || !vulnerability.optBoolean(IS_UPGRADABLE_TAG, false)) {
             return Optional.empty();
         }
         var upgradePath = vulnerability.getJSONArray(UPGRADE_PATH_TAG);
         if (upgradePath.isEmpty()) {
             return Optional.empty();
         }
-
         var doms = arrayAsElements(upgradePath, this::appendCwe);
         return Optional.of(p(strong("Suggested Fix:"), NBSP, joinWithSeparator(doms, ARROW)));
     }

@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.CargoAuditParser;
  * @author Akash Manna
  */
 class CargoAuditDescriptor extends ParserDescriptor {
+
     private static final String ID = "cargo-audit";
+
     private static final String NAME = "Cargo Audit";
 
     CargoAuditDescriptor() {
@@ -19,27 +21,26 @@ class CargoAuditDescriptor extends ParserDescriptor {
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://github.com/rustsec/cargo-audit";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/cargo-audit.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CargoAuditParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>cargo audit --json -o cargo-audit.json</code> to generate JSON output.<br/>"
-                + "See <a href='https://github.com/rustsec/cargo-audit'>cargo-audit on GitHub</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -10,7 +10,9 @@ import edu.hm.hafner.analysis.parser.GitGuardianParser;
  * @author Akash Manna
  */
 class GitGuardianDescriptor extends ParserDescriptor {
+
     private static final String ID = "gitguardian";
+
     private static final String NAME = "GitGuardian";
 
     GitGuardianDescriptor() {
@@ -19,29 +21,26 @@ class GitGuardianDescriptor extends ParserDescriptor {
 
     @Override
     public IssueType getType() {
-        return IssueType.VULNERABILITY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public IssueParser create(final Option... options) {
-        return new GitGuardianParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getPattern() {
-        return "**/gitguardian-report.json";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use commandline <code>ggshield secret scan path --recursive --json > gitguardian-report.json</code> "
-                + "to generate JSON output.<br/>"
-                + "See <a href='https://docs.gitguardian.com/ggshield-docs/reference/secret/scan/path'>"
-                + "GitGuardian ggshield documentation</a> for usage details.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.gitguardian.com/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

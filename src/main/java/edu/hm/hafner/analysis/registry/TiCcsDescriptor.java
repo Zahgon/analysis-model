@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.TiCcsParser;
  * @author Lorenz Munsch
  */
 class TiCcsDescriptor extends ParserDescriptor {
+
     private static final String ID = "code-composer";
+
     private static final String NAME = "Texas Instruments Code Composer Studio";
 
     TiCcsDescriptor() {
@@ -18,6 +20,6 @@ class TiCcsDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new TiCcsParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

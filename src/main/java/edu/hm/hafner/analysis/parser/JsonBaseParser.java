@@ -2,14 +2,12 @@ package edu.hm.hafner.analysis.parser;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-
 import edu.hm.hafner.analysis.Issue;
 import edu.hm.hafner.analysis.IssueBuilder;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.Location;
 import edu.hm.hafner.analysis.Severity;
 import edu.hm.hafner.util.TreeStringBuilder;
-
 import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,8 +20,10 @@ import java.util.UUID;
  * @author Jeremie Bresson
  */
 abstract class JsonBaseParser extends IssueParser {
+
     @Serial
     private static final long serialVersionUID = -2318844382394973833L;
+
     private static final TreeStringBuilder TREE_STRING_BUILDER = new TreeStringBuilder();
 
     /**
@@ -35,9 +35,7 @@ abstract class JsonBaseParser extends IssueParser {
      * @return issue instance
      */
     Optional<Issue> convertToIssue(final JSONObject jsonIssue) {
-        try (var builder = new IssueBuilder()) {
-            return convertToIssue(jsonIssue, builder);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,62 +49,9 @@ abstract class JsonBaseParser extends IssueParser {
      *
      * @return issue instance
      */
-    @SuppressWarnings({"PMD.CyclomaticComplexity", "PMD.CognitiveComplexity", "PMD.NPathComplexity"})
+    @SuppressWarnings({ "PMD.CyclomaticComplexity", "PMD.CognitiveComplexity", "PMD.NPathComplexity" })
     Optional<Issue> convertToIssue(final JSONObject jsonIssue, final IssueBuilder builder) {
-        if (jsonIssue.has(ADDITIONAL_PROPERTIES)) {
-            builder.setAdditionalProperties(jsonIssue.getString(ADDITIONAL_PROPERTIES));
-        }
-        if (jsonIssue.has(CATEGORY)) {
-            builder.setCategory(jsonIssue.getString(CATEGORY));
-        }
-        if (jsonIssue.has(COLUMN_END)) {
-            builder.setColumnEnd(jsonIssue.getInt(COLUMN_END));
-        }
-        if (jsonIssue.has(COLUMN_START)) {
-            builder.setColumnStart(jsonIssue.getInt(COLUMN_START));
-        }
-        if (jsonIssue.has(DESCRIPTION)) {
-            builder.setDescription(jsonIssue.getString(DESCRIPTION));
-        }
-        if (jsonIssue.has(FINGERPRINT)) { // even though not part of equals, it makes sense to read if available
-            builder.setFingerprint(jsonIssue.getString(FINGERPRINT));
-        }
-        if (jsonIssue.has(FILE_NAME)) {
-            builder.setFileName(jsonIssue.getString(FILE_NAME));
-        }
-        if (jsonIssue.has(ID)) {
-            builder.setId(UUID.fromString(jsonIssue.getString(ID)));
-        }
-        if (jsonIssue.has(LINE_END)) {
-            builder.setLineEnd(jsonIssue.getInt(LINE_END));
-        }
-        if (jsonIssue.has(LINE_RANGES)) {
-            convertToLineRangeList(jsonIssue.getJSONArray(LINE_RANGES), builder);
-        }
-        if (jsonIssue.has(LOCATIONS)) {
-            var jsonLocations = jsonIssue.getJSONArray(LOCATIONS);
-            var locations = convertToLocationList(jsonLocations);
-            builder.setLocations(locations);
-        }
-        if (jsonIssue.has(LINE_START)) {
-            builder.setLineStart(jsonIssue.getInt(LINE_START));
-        }
-        if (jsonIssue.has(MESSAGE)) {
-            builder.setMessage(jsonIssue.getString(MESSAGE));
-        }
-        if (jsonIssue.has(MODULE_NAME)) {
-            builder.setModuleName(jsonIssue.getString(MODULE_NAME));
-        }
-        if (jsonIssue.has(PACKAGE_NAME)) {
-            builder.setPackageName(jsonIssue.getString(PACKAGE_NAME));
-        }
-        if (jsonIssue.has(SEVERITY)) {
-            builder.setSeverity(Severity.valueOf(jsonIssue.getString(SEVERITY)));
-        }
-        if (jsonIssue.has(TYPE)) {
-            builder.setType(jsonIssue.getString(TYPE));
-        }
-        return builder.buildOptional();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void convertToLineRangeList(final JSONArray jsonRanges, final IssueBuilder builder) {
@@ -116,12 +61,10 @@ abstract class JsonBaseParser extends IssueParser {
                 var lineStart = jsonRange.getInt(LINE_RANGE_START);
                 if (jsonRange.has(LINE_RANGE_END)) {
                     builder.addLocation(lineStart, jsonRange.getInt(LINE_RANGE_END));
-                }
-                else {
+                } else {
                     builder.addLocation(lineStart, lineStart);
                 }
-            }
-            else if (jsonRange.has(LINE_RANGE_END)) {
+            } else if (jsonRange.has(LINE_RANGE_END)) {
                 var line = jsonRange.getInt(LINE_RANGE_END);
                 builder.addLocation(line, line);
             }
@@ -137,7 +80,6 @@ abstract class JsonBaseParser extends IssueParser {
             var lineEnd = jsonLocation.optInt(FILE_LOCATION_LINE_END, lineStart);
             var columnStart = jsonLocation.optInt(FILE_LOCATION_COLUMN_START, 0);
             var columnEnd = jsonLocation.optInt(FILE_LOCATION_COLUMN_END, columnStart);
-
             locations.add(new Location(fileName, lineStart, lineEnd, columnStart, columnEnd));
         }
         return locations;

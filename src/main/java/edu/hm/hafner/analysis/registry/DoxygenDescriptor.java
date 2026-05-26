@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.DoxygenParser;
  * @author Lorenz Munsch
  */
 class DoxygenDescriptor extends ParserDescriptor {
+
     private static final String ID = "doxygen";
+
     private static final String NAME = "Doxygen";
 
     DoxygenDescriptor() {
@@ -18,23 +20,21 @@ class DoxygenDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new DoxygenParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://www.doxygen.nl/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://raw.githubusercontent.com/doxygen/doxygen/master/doc/doxygen_logo.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Execute doxygen:"
-                + "As <b>shell</b> command <code>( cat Doxyfile; echo WARN_FORMAT='$file:$line: $text' ) | doxygen -</code>"
-                + "As <b>batch</b> command <code>( type Doxyfile & echo WARN_FORMAT='$file:$line: $text' ) | doxygen -</code>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

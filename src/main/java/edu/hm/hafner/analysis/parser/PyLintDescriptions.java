@@ -12,9 +12,11 @@ import net.minidev.json.parser.ParseException;
  * Provides descriptions for all pylint rules.
  */
 public class PyLintDescriptions {
+
     static final String NO_DESCRIPTION_FOUND = "no description found";
 
     private final Map<String, String> descriptionByName = new HashMap<>();
+
     private final Map<String, String> descriptionById = new HashMap<>();
 
     /**
@@ -22,7 +24,6 @@ public class PyLintDescriptions {
      */
     public PyLintDescriptions() {
         var parser = new JSONParser(JSONParser.MODE_JSON_SIMPLE);
-
         try (var inputStream = PyLintDescriptions.class.getResourceAsStream("pylint-descriptions.json")) {
             var elements = (JSONArray) parser.parse(inputStream);
             for (Object element : elements) {
@@ -31,8 +32,7 @@ public class PyLintDescriptions {
                 descriptionByName.put(object.getAsString("name"), description);
                 descriptionById.put(object.getAsString("code"), description);
             }
-        }
-        catch (IOException | ParseException ignored) {
+        } catch (IOException | ParseException ignored) {
             // ignore all exceptions
         }
     }
@@ -43,7 +43,7 @@ public class PyLintDescriptions {
      * @return the number of stored messages (English locale)
      */
     public int size() {
-        return descriptionById.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,6 +55,6 @@ public class PyLintDescriptions {
      * @return the description for the specified rule
      */
     public String getDescription(final String name) {
-        return descriptionByName.getOrDefault(name, descriptionById.getOrDefault(name, NO_DESCRIPTION_FOUND));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

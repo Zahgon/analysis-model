@@ -9,7 +9,9 @@ import edu.hm.hafner.analysis.parser.CheckStyleParser;
  * @author Lorenz Munsch
  */
 class DetektDescriptor extends ParserDescriptor {
+
     private static final String ID = "detekt";
+
     private static final String NAME = "Detekt";
 
     DetektDescriptor() {
@@ -18,16 +20,16 @@ class DetektDescriptor extends ParserDescriptor {
 
     @Override
     public IssueParser create(final Option... options) {
-        return new CheckStyleParser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "Use option --output-format xml.";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://detekt.github.io/detekt";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

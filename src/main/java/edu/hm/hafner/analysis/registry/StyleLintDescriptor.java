@@ -3,7 +3,6 @@ package edu.hm.hafner.analysis.registry;
 import edu.hm.hafner.analysis.IssueParser;
 import edu.hm.hafner.analysis.parser.CheckStyleParser;
 import edu.hm.hafner.analysis.parser.StyleLintParser;
-
 import java.util.Collection;
 import java.util.List;
 
@@ -13,7 +12,9 @@ import java.util.List;
  * @author Alexander Brandes
  */
 class StyleLintDescriptor extends CompositeParserDescriptor {
+
     private static final String ID = "stylelint";
+
     private static final String NAME = "Stylelint";
 
     StyleLintDescriptor() {
@@ -22,25 +23,21 @@ class StyleLintDescriptor extends CompositeParserDescriptor {
 
     @Override
     protected Collection<? extends IssueParser> createParsers() {
-        return List.of(new CheckStyleParser(), new StyleLintParser());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getHelp() {
-        return "<p>Use <code>--formatter json</code></p>"
-                + "<p>For checkstyle format install <a href='https://www.npmjs.com/package/stylelint-checkstyle-reporter'>stylelint-checkstyle-reporter</a>."
-                + "<br/>Use <code>--custom-formatter node_modules/stylelint-checkstyle-reporter/index.js -o stylelint-warnings.xml</code>"
-                + "<br/>The checkstyle formatter is deprecated. Use the json formatter instead."
-                + "</p>";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getUrl() {
-        return "https://stylelint.io/";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getIconUrl() {
-        return "https://cdn.worldvectorlogo.com/logos/stylelint.svg";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
